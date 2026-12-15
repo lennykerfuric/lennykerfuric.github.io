@@ -60,7 +60,7 @@ input[type=range]{width:100%;height:32px;margin:0;background:none;accent-color:#
 <div class="cmd"><p id="etape">Pièce finie</p><button class="btn" id="rejouer" type="button">Rejouer l'usinage</button><input id="usinage" type="range" min="0" max="1000" value="1000" aria-label="Avancement de l'usinage"></div>
 </div>
 <div class="large"><div class="qui"><img src="lenny.jpg" alt="Portrait de Lenny Kerfuric" width="180" height="180"><div><h2>Qui suis-je ?</h2>
-<p>Je suis en Licence Pro CAPPI en alternance au bureau d'études de La Tôlerie Plastique près du Havre. Mon Bac Pro en conception et mon BTS en fabrication m'ont appris à modéliser une pièce, écrire sa gamme et programmer son usinage. Je veux maintenant apprendre à piloter l'amélioration d'un atelier entier.</p></div></div></div></section>
+<p>Je suis à l'aise au bureau d'études et j'ai appris la fabrication pour mieux concevoir. Je suis aujourd'hui en Licence Pro CAPPI en alternance à La Tôlerie Plastique près du Havre. La place qui me ressemble est entre le bureau et l'atelier : préparer le travail, comprendre comment la pièce est faite puis améliorer la façon de la produire.</p></div></div></div></section>
 
 <style>
 #recherche{background:var(--pan)}.faits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px;margin:0 0 44px}.faits dt{font-size:15px;color:#ddd}.faits dd{margin:2px 0 0;font:500 clamp(20px,2.1vw,25px)/1.25 Jost,sans-serif;color:#fff;text-wrap:balance}
@@ -70,6 +70,7 @@ input[type=range]{width:100%;height:32px;margin:0;background:none;accent-color:#
 <section id="recherche"><div class="in"><h2>Ce que je recherche</h2>
 <dl class="faits"><div><dt>Poste</dt><dd>Méthodes et amélioration continue</dd></div><div><dt>Début</dt><dd>Octobre 2027</dd></div><div><dt>Durée</dt><dd>24 mois en alternance</dd></div><div><dt>Rythme moyen par mois</dt><dd>3 semaines en entreprise et 1 semaine au CESI</dd></div><div><dt>Secteur</dt><dd>Le Havre et environ 15&nbsp;km autour</dd></div><div><dt>Entreprise</dt><dd>Un grand groupe industriel</dd></div></dl>
 <h3>Les missions qui m'intéressent</h3><ul class="miss">
+<li><h4>Industrialiser de nouvelles pièces</h4><p>J'ai suivi l'appui d'amortisseur de la gamme au contrôle.</p></li>
 <li><h4>Améliorer un poste de travail</h4><p>C'est au cœur de ma licence cette année.</p></li>
 <li><h4>Analyser un problème qualité</h4><p>J'ai mesuré mes pièces de BTS puis corrigé les programmes selon les écarts.</p></li>
 <li><h4>Moderniser la production</h4><p>J'ai déjà travaillé sur l'impression 3D et sur l'évolution d'une machine existante.</p></li>
@@ -89,9 +90,10 @@ input[type=range]{width:100%;height:32px;margin:0;background:none;accent-color:#
 .etapes h4{font-size:23px;font-weight:600;margin:0 0 4px}.etapes div+div{margin-top:22px;padding-top:20px;border-top:1px solid #1a212355}.etapes p{margin:0}
 .film{display:grid;grid-template-columns:1.2fr 1fr 1.2fr .85fr;gap:12px}.film img{width:100%;height:clamp(200px,24vw,310px);object-fit:cover;border-radius:18px}
 .chif{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:clamp(38px,5vw,64px) 0 34px}.chif div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.chif dt{font-size:15px;line-height:1.4;color:#2a3437}.chif dd{margin:0;font:500 clamp(30px,4.5vw,58px)/1.1 Jost,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.dur{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 48px;align-items:start;margin-top:clamp(40px,5vw,68px);padding-top:28px;border-top:2px solid var(--i)}.dur h3{font-size:clamp(27px,3.2vw,38px);margin:0}.dur p{margin:0;font-size:18px;color:#1f2a2d}
 .corr{margin-top:clamp(44px,6vw,76px);margin-right:min(var(--g)*-1,(1180px - 100vw)/2);padding:clamp(28px,4vw,52px) max(var(--g),(100vw - 1180px)/2) clamp(28px,4vw,44px) clamp(24px,4vw,52px);background:#000;color:#fff;border-radius:32px 0 0 0}.corr h3{font-size:clamp(24px,2.8vw,32px)}
 table{border-collapse:collapse;width:100%;margin-top:18px}th,td{text-align:left;padding:13px 12px 13px 0;border-top:1px solid #4d4d4d;vertical-align:top}th{font-weight:600;font-size:14px;color:var(--doux);border:0}td:nth-child(2),td:nth-child(3){white-space:nowrap}td:nth-child(2){color:#b5b5b5}td:nth-child(3){font-weight:600}
-@media(max-width:820px){.plan2{grid-template-columns:minmax(0,1fr)}.film,.chif{grid-template-columns:repeat(2,minmax(0,1fr))}.film img{height:46vw}}@media(max-width:560px){table{font-size:14px}}
+@media(max-width:820px){.plan2,.dur{grid-template-columns:minmax(0,1fr)}.film,.chif{grid-template-columns:repeat(2,minmax(0,1fr))}.film img{height:46vw}}@media(max-width:560px){table{font-size:14px}}
 </style>
 <section id="projets"><div class="in"><h2>Mes projets</h2>
 <h3 class="titre">Industrialiser un <b>appui d'amortisseur</b></h3><p class="ou">Pièce de train d'atterrissage. Travail individuel pour l'épreuve E5 du BTS CPRP en 2026.</p>
@@ -114,6 +116,7 @@ table{border-collapse:collapse;width:100%;margin-top:18px}th,td{text-align:left;
 <figure><img src="ph20.jpg" alt="Pièce tournée, serrée dans trois mors durs"><figcaption>Phase 20 avec mors durs</figcaption></figure>
 <figure><img src="ph30b.jpg" alt="Fraisage de l'hexagone, dôme usiné au premier plan"><figcaption>Phase 30 avec mors doux</figcaption></figure>
 <figure><img style="object-position:50% 25%" src="piece.jpg" alt="Pièce en aluminium finie, posée sur une table"><figcaption>Pièce usinée</figcaption></figure></div>
+<div class="dur"><h3>Le plus difficile a été l'usinage</h3><p>Il fallait bien connaître la machine alors que je suis plus à l'aise sur ordinateur. Mes professeurs m'ont aidé et c'est en pratiquant que j'ai appris. Ce passage à l'atelier m'aide aujourd'hui à comprendre ce que je demande quand je dessine une pièce.</p></div>
 <dl class="chif"><div><dt>d'usinage en phase 20</dt><dd>5 min 27</dd></div><div><dt>d'usinage en phase 30</dt><dd>7 min 06</dd></div><div><dt>par pièce en série de 50</dt><dd>47,44 €</dd></div><div><dt>de tolérance de perpendicularité</dt><dd>0,05 mm</dd></div></dl>
 <a class="btn" href="https://canva.link/wplovnjm67v8a8e" target="_blank" rel="noopener">Voir la présentation complète</a>
 <div class="corr"><h3>Ce que j'ai corrigé après les premières pièces</h3><p>Les mesures montraient des cotes hors tolérance et le vissage de l'écrou M12 restait incomplet. J'ai donc modifié les programmes.</p>
@@ -182,6 +185,18 @@ table{border-collapse:collapse;width:100%;margin-top:18px}th,td{text-align:left;
 <p class="bas">Langues : français (langue maternelle) et anglais (niveau A2/B1). Loisirs : modélisation 3D, photographie et nouvelles technologies.</p></div></section>
 
 <style>
+#photo{background:#262626}#photo .in>p{font-size:17px;margin-bottom:30px}.duo{display:grid;grid-template-columns:1.598fr .665fr;gap:16px}
+.cmp{position:relative;border-radius:18px;overflow:hidden;--x:50%;background:#000}.cmp img{width:100%;height:100%;object-fit:cover}.cmp .av{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff}.cmp i{position:absolute;z-index:1;top:50%;left:var(--x);width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff}.cmp i::before,.cmp i::after{content:"";position:absolute;top:16px;width:9px;height:9px;border:solid #262626;border-width:0 0 3px 3px;transform:rotate(45deg);left:11px}.cmp i::after{left:21px;transform:rotate(225deg)}
+.cmp b{position:absolute;z-index:1;bottom:12px;padding:3px 13px;border-radius:14px;background:#000b;color:#fff;font:500 15px/1.5 Jost,sans-serif}.cmp b:nth-of-type(1){left:12px}.cmp b:nth-of-type(2){right:12px}
+.cmp input{position:absolute;inset:0;z-index:2;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}.cmp:has(input:focus-visible){outline:3px solid var(--acier);outline-offset:3px}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="photo"><div class="in"><h2>Je fais aussi de la photo</h2><p>Je retouche mes images sur téléphone avec Snapseed. Je garde en couleur ce que je veux montrer et j'efface la couleur du reste. Faites glisser le curseur pour comparer.</p>
+<div class="duo"><div class="cmp"><img src="mer-apres.jpg" alt="Mur de graffitis face à la mer après retouche : couleurs vives et ciel gris"><img class="av" src="mer-avant.jpg" alt="La même photo avant retouche : sombre et à contre-jour"><i></i><b>Avant</b><b>Après</b><input type="range" min="0" max="100" value="50" aria-label="Comparer la photo de la mer avant et après retouche"></div>
+<div class="cmp"><img src="drapeau-apres.jpg" alt="Drapeau français et statue en couleur devant une façade en noir et blanc"><img class="av" src="drapeau-avant.jpg" alt="La même photo avant retouche avec toutes ses couleurs"><i></i><b>Avant</b><b>Après</b><input type="range" min="0" max="100" value="50" aria-label="Comparer la photo du drapeau avant et après retouche"></div></div></div></section>
+
+<style>
 #contact{background:#4a666d}#contact p,#contact dt{color:#f0f4f5}#contact dl div{border-color:#9db3b9}
 #contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}#contact dl{margin:0}#contact dl div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;border-top:1px solid #9db3b9;padding:12px 0;min-height:68px}#contact dt{width:90px}#contact dd{margin:0;font-size:18px;overflow-wrap:anywhere}
 footer{padding:22px var(--g);border-top:1px solid #555;font-size:14px;color:var(--doux)}@media(max-width:760px){#contact .in{grid-template-columns:minmax(0,1fr)}}
@@ -198,6 +213,7 @@ const f=()=>{a.style.left=78*Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-in
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
 const vue=document.getElementById('vue'),ia=document.getElementById('i-avant'),ip=document.getElementById('i-apres'),ba=document.getElementById('b-avant'),bp=document.getElementById('b-apres');
 const montre=v=>{ia.hidden=!v;ip.hidden=v;vue.classList.toggle('avant',v);ba.setAttribute('aria-pressed',v);bp.setAttribute('aria-pressed',!v)};ba.onclick=()=>montre(true);bp.onclick=()=>montre(false);
+for(const e of document.querySelectorAll('.cmp input'))e.oninput=()=>e.parentNode.style.setProperty('--x',e.value+'%');
 const ks=document.querySelectorAll('[data-k]');for(const e of ks)e.onclick=()=>{montre(false);for(const x of ks)x.setAttribute('aria-pressed',x.dataset.k===e.dataset.k)};
 document.getElementById('voir').onclick=()=>{const n=['07','81','66','89','74'],l=document.createElement('a');l.href='tel:+33'+n.join('').slice(1);l.textContent=n.join(' ');document.getElementById('tel').replaceChildren(l);l.focus()};
 }</script><script src="piece.js?v=6" defer></script></body></html>
