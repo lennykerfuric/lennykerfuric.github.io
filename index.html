@@ -100,9 +100,9 @@ figcaption{font-size:14px;color:#ddd;margin-top:8px}
 <div><h4>Fabriquer</h4><p>FAO sur Fusion 360, conception des mors doux pour la reprise, puis usinage sur un tour CNC Haas ST-15Y.</p></div>
 <div><h4>Contrôler</h4><p>Mesures au micromètre, au projecteur de profil et à la colonne de mesure, avec une gamme de contrôle.</p></div></div></div>
 <dl class="chif"><div><dt>d'usinage en phase 20</dt><dd>5 min 27</dd></div><div><dt>d'usinage en phase 30</dt><dd>7 min 06</dd></div><div><dt>par pièce, en série de 50</dt><dd>47,44 €</dd></div><div><dt>de tolérance de perpendicularité</dt><dd>0,05 mm</dd></div></dl>
-<div class="reg"><h4>Ce que j'ai corrigé après les premières pièces</h4><p>Les mesures montraient des cotes hors tolérance, et l'écrou M12 ne se vissait pas jusqu'au bout. J'ai repris les programmes.</p>
+<div class="reg"><h4>Ce que j'ai corrigé après les premières pièces</h4><p>Les mesures montraient des cotes hors tolérance, et le vissage de l'écrou M12 restait incomplet. J'ai donc modifié les programmes.</p>
 <table><thead><tr><th>Réglage en phase 20</th><th>Avant</th><th>Après</th><th>But</th></tr></thead><tbody>
-<tr><td>Avance de finition</td><td>F1</td><td>F0,05</td><td>Meilleur état de surface</td></tr><tr><td>Fin de gorge</td><td>Z-12,4</td><td>Z-13,9</td><td>Gorge plus adaptée</td></tr><tr><td>Fin de filetage</td><td>Z-14,9</td><td>Z-15,2</td><td>Écrou vissé à fond</td></tr></tbody></table></div>
+<tr><td>Avance de finition</td><td>F1</td><td>F0,05</td><td>Meilleur état de surface</td></tr><tr><td>Fin de gorge</td><td>Z-12,4</td><td>Z-13,9</td><td>Gorge plus adaptée</td></tr><tr><td>Fin de filetage</td><td>Z-14,9</td><td>Z-15,2</td><td>Vissage complet de l'écrou</td></tr></tbody></table></div>
 <a class="btn" href="https://canva.link/wplovnjm67v8a8e" target="_blank" rel="noopener">Voir la présentation complète</a></article>
 
 <article><div class="tete"><h3>Moderniser une imprimante 3D Creality CR-10</h3><p class="ou">Projet de Bac Pro EDPI, 2024<br>Travail en groupe</p></div>
@@ -170,4 +170,4 @@ const a=document.getElementById('avance'),h=document.documentElement;
 const f=()=>{a.style.left=78*Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-innerHeight))+'%'};
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
 document.getElementById('voir').onclick=()=>{const n=['07','81','66','89','74'],l=document.createElement('a');l.href='tel:+33'+n.join('').slice(1);l.textContent=n.join(' ');document.getElementById('tel').replaceChildren(l);l.focus()};
-}</script><script src="piece.js?v=4" defer></script></body></html>
+}</script><script src="piece.js?v=5" defer></script></body></html>
