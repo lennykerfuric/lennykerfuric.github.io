@@ -63,6 +63,21 @@ input[type=range]{width:100%;height:32px;margin:0;background:none;accent-color:#
 <p>Je suis en Licence Pro CAPPI, en alternance au bureau d'études de La Tôlerie Plastique, près du Havre. Après un Bac Pro en conception et un BTS en fabrication, je sais modéliser une pièce, écrire sa gamme et programmer son usinage. Je veux maintenant apprendre à piloter l'amélioration d'un atelier entier.</p></div></div></div></section>
 
 <style>
+#recherche{background:var(--pan);padding-bottom:0}.faits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px;margin:0 0 44px}.faits dt{font-size:15px;color:#ddd}.faits dd{margin:2px 0 0;font:500 clamp(20px,2.1vw,25px)/1.25 Jost,sans-serif;color:#fff;text-wrap:balance}
+.miss{list-style:none;margin:0;padding:0}.miss li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2px 40px;align-items:baseline;border-top:1px solid #8a8a8a;padding:15px 0}.miss h4{margin:0;font-size:21px;font-weight:500}.miss p{margin:0;color:#e2e2e2}#recherche h3{font-size:25px;margin-bottom:16px}
+@media(max-width:760px){.faits{grid-template-columns:repeat(2,minmax(0,1fr))}.miss li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="recherche"><div class="in"><h2>Ce que je recherche</h2>
+<dl class="faits"><div><dt>Poste</dt><dd>Méthodes et amélioration continue</dd></div><div><dt>Début</dt><dd>Octobre 2027</dd></div><div><dt>Durée</dt><dd>24 mois, en alternance</dd></div><div><dt>Rythme moyen par mois</dt><dd>3 semaines en entreprise, 1 semaine au CESI</dd></div><div><dt>Secteur</dt><dd>Le Havre et environ 15&nbsp;km autour</dd></div><div><dt>Entreprise</dt><dd>Un grand groupe industriel</dd></div></dl>
+<h3>Les missions qui m'intéressent</h3><ul class="miss">
+<li><h4>Améliorer un poste de travail</h4><p>C'est au cœur de ma licence cette année : gammes, moyens et postes de travail.</p></li>
+<li><h4>Analyser un problème qualité</h4><p>En BTS, j'ai mesuré mes pièces, trouvé les écarts, puis corrigé les programmes.</p></li>
+<li><h4>Moderniser la production</h4><p>J'ai déjà travaillé sur l'impression 3D et sur l'évolution d'une machine existante.</p></li>
+<li><h4>Suivre des indicateurs de production</h4><p>Qualité, coûts et délais : j'ai chiffré et planifié une série de 50 pièces en BTS.</p></li>
+<li><h4>Piloter un projet industriel</h4><p>J'ai construit des plannings Gantt en BTS et pendant mon stage chez Lusinage.</p></li>
+</ul></div></section>
+
+<style>
 #projets{background:var(--pan)} article+article{margin-top:clamp(56px,8vw,104px);padding-top:clamp(44px,6vw,72px);border-top:1px solid #8a8a8a}
 .tete{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:8px 48px;align-items:end;margin-bottom:26px}.tete p{margin:0;color:#eee}.tete .ou{font-size:15px;color:#d8d8d8}
 .photos{display:grid;gap:12px;margin:0 0 28px}.photos figure{margin:0;display:flex;flex-direction:column}
@@ -163,7 +178,7 @@ footer{padding:22px var(--g);border-top:1px solid #555;font-size:14px;color:var(
 <dl><div><dt>E-mail</dt><dd><a href="mailto:lenny.kerfu@gmail.com">lenny.kerfu@gmail.com</a></dd></div>
 <div><dt>Téléphone</dt><dd id="tel"><button class="btn" id="voir" type="button">Afficher le numéro</button></dd></div>
 <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/lenny-kerfuric/" target="_blank" rel="noopener">linkedin.com/in/lenny-kerfuric</a></dd></div>
-<div><dt>Ville</dt><dd>Le Havre (76)</dd></div></dl></div></section>
+<div><dt>Secteur</dt><dd>Le Havre et environ 15&nbsp;km autour</dd></div></dl></div></section>
 <footer><div class="in">© 2026 Lenny Kerfuric</div></footer>
 <script>{
 const a=document.getElementById('avance'),h=document.documentElement;
