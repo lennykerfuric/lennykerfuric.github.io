@@ -2,8 +2,9 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lenny Kerfuric, portfolio</title>
-<meta name="claude:search" content="Portfolio en ligne de Lenny Kerfuric, étudiant en conception et fabrication mécanique : projets d'usinage, d'impression 3D et de bureau d'études, parcours, compétences et contact. Site sombre gris anthracite avec un dessin technique de pièce en ouverture. Site personnel, CV en ligne.">
+<meta name="claude:search" content="Portfolio en ligne de Lenny Kerfuric, étudiant en conception et fabrication mécanique : projets d'usinage, d'impression 3D et de bureau d'études, parcours, compétences et contact. Site sombre gris anthracite avec une pièce en 3D qui s'usine à l'écran et se tourne à la souris. Site personnel, CV en ligne.">
 <meta name="description" content="Lenny Kerfuric, étudiant en Licence Pro CAPPI au Havre. Conception, FAO, usinage et impression 3D. Recherche une alternance pour octobre 2027.">
+<meta property="og:title" content="Lenny Kerfuric, conception et fabrication mécanique"><meta property="og:description" content="Mes projets en usinage, impression 3D et bureau d'études. Je recherche une alternance pour octobre 2027."><meta property="og:image" content="https://lennykerfuric.github.io/carte.jpg"><meta property="og:url" content="https://lennykerfuric.github.io/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="polices.css">
 <style>
 :root{color-scheme:dark;--fond:#262626;--pan:#414141;--creux:#1a1a1a;--txt:#fff;--doux:#cfcfcf;--acier:#b9ced6;--g:max(5vw,18px)}
@@ -36,34 +37,27 @@ nav{display:flex;gap:4px 22px} nav a{text-decoration:none;font-size:16px;padding
 <div class="barre" aria-hidden="true"><i id="avance"></i></div></header>
 
 <style>
-#accueil{padding-block:clamp(32px,5vw,64px) 0}
-#accueil .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px clamp(24px,4vw,56px);align-items:center}
-h1{font-weight:300;font-size:clamp(46px,7.4vw,88px);line-height:.98;margin:0 0 22px;letter-spacing:-.015em} h1 b{display:block;font-weight:700}
+#accueil{position:relative;padding-block:0;background:radial-gradient(90% 80% at 74% 38%,#4c5f65 0,#333a3c 42%,#262626 78%)}
+.hero{position:relative;max-width:1180px;margin:auto;min-height:min(760px,calc(100vh - 66px));display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.dit{position:relative;z-index:1;width:min(44%,500px);pointer-events:none}.dit a{pointer-events:auto}
+h1{font-weight:300;font-size:clamp(50px,8.4vw,116px);line-height:.92;margin:0 0 24px;letter-spacing:-.02em}h1 b{display:block;font-weight:700}
 .but{font-size:18px;color:#fff;margin-bottom:26px}.act{display:flex;flex-wrap:wrap;gap:12px}
-.plan{margin:0}.plan svg{display:block;width:100%;height:auto}
-.plan figcaption{font-size:14px;color:var(--doux);margin-top:4px}
-.trait{fill:none;stroke:#fff;stroke-width:3;stroke-linejoin:round}.fin{fill:none;stroke:#8f9a9e;stroke-width:1.4}.axe{stroke:var(--acier);stroke-width:1.4;stroke-dasharray:22 6 4 6}
-.plan text{fill:#fff;font:500 21px Jost,sans-serif;text-anchor:middle}
-.dess{stroke-dasharray:1;animation:d 2.2s ease-out both}@keyframes d{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.large{max-width:1180px;margin:auto}.qui{margin-top:clamp(40px,6vw,72px);margin-right:min(var(--g)*-1,(1180px - 100vw)/2);background:var(--pan);border-radius:32px 0 0 0;padding:clamp(26px,4vw,48px);display:flex;gap:clamp(22px,4vw,52px);align-items:center}
+#scene{position:absolute;top:0;bottom:90px;left:34%;right:calc(50% - 50vw)}#scene canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#scene canvas:active{cursor:grabbing}
+#scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.trois #scene img{display:none}
+.cmd{position:absolute;z-index:1;right:0;bottom:30px;width:min(54%,600px);display:none;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center}.trois .cmd{display:grid}
+.cmd p{margin:0;color:#fff;font:500 18px/1.3 Jost,sans-serif;min-height:24px}.cmd .btn{grid-row:span 2}
+input[type=range]{width:100%;height:32px;margin:0;background:none;accent-color:#fff;cursor:pointer}
+.qui{margin-right:min(var(--g)*-1,(1180px - 100vw)/2);background:var(--pan);border-radius:32px 0 0 0;padding:clamp(26px,4vw,48px);display:flex;gap:clamp(22px,4vw,52px);align-items:center}.large{max-width:1180px;margin:auto}
 .qui img{width:clamp(120px,15vw,180px);height:auto;aspect-ratio:1;border-radius:50%;flex:none}.qui h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}.qui p{margin:0;color:#eee}
-@media(max-width:820px){#accueil .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.qui{flex-direction:column;align-items:flex-start}}
+@media(max-width:820px){.hero{min-height:0;padding:34px 0 30px}.dit{width:auto}#scene{position:relative;inset:auto;height:min(78vw,380px);margin:8px calc(var(--g)*-1) 0}.cmd{position:static;width:auto;margin-top:8px}h1{font-size:clamp(58px,17vw,96px)}}
+@media(max-width:560px){.qui{flex-direction:column;align-items:flex-start}}
 </style>
-<section id="accueil"><div class="in">
-<div><h1>Lenny <b>Kerfuric</b></h1>
+<section id="accueil"><div class="hero">
+<div class="dit"><h1>Lenny <b>Kerfuric</b></h1>
 <p class="but">Je conçois des pièces et je prépare leur fabrication. Je recherche une alternance en octobre 2027, pour le Mastère Manager de la performance et de l'innovation industrielle du CESI Rouen.</p>
 <div class="act"><a class="btn plein" href="#projets">Voir mes projets</a><a class="btn" href="CV-Lenny-Kerfuric.pdf" target="_blank" rel="noopener">Ouvrir mon CV</a></div></div>
-<figure class="plan"><svg viewBox="0 0 780 560" role="img" aria-label="Dessin de l'appui d'amortisseur vu de côté, avec ses cotes principales">
-<defs><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d5457"/><stop offset=".32" stop-color="#8d999e"/><stop offset=".55" stop-color="#555d60"/><stop offset="1" stop-color="#2d3133"/></linearGradient>
-<radialGradient id="s" gradientUnits="userSpaceOnUse" cx="640" cy="235" r="215"><stop offset="0" stop-color="#b4c1c6"/><stop offset=".45" stop-color="#6b7579"/><stop offset="1" stop-color="#2d3133"/></radialGradient></defs>
-<g fill="url(#m)"><path d="M100 268l10-10h84v84h-84l-10-10z"/><path d="M194 265h17v70h-17z"/><path d="M211 221l7-7h287v172h-287l-7-7z"/><path d="M505 130l8-26h54l8 26v340l-8 26h-54l-8-26z"/></g>
-<path fill="url(#s)" d="M575 167h19a133 133 0 0 1 0 266h-19z"/>
-<g class="fin"><path d="M108 264h86M108 336h86M110 258v84M218 214v172M505 202h70M505 398h70M594 167v266"/></g>
-<g class="trait"><path class="dess" pathLength="1" d="M194 258h-84l-10 10v64l10 10h84M194 258v7h17v70h-17v7M211 265v-44l7-7h287M211 335v44l7 7h287M505 130l8-26h54l8 26v340l-8 26h-54l-8-26zM575 167h19a133 133 0 0 1 0 266h-19"/></g>
-<path class="axe" d="M66 300H760"/>
-<g class="fin"><path d="M100 250V52M211 208V52M505 122V52M594 160V52M100 64H594M78 214h130M78 386h130M84 214v172"/><path d="M94 70l12-12M205 70l12-12M499 70l12-12M588 70l12-12M78 220l12-12M78 392l12-12M712 238l44-46"/><path d="M150 346v64"/></g>
-<text x="155" y="48">15,9</text><text x="358" y="48">42</text><text x="549" y="48">12,75</text><text transform="translate(70 300) rotate(-90)">Ø24,6 e7</text><text x="150" y="434">M12</text><text x="742" y="182">Ø38</text>
-</svg><figcaption>Appui d'amortisseur en aluminium EN AW-2017, la pièce que j'ai industrialisée en BTS. Cotes en mm.</figcaption></figure>
+<div id="scene"><img src="piece-3d.png" alt="Appui d'amortisseur en aluminium, modélisé en 3D"></div>
+<div class="cmd"><p id="etape">Pièce finie</p><button class="btn" id="rejouer" type="button">Rejouer l'usinage</button><input id="usinage" type="range" min="0" max="1000" value="1000" aria-label="Avancement de l'usinage"></div>
 </div>
 <div class="large"><div class="qui"><img src="lenny.jpg" alt="Portrait de Lenny Kerfuric" width="180" height="180"><div><h2>Qui suis-je ?</h2>
 <p>Je suis en Licence Pro CAPPI, en alternance au bureau d'études de La Tôlerie Plastique, près du Havre. Après un Bac Pro en conception et un BTS en fabrication, je sais modéliser une pièce, écrire sa gamme et programmer son usinage. Je veux maintenant apprendre à piloter l'amélioration d'un atelier entier.</p></div></div></div></section>
@@ -73,12 +67,15 @@ h1{font-weight:300;font-size:clamp(46px,7.4vw,88px);line-height:.98;margin:0 0 2
 .tete{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:8px 48px;align-items:end;margin-bottom:26px}.tete p{margin:0;color:#eee}.tete .ou{font-size:15px;color:#d8d8d8}
 .photos{display:grid;gap:12px;margin:0 0 28px}.photos figure{margin:0;display:flex;flex-direction:column}
 .photos img{width:100%;height:auto;object-fit:cover;border-radius:18px;background:#000}.photos .ct{object-fit:contain}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.photos img{animation:entre linear both;animation-timeline:view();animation-range:entry 0 entry 70%}@keyframes entre{from{scale:.93}to{scale:1}}}}
 figcaption{font-size:14px;color:#ddd;margin-top:8px}
 .quatre{grid-template-columns:repeat(4,minmax(0,1fr))}.quatre img{aspect-ratio:1}.deux{grid-template-columns:repeat(2,minmax(0,1fr))}.deux img{aspect-ratio:1.15}
 .txt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-bottom:28px}.txt p{margin:0;color:#e2e2e2}
 .chif{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0 0 30px}.chif dt{font-size:15px;color:#ddd}.chif div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.chif dd{margin:0;font:500 clamp(25px,3.2vw,38px)/1.15 Jost,sans-serif;color:var(--acier)}
+.trait{fill:none;stroke:#fff;stroke-width:3;stroke-linejoin:round}.fin{fill:none;stroke:#8f9a9e;stroke-width:1.4}.axe{stroke:var(--acier);stroke-width:1.4;stroke-dasharray:22 6 4 6}
+.duo text{fill:#fff;font:500 21px Jost,sans-serif;text-anchor:middle}.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:center;margin-bottom:34px}.duo figure{margin:0}.duo svg{display:block;width:100%;height:auto}.duo .txt{grid-template-columns:minmax(0,1fr);margin:0}
 .reg{background:var(--fond);border-radius:24px;padding:clamp(20px,3vw,34px);margin-bottom:28px}table{border-collapse:collapse;width:100%;margin-top:14px}th,td{text-align:left;padding:11px 12px 11px 0;border-top:1px solid #5a5a5a;vertical-align:top}th{font-weight:600;font-size:14px;color:var(--doux);border:0}td:nth-child(2),td:nth-child(3){white-space:nowrap}td:nth-child(3){color:var(--acier);font-weight:600}
-@media(max-width:760px){.tete,.txt{grid-template-columns:minmax(0,1fr)}.quatre,.chif{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:14px}}
+@media(max-width:760px){.tete,.txt,.duo{grid-template-columns:minmax(0,1fr)}.quatre,.chif{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:14px}}
 </style>
 <section id="projets"><div class="in"><h2>Mes projets</h2>
 
@@ -88,9 +85,20 @@ figcaption{font-size:14px;color:#ddd;margin-top:8px}
 <figure><img src="ph20.jpg" alt="Pièce tournée, serrée dans trois mors durs"><figcaption>Phase 20, mors durs</figcaption></figure>
 <figure><img src="ph30b.jpg" alt="Fraisage de l'hexagone, dôme usiné au premier plan"><figcaption>Phase 30, mors doux</figcaption></figure>
 <figure><img style="object-position:50% 25%" src="piece.jpg" alt="Pièce en aluminium finie, posée sur une table"><figcaption>Pièce usinée</figcaption></figure></div>
+<div class="duo"><figure><svg viewBox="0 0 780 560" role="img" aria-label="Dessin de l'appui d'amortisseur vu de côté, avec ses cotes principales">
+<defs><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d5457"/><stop offset=".32" stop-color="#8d999e"/><stop offset=".55" stop-color="#555d60"/><stop offset="1" stop-color="#2d3133"/></linearGradient>
+<radialGradient id="s" gradientUnits="userSpaceOnUse" cx="640" cy="235" r="215"><stop offset="0" stop-color="#b4c1c6"/><stop offset=".45" stop-color="#6b7579"/><stop offset="1" stop-color="#2d3133"/></radialGradient></defs>
+<g fill="url(#m)"><path d="M100 268l10-10h84v84h-84l-10-10z"/><path d="M194 265h17v70h-17z"/><path d="M211 221l7-7h287v172h-287l-7-7z"/><path d="M505 130l8-26h54l8 26v340l-8 26h-54l-8-26z"/></g>
+<path fill="url(#s)" d="M575 167h19a133 133 0 0 1 0 266h-19z"/>
+<g class="fin"><path d="M108 264h86M108 336h86M110 258v84M218 214v172M505 202h70M505 398h70M594 167v266"/></g>
+<g class="trait"><path d="M194 258h-84l-10 10v64l10 10h84M194 258v7h17v70h-17v7M211 265v-44l7-7h287M211 335v44l7 7h287M505 130l8-26h54l8 26v340l-8 26h-54l-8-26zM575 167h19a133 133 0 0 1 0 266h-19"/></g>
+<path class="axe" d="M66 300H760"/>
+<g class="fin"><path d="M100 250V52M211 208V52M505 122V52M594 160V52M100 64H594M78 214h130M78 386h130M84 214v172"/><path d="M94 70l12-12M205 70l12-12M499 70l12-12M588 70l12-12M78 220l12-12M78 392l12-12M712 238l44-46"/><path d="M150 346v64"/></g>
+<text x="155" y="48">15,9</text><text x="358" y="48">42</text><text x="549" y="48">12,75</text><text transform="translate(70 300) rotate(-90)">Ø24,6 e7</text><text x="150" y="434">M12</text><text x="742" y="182">Ø38</text>
+</svg><figcaption>Les cotes principales de la pièce, en mm, en aluminium EN AW-2017</figcaption></figure>
 <div class="txt"><div><h4>Préparer</h4><p>Analyse du dessin de définition et de ses tolérances, choix d'un brut Ø60 × 120 mm, gamme et contrats de phase.</p></div>
 <div><h4>Fabriquer</h4><p>FAO sur Fusion 360, conception des mors doux pour la reprise, puis usinage sur un tour CNC Haas ST-15Y.</p></div>
-<div><h4>Contrôler</h4><p>Mesures au micromètre, au projecteur de profil et à la colonne de mesure, avec une gamme de contrôle.</p></div></div>
+<div><h4>Contrôler</h4><p>Mesures au micromètre, au projecteur de profil et à la colonne de mesure, avec une gamme de contrôle.</p></div></div></div>
 <dl class="chif"><div><dt>d'usinage en phase 20</dt><dd>5 min 27</dd></div><div><dt>d'usinage en phase 30</dt><dd>7 min 06</dd></div><div><dt>par pièce, en série de 50</dt><dd>47,44 €</dd></div><div><dt>de tolérance de perpendicularité</dt><dd>0,05 mm</dd></div></dl>
 <div class="reg"><h4>Ce que j'ai corrigé après les premières pièces</h4><p>Les mesures montraient des cotes hors tolérance, et l'écrou M12 ne se vissait pas jusqu'au bout. J'ai repris les programmes.</p>
 <table><thead><tr><th>Réglage en phase 20</th><th>Avant</th><th>Après</th><th>But</th></tr></thead><tbody>
@@ -113,23 +121,28 @@ figcaption{font-size:14px;color:#ddd;margin-top:8px}
 <div class="photos deux">
 <figure><img class="ct" style="background:#e6e6e6" src="slicer.jpg" alt="Trois pièces du logo disposées sur le plateau dans Bambu Studio"><figcaption>Préparation de l'impression dans Bambu Studio</figcaption></figure>
 <figure><img class="ct" style="background:#fff" src="logo3d.jpg" alt="Logo de l'entreprise imprimé en 3D, bleu et gris"><figcaption>Le logo de l'entreprise, imprimé en PLA</figcaption></figure></div>
-<div class="txt"><div><h4>Du modèle à l'objet</h4><p>Modélisation du logo de l'entreprise sous SolidWorks, puis impression en plusieurs pièces sur une Bambu Lab X1 Carbon.</p></div>
+<div class="txt"><div><h4>Du modèle à l'objet</h4><p>Modélisation du logo de l'entreprise sous SolidWorks, puis impression en plusieurs pièces sur une Bambu Lab X1 Carbon. Un seul plateau demandait 18 h 23 d'impression, d'après le logiciel.</p></div>
 <div><h4>Du devis à la livraison</h4><p>Modélisation et mise en plan d'un arbre mécanique en acier, avec le suivi de toute l'affaire : chiffrage, commande et livraison.</p></div>
 <div><h4>Un projet de drone terrestre</h4><p>Participation au lancement du projet de recherche, bon de commande du véhicule de test et planning Gantt.</p></div></div></article>
 </div></section>
 
 <style>
-.ligne{list-style:none;margin:0;padding:0;border-left:1px solid #999}.ligne li{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 28px;padding:0 0 34px 34px}.ligne li:last-child{padding-bottom:0}
-.ligne li::before{content:"";position:absolute;left:-3px;top:4px;width:5px;height:44px;border-radius:3px;background:#fff}
-.ligne time{white-space:nowrap;font:500 24px/1.25 Jost,sans-serif}.ligne p{margin:0}@media(max-width:560px){.ligne li{grid-template-columns:minmax(0,1fr);padding-left:24px}}
+.gantt{list-style:none;margin:0;padding:0}.gantt li,.ans{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px}.gantt li{border-top:1px solid #4d4d4d}.gantt h4,.gantt p{margin:0}.gantt li>div:first-child{padding:18px 0}.gantt p{font-size:15px;line-height:1.5;margin-top:4px}
+.piste,.ans div{position:relative;min-height:44px;background:repeating-linear-gradient(90deg,#4d4d4d 0 1px,#0000 1px 16.6667%) 8.3333% 0}.ans div{background:none;min-height:30px}.ans span{position:absolute;transform:translateX(-50%);color:var(--doux);font:500 16px Jost,sans-serif}
+.piste i{position:absolute;top:calc(50% - 13px);height:26px;border-radius:13px;background:#fff;min-width:14px}.piste .f{background:#6f929c}.piste .v{background:none;border:2px dashed #fff}.piste span{position:absolute;top:calc(50% - 13px);font:500 16px/26px Jost,sans-serif;white-space:nowrap;margin-inline:6px}
+.cle{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:22px}.cle span{display:flex;align-items:center;gap:9px}.cle i{width:26px;height:12px;border-radius:6px;background:#fff}.cle .f{background:#6f929c}
+@media(max-width:760px){.gantt li{grid-template-columns:minmax(0,1fr);padding-bottom:16px}.gantt li>div:first-child{padding-bottom:4px}.ans{display:none}}
 </style>
-<section id="parcours"><div class="in"><h2>Mon parcours</h2><ol class="ligne">
-<li><time>2026 / 2027</time><div><h4>Technicien bureau d'études et méthodes, en alternance</h4><p>La Tôlerie Plastique, Octeville-sur-Mer. Habillages plastiques sur mesure sous SolidWorks, gammes de fabrication, programmation sous SWOOD CAM et conception de gabarits.</p></div></li>
-<li><time>2026 / 2027</time><div><h4>Licence Pro CAPPI, parcours Process de fabrication</h4><p>Pôle Formation UIMM Rouen-Dieppe, Mesnil-Esnard. Optimisation de la production, amélioration continue et fabrication additive.</p></div></li>
-<li><time>2024 / 2026</time><div><h4>BTS CPRP, Conception des processus de réalisation de produits</h4><p>Lycée Jules Siegfried, Le Havre. Gammes de production, programmation et amélioration de l'usinage.</p></div></li>
-<li><time>2025</time><div><h4>Stage en bureau d'études mécaniques</h4><p>Lusinage, Le Petit-Quevilly. Modélisation, mises en plan et impression 3D.</p></div></li>
-<li><time>2022 / 2024</time><div><h4>Bac Pro EDPI, mention assez bien</h4><p>Lycée Jules Siegfried, Le Havre. CAO, plans, nomenclatures et analyse fonctionnelle.</p></div></li>
-<li><time>2023</time><div><h4>Stage en bureau d'études CVC</h4><p>BET INCA. Chauffage, ventilation et climatisation.</p></div></li></ol></div></section>
+<section id="parcours"><div class="in"><h2>Mon parcours</h2><p class="cle"><span><i class="f"></i>Formation</span><span><i></i>Entreprise</span></p>
+<div class="ans" aria-hidden="true"><span style="display:none"></span><div style="grid-column:2"><span style="left:8.33%">2023</span><span style="left:25.0%">2024</span><span style="left:41.67%">2025</span><span style="left:58.33%">2026</span><span style="left:75.0%">2027</span><span style="left:91.67%">2028</span></div></div><ol class="gantt">
+<li><div><h4>Mastère Manager de la performance et de l'innovation industrielle</h4><p>CESI Rouen. C'est la formation que je vise : je cherche l'entreprise qui m'accueillera en alternance.</p></div><div class="piste"><i class="v" style="left:88.0%;width:12.0%"></i><span style="right:13.5%">Octobre 2027</span></div></li>
+<li><div><h4>Licence Pro CAPPI, parcours Process de fabrication</h4><p>Pôle Formation UIMM Rouen-Dieppe, Mesnil-Esnard. Optimisation de la production, amélioration continue et fabrication additive.</p></div><div class="piste"><i class="f" style="left:70.0%;width:15.83%"></i><span style="right:31.5%">2026 / 2027</span></div></li>
+<li><div><h4>Technicien bureau d'études et méthodes, en alternance</h4><p>La Tôlerie Plastique, Octeville-sur-Mer. Habillages plastiques sur mesure sous SolidWorks, gammes de fabrication, programmation sous SWOOD CAM et conception de gabarits.</p></div><div class="piste"><i class="t" style="left:70.0%;width:15.83%"></i><span style="right:31.5%">2026 / 2027</span></div></li>
+<li><div><h4>BTS CPRP, Conception des processus de réalisation de produits</h4><p>Lycée Jules Siegfried, Le Havre. Gammes de production, programmation et amélioration de l'usinage.</p></div><div class="piste"><i class="f" style="left:36.17%;width:30.5%"></i><span style="left:68.17%">2024 / 2026</span></div></li>
+<li><div><h4>Stage en bureau d'études mécaniques</h4><p>Lusinage, Le Petit-Quevilly. Modélisation, mises en plan et impression 3D.</p></div><div class="piste"><i class="t" style="left:48.33%;width:2.17%"></i><span style="left:52.0%">Été 2025</span></div></li>
+<li><div><h4>Bac Pro EDPI, mention assez bien</h4><p>Lycée Jules Siegfried, Le Havre. CAO, plans, nomenclatures et analyse fonctionnelle.</p></div><div class="piste"><i class="f" style="left:2.83%;width:30.5%"></i><span style="left:34.83%">2022 / 2024</span></div></li>
+<li><div><h4>Stage en bureau d'études CVC</h4><p>BET INCA. Chauffage, ventilation et climatisation.</p></div><div class="piste"><i class="t" style="left:15.33%;width:2.17%"></i><span style="left:19.0%">2023</span></div></li>
+</ol></div></section>
 
 <style>
 #competences{background:var(--creux)}.comp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px}.comp h3{font-size:25px}.comp ul{margin:0;padding:0;list-style:none}.comp li{padding:10px 0;border-top:1px solid #555;color:#e2e2e2}
@@ -142,7 +155,8 @@ figcaption{font-size:14px;color:#ddd;margin-top:8px}
 <p class="bas">Langues : français, langue maternelle ; anglais, niveau A2/B1. En dehors des études : modélisation 3D, photographie et nouvelles technologies.</p></div></section>
 
 <style>
-#contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}#contact dl{margin:0}#contact dl div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;border-top:1px solid #777;padding:12px 0;min-height:68px}#contact dt{width:90px;color:var(--doux)}#contact dd{margin:0;font-size:18px;overflow-wrap:anywhere}
+#contact{background:#4a666d}#contact p,#contact dt{color:#f0f4f5}#contact dl div{border-color:#9db3b9}
+#contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}#contact dl{margin:0}#contact dl div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;border-top:1px solid #9db3b9;padding:12px 0;min-height:68px}#contact dt{width:90px}#contact dd{margin:0;font-size:18px;overflow-wrap:anywhere}
 footer{padding:22px var(--g);border-top:1px solid #555;font-size:14px;color:var(--doux)}@media(max-width:760px){#contact .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="contact"><div class="in"><div><h2>Me contacter</h2><p>Vous cherchez un alternant en méthodes, en production ou en amélioration continue pour octobre 2027 ? Écrivez-moi, je vous répondrai avec plaisir.</p><a class="btn plein" href="CV-Lenny-Kerfuric.pdf" target="_blank" rel="noopener">Ouvrir mon CV</a></div>
@@ -156,4 +170,4 @@ const a=document.getElementById('avance'),h=document.documentElement;
 const f=()=>{a.style.left=78*Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-innerHeight))+'%'};
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
 document.getElementById('voir').onclick=()=>{const n=['07','81','66','89','74'],l=document.createElement('a');l.href='tel:+33'+n.join('').slice(1);l.textContent=n.join(' ');document.getElementById('tel').replaceChildren(l);l.focus()};
-}</script></body></html>
+}</script><script src="piece.js" defer></script></body></html>
