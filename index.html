@@ -114,7 +114,7 @@ table{border-collapse:collapse;width:100%;margin-top:18px}th,td{text-align:left;
 <div class="film vient">
 <figure><img draggable="false" loading="lazy" src="fao.jpg?v=2" alt="FAO sur Fusion 360 : parcours d'outil de contournage sur l'appui d'amortisseur"><figcaption>Simulation sur Fusion 360</figcaption></figure>
 <figure><img draggable="false" loading="lazy" src="ph20.jpg?v=2" alt="Usinage CNC en phase 20 : pièce tournée, serrée dans trois mors durs"><figcaption>Phase 20 avec mors durs</figcaption></figure>
-<figure><img draggable="false" loading="lazy" src="ph30b.jpg?v=2" alt="Usinage CNC en phase 30 : fraisage de l'hexagone de l'appui d'amortisseur"><figcaption>Phase 30 avec mors doux</figcaption></figure>
+<figure><img draggable="false" loading="lazy" src="ph30b.jpg?v=2" alt="Usinage CNC en phase 30 : fraisage du six pans de l'appui d'amortisseur"><figcaption>Phase 30 avec mors doux</figcaption></figure>
 <figure><img draggable="false" loading="lazy" style="object-position:50% 25%" src="piece.jpg?v=2" alt="Appui d'amortisseur en aluminium terminé, posé sur une table"><figcaption>Pièce usinée</figcaption></figure></div>
 <div class="dur"><h3>Le plus difficile a été l'usinage</h3><p>Il fallait bien connaître la machine alors que je suis plus à l'aise sur ordinateur. Mes professeurs m'ont aidé et c'est en pratiquant que j'ai appris. Ce passage à l'atelier m'aide aujourd'hui à comprendre ce que je demande quand je dessine une pièce.</p></div>
 <p class="cout">L'usinage prend 5 min 27 en phase 20 et 7 min 06 en phase 30. Pour une série de 50, j'ai calculé un coût de 47,44 € par pièce.</p>
@@ -218,4 +218,4 @@ const montre=v=>{ia.hidden=!v;ip.hidden=v;vue.classList.toggle('avant',v);ba.set
 for(const e of document.querySelectorAll('.cmp input'))e.oninput=()=>e.parentNode.style.setProperty('--x',e.value+'%');
 const ks=document.querySelectorAll('[data-k]');for(const e of ks)e.onclick=()=>{montre(false);for(const x of ks)x.setAttribute('aria-pressed',x.dataset.k===e.dataset.k)};
 document.getElementById('voir').onclick=()=>{const n=['07','81','66','89','74'],l=document.createElement('a');l.href='tel:+33'+n.join('').slice(1);l.textContent=n.join(' ');document.getElementById('tel').replaceChildren(l);l.focus()};
-}</script><script src="piece.js?v=17" defer></script></body></html>
+}</script><script src="piece.js?v=18" defer></script></body></html>
