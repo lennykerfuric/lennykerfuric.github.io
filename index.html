@@ -27,9 +27,7 @@ img{display:block;max-width:100%} :focus-visible{outline:3px solid var(--acier);
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 24px;border-radius:24px;border:2px solid #fff;background:none;color:#fff;font-size:17px;font-weight:500;text-decoration:none;cursor:pointer}
 .btn.plein,.btn:hover{background:#fff;color:#262626}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><style>.evite{position:fixed;left:12px;top:-80px;z-index:99;padding:12px 18px;border-radius:24px;background:#fff;color:#12335a;font-weight:700;text-decoration:none}.evite:focus{top:12px}main:focus{outline:none}</style></head><body><a class="evite" href="#contenu">Aller au contenu</a>
-
-<style>
+</style><style>.evite{position:fixed;left:12px;top:-80px;z-index:99;padding:12px 18px;border-radius:24px;background:#fff;color:#12335a;font-weight:700;text-decoration:none}.evite:focus{top:12px}main:focus{outline:none}</style><style>
 header{position:sticky;top:0;z-index:5;background:var(--fond);padding:0 var(--g)}
 header .in{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px}
 header b{font:600 19px Jost,sans-serif;white-space:nowrap} header b a{text-decoration:none}
@@ -37,13 +35,6 @@ nav{display:flex;gap:4px 22px} nav a{text-decoration:none;font-size:16px;padding
 .barre{position:absolute;left:0;right:0;bottom:0;height:1px;background:#777}
 .barre i{position:absolute;left:0;top:-2px;height:5px;width:22%;border-radius:3px;background:#fff}
 @media(max-width:640px){header b{display:none}nav{width:100%;justify-content:space-between;gap:8px}nav a{font-size:15px}}
-</style>
-<header><div class="in"><b><a href="#accueil">Lenny Kerfuric</a></b>
-<nav aria-label="Sections"><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav></div>
-<div class="barre" aria-hidden="true"><i id="avance"></i></div></header>
-<main id="contenu" tabindex="-1">
-
-<style>
 #accueil{position:relative;padding-block:0;background:radial-gradient(90% 80% at 74% 38%,#4c5f65 0,#333a3c 42%,#262626 78%)}
 .hero{position:relative;max-width:1180px;margin:auto;min-height:min(760px,calc(100vh - 66px));display:flex;flex-direction:column;justify-content:center;padding:40px 0}
 .dit{position:relative;z-index:1;width:min(44%,500px);pointer-events:none}.dit a{pointer-events:auto}
@@ -60,30 +51,9 @@ input[type=range]{width:100%;height:32px;margin:0;background:none;accent-color:#
 .qui img{width:clamp(120px,15vw,180px);height:auto;aspect-ratio:1;border-radius:50%;flex:none}.qui h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}.qui p{margin:0;color:#eee}.qui .suite{margin-top:12px}.qui .moi{font:500 clamp(20px,2.2vw,25px)/1.3 Jost,sans-serif;color:#fff;margin-bottom:12px;max-width:none;text-wrap:balance}
 @media(max-width:820px){.hero{min-height:0;padding:34px 0 30px}.dit{width:auto}#scene{position:relative;inset:auto;height:min(78vw,380px);margin:8px calc(var(--g)*-1) 0}.cmd{position:static;width:auto;margin-top:8px}h1{font-size:clamp(50px,15vw,88px)}}
 @media(max-width:560px){.qui{flex-direction:column;align-items:flex-start}}
-</style>
-<section id="accueil"><div class="hero">
-<div class="dit"><h1>Lenny <b>Kerfuric</b></h1>
-<p class="cherche">Je cherche une alternance en méthodes et amélioration continue</p>
-<p class="but">À partir d'octobre 2027 au Havre ou dans son agglomération pour préparer le Mastère Manager de la performance et de l'innovation industrielle du CESI Rouen.</p>
-<div class="act"><a class="btn plein" href="#projets">Voir mes projets</a><a class="btn" href="CV-Lenny-Kerfuric.pdf?v=6" data-goatcounter-click="ouvre-cv" data-goatcounter-title="Ouvre le CV" target="_blank" rel="noopener noreferrer">Ouvrir mon CV</a></div></div>
-<div id="scene"><img draggable="false" src="piece-3d.webp" alt="Appui d'amortisseur en aluminium, modélisé en 3D"></div>
-<div class="cmd"><p id="etape">Pièce finie</p><button class="btn" id="rejouer" type="button">Rejouer</button><input id="usinage" type="range" min="0" max="1000" value="1000" aria-label="Avancement de l'usinage"></div>
-</div>
-<div class="large"><div class="qui"><img draggable="false" src="lenny.jpg?v=2" alt="Portrait de Lenny Kerfuric" width="180" height="180"><div><h2>Qui suis-je ?</h2>
-<p class="moi">Je m'appelle Lenny Kerfuric, j'ai 22 ans et j'habite au Havre.</p>
-<p>Après un Bac Pro EDPI orienté conception, j'ai choisi le BTS CPRP pour apprendre la fabrication. Je suis aujourd'hui en Licence Pro CAPPI, en alternance au bureau d'études de La Tôlerie Plastique à Octeville-sur-Mer.</p>
-<p class="suite">Je sais concevoir une pièce, préparer sa fabrication et corriger ce qui ne va pas. C'est ce que je veux faire en méthodes.</p></div></div></div></section>
-
-<style>
 #recherche{background:var(--pan)}.faits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px;margin:0 0 44px}.faits dt{font-size:15px;color:#ddd}.faits dd{margin:2px 0 0;font:500 clamp(20px,2.1vw,25px)/1.25 Jost,sans-serif;color:#fff;text-wrap:balance}
 .envie{margin:0;color:#e2e2e2}#recherche h3{font-size:25px;margin-bottom:16px}
 @media(max-width:760px){.faits{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section id="recherche"><div class="in"><h2>Ce que je recherche</h2>
-<dl class="faits"><div><dt>Poste</dt><dd>Méthodes et amélioration continue</dd></div><div><dt>Formation</dt><dd>Mastère au CESI Rouen</dd></div><div><dt>Début</dt><dd>Octobre 2027</dd></div><div><dt>Durée</dt><dd>24 mois en alternance</dd></div><div><dt>Rythme moyen par mois</dt><dd>3 semaines en entreprise et 1 semaine au CESI</dd></div><div><dt>Secteur</dt><dd>Le Havre et son agglomération</dd></div></dl>
-<h3>Les missions qui m'intéressent</h3><p class="envie">Je souhaite participer à l'amélioration des postes de travail, à l'analyse des problèmes qualité et à la modernisation de la production. En BTS, j'ai déjà contrôlé mes pièces, identifié les écarts et corrigé mes programmes d'usinage.</p></div></section>
-
-<style>
 .titre{font-weight:300;font-size:clamp(40px,6.6vw,84px);line-height:1.04;letter-spacing:-.015em;margin:0}.titre b{display:block;font-weight:700}
 .ou{font-size:17px;line-height:1.5;margin:18px 0 0}figure{margin:0}figcaption{font-size:14px;margin-top:9px}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.vient{animation:entre linear both;animation-timeline:view();animation-range:entry 0 entry 80%}@keyframes entre{from{transform:scale(.96)}to{transform:none}}}}
@@ -99,7 +69,61 @@ input[type=range]{width:100%;height:32px;margin:0;background:none;accent-color:#
 .corr{margin-top:clamp(44px,6vw,76px);margin-right:min(var(--g)*-1,(1180px - 100vw)/2);padding:clamp(28px,4vw,52px) max(var(--g),(100vw - 1180px)/2) clamp(28px,4vw,44px) clamp(24px,4vw,52px);background:#000;color:#fff;border-radius:32px 0 0 0}.corr h3{font-size:clamp(24px,2.8vw,32px)}
 table{border-collapse:collapse;width:100%;margin-top:18px}th,td{text-align:left;padding:13px 12px 13px 0;border-top:1px solid #4d4d4d;vertical-align:top}th{font-weight:600;font-size:14px;color:var(--doux);border:0}td:nth-child(2),td:nth-child(3){white-space:nowrap}td:nth-child(2){color:#b5b5b5}td:nth-child(3){font-weight:600}
 @media(max-width:820px){.plan2{grid-template-columns:minmax(0,1fr)}.film img{height:46vw}}@media(max-width:560px){table{font-size:14px}}
-</style>
+#lusinage{background:#fff;color:#12335a}#lusinage p,#lusinage figcaption{color:#34506f}#lusinage a{color:#1466d8}#lusinage .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,56px) clamp(28px,5vw,72px);align-items:center}
+[data-piece]{position:relative;aspect-ratio:var(--p,1)}[data-piece] canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}[data-piece] canvas:active{cursor:grabbing}[data-piece] img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;border-radius:0}[data-piece].ok img{display:none}.imp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;align-items:center;margin-top:14px}.imp p{grid-column:1;margin:0;color:inherit;font:500 18px/1.3 Jost,sans-serif;min-height:24px}.imp input{grid-column:1;width:100%;height:32px;margin:0;background:none;accent-color:#12335a;cursor:pointer}.imp button{grid-column:2;grid-row:1/3;min-height:48px;padding:8px 20px;border-radius:24px;border:2px solid #12335a;background:none;color:#12335a;font:500 17px Jost,sans-serif;cursor:pointer}.imp button:hover{background:#12335a;color:#fff}@media(max-width:420px){.imp{grid-template-columns:minmax(0,1fr)}.imp button{grid-column:1;grid-row:auto;justify-self:start}}[data-piece=logo],[data-piece=arbre]{background:linear-gradient(#f1f3f5,#d3d9de);border-radius:18px;overflow:hidden}.logo img{width:100%;height:auto}.logo figcaption{text-align:center}.fait{list-style:none;margin:34px 0 0;padding:0}.fait li{border-top:1px solid #b9cadd;padding:17px 0}.fait h4{font-size:22px;font-weight:600;margin:0 0 3px}.fait p{margin:0}
+#lusinage .bleu{margin-top:18px;border-color:#12335a;color:#12335a}#lusinage .bleu:hover{background:#12335a;color:#fff}.logo{display:grid;gap:28px}.logo .pl{border-radius:18px;display:block}
+@media(max-width:820px){#lusinage .in{grid-template-columns:minmax(0,1fr)}.logo{display:contents}.logo .arbre{order:-1}.logo figure:not(.arbre){order:2}}
+#imprimante{background:#000;--r:#ff453c}#imprimante .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8px clamp(28px,4vw,60px);align-items:center}.tt{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px}
+.bascule{display:inline-flex;border:2px solid #fff;border-radius:26px;padding:4px}.bascule button{font:500 17px Jost,sans-serif;color:#fff;background:none;border:0;border-radius:20px;min-height:44px;padding:0 24px;cursor:pointer}.bascule button[aria-pressed=true]{background:#fff;color:#000}
+.vue{position:relative;aspect-ratio:1;margin:0}.vue img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s}.vue img[hidden]{display:block;opacity:0}
+.pt{position:absolute;width:44px;height:44px;margin:-22px;padding:0;border:0;background:none;cursor:pointer;transition:opacity .3s}.pt::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--r);box-shadow:0 0 0 3px #fff;transition:inset .25s}.pt[aria-pressed=true]::before{inset:8px;box-shadow:0 0 0 4px #fff,0 0 0 13px #ff453c55}.avant .pt{opacity:0;pointer-events:none}
+.modifs{list-style:none;margin:0;padding:0}.modifs button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #444;color:#fff;font:inherit;padding:17px 0 17px 22px;cursor:pointer;position:relative}.modifs button::before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:5px;border-radius:3px;background:#3a3a3a;transition:background .25s}.modifs [aria-pressed=true]::before{background:var(--r)}.modifs b{display:block;font:500 23px/1.25 Jost,sans-serif;margin-bottom:3px}.modifs span{color:#d2d2d2}
+@media(max-width:820px){#imprimante .in{grid-template-columns:minmax(0,1fr)}}
+.gantt{list-style:none;margin:0;padding:0}.gantt li,.ans{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px}.gantt li{border-top:1px solid #4d4d4d}.gantt h4,.gantt p{margin:0}.gantt li>div:first-child{padding:18px 0}.gantt p{font-size:15px;line-height:1.5;margin-top:4px}
+.piste,.ans div{position:relative;min-height:44px;background:repeating-linear-gradient(90deg,#4d4d4d 0 1px,#0000 1px 16.6667%) 8.3333% 0}.ans div{background:none;min-height:30px}.ans span{position:absolute;transform:translateX(-50%);color:var(--doux);font:500 16px Jost,sans-serif}
+.piste i{position:absolute;top:calc(50% - 13px);height:26px;border-radius:13px;background:#fff;min-width:14px}.piste .f{background:#6f929c}.piste .v{background:none;border:2px dashed #fff}.piste span{position:absolute;top:calc(50% - 13px);font:500 16px/26px Jost,sans-serif;white-space:nowrap;margin-inline:6px}
+.cle{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:22px}.cle span{display:flex;align-items:center;gap:9px}.cle i{width:26px;height:12px;border-radius:6px;background:#fff}.cle .f{background:#6f929c}
+@media(max-width:760px){.gantt li{grid-template-columns:minmax(0,1fr);padding-bottom:16px}.gantt li>div:first-child{padding-bottom:4px}.ans{display:none}}
+#competences{background:var(--creux)}.comp{margin:0}.comp div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2px 40px;align-items:baseline;border-top:1px solid #555;padding:14px 0}.comp dt{font:500 21px/1.3 Jost,sans-serif;color:#fff}.comp dd{margin:0;color:#e2e2e2}
+.bas{margin:28px 0 0;max-width:none}.bas+.bas{margin-top:12px}@media(max-width:760px){.comp div{grid-template-columns:minmax(0,1fr)}}
+#photo{background:#262626}#photo{padding-block:clamp(40px,5vw,64px)}#photo .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:center}#photo h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}#photo p{margin:0}.duo{display:grid}
+.cmp{position:relative;border-radius:18px;overflow:hidden;--x:50%;background:#000}.cmp img{width:100%;height:100%;object-fit:cover}.cmp .av{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff}.cmp i{position:absolute;z-index:1;top:50%;left:var(--x);width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff}.cmp i::before,.cmp i::after{content:"";position:absolute;top:16px;width:9px;height:9px;border:solid #262626;border-width:0 0 3px 3px;transform:rotate(45deg);left:11px}.cmp i::after{left:21px;transform:rotate(225deg)}
+.cmp b{position:absolute;z-index:1;bottom:12px;padding:3px 13px;border-radius:14px;background:#000b;color:#fff;font:500 15px/1.5 Jost,sans-serif}.cmp b:nth-of-type(1){left:12px}.cmp b:nth-of-type(2){right:12px}
+.cmp input{position:absolute;inset:0;z-index:2;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}.cmp:has(input:focus-visible){outline:3px solid var(--acier);outline-offset:3px}
+@media(max-width:760px){#photo .in,.duo{grid-template-columns:minmax(0,1fr)}}
+#contact{background:#4a666d}#contact p,#contact dt{color:#f0f4f5}#contact dl div{border-color:#9db3b9}
+#contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}#contact dl{margin:0}#contact dl div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;border-top:1px solid #9db3b9;padding:12px 0;min-height:68px}#contact dt{width:90px}#contact dd{margin:0;font-size:18px;overflow-wrap:anywhere}
+a[target=_blank]::after{content:"";content:"" / " (nouvel onglet)";display:inline-block;flex:none;width:.62em;height:.62em;margin-left:.4em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 1h7v7M9 1 1 9' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 1h7v7M9 1 1 9' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat}footer a{display:inline-block;padding:6px 0;color:inherit}footer{padding:22px var(--g);border-top:1px solid #555;font-size:14px;color:var(--doux)}@media(max-width:760px){#contact .in{grid-template-columns:minmax(0,1fr)}}
+@media print{@page{margin:14mm}:root,body{--bg:#fff!important;--fond:#fff!important;--pan:#fff!important;--creux:#fff!important;--encre:#111!important;--texte:#222!important;--txt:#111!important;--doux:#222!important;--trait:#999!important;--lien:#111!important;--i:#111!important}
+html{scroll-behavior:auto}body{font-size:11pt}*,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important}body,main,section,header,footer,.corr,.qui,#accueil,#projets{background:#fff!important}body *:not(svg):not(svg *){color:#111!important}
+nav,footer,.btn,.act,div.suite,dl>div:has(#voir),.evite,.chemin,.appel,.bascule,.pt,.barre,.cmd,.imp,canvas,#photo,.cle,.piste,.ans,a[target=_blank]::after{display:none!important}header{position:static!important;border:0!important}
+[data-piece] img,[data-piece].ok img,.trois #scene img{display:block!important}#scene{position:static!important;height:auto!important}#scene img{position:static!important;max-height:70mm}.sombre{background:#fff!important}.titre,.tt,h1{break-inside:avoid}.titre,.ou{break-after:avoid}[data-piece]{aspect-ratio:auto!important;background:none!important}[data-piece] img{width:auto!important;height:auto!important;max-height:62mm!important;margin:auto}#lusinage .in{display:block!important}.logo{display:grid!important;grid-template-columns:1fr 1fr;gap:8mm}#imprimante .in{display:block!important}.film img{height:38mm!important}.bloc{margin-top:8mm!important;padding-top:4mm!important}.dit+#scene{margin:0}
+section{padding:6mm 0!important}.hero{display:block!important;min-height:0!important;padding:0!important}.dit{width:auto!important}h1{font-size:30pt!important}.titre{font-size:24pt!important}h2{font-size:18pt!important}h2,h3,h4{break-after:avoid}figure,img,svg,tr,.etapes div,.gantt li,.comp div{break-inside:avoid}.gantt li{display:block!important}img{max-height:90mm;object-fit:contain!important}.corr{margin-right:0!important;border-radius:0!important}.vue{aspect-ratio:auto!important}.vue img{position:static!important;height:80mm!important}}
+</style></head><body><a class="evite" href="#contenu">Aller au contenu</a>
+
+<header><div class="in"><b><a href="#accueil">Lenny Kerfuric</a></b>
+<nav aria-label="Sections"><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav></div>
+<div class="barre" aria-hidden="true"><i id="avance"></i></div></header>
+<main id="contenu" tabindex="-1">
+
+<section id="accueil"><div class="hero">
+<div class="dit"><h1>Lenny <b>Kerfuric</b></h1>
+<p class="cherche">Je cherche une alternance en méthodes et amélioration continue</p>
+<p class="but">À partir d'octobre 2027 au Havre ou dans son agglomération pour préparer le Mastère Manager de la performance et de l'innovation industrielle du CESI Rouen.</p>
+<div class="act"><a class="btn plein" href="#projets">Voir mes projets</a><a class="btn" href="CV-Lenny-Kerfuric.pdf?v=6" data-goatcounter-click="ouvre-cv" data-goatcounter-title="Ouvre le CV" target="_blank" rel="noopener noreferrer">Ouvrir mon CV</a></div></div>
+<div id="scene"><img draggable="false" src="piece-3d.webp" alt="Appui d'amortisseur en aluminium, modélisé en 3D"></div>
+<div class="cmd"><p id="etape">Pièce finie</p><button class="btn" id="rejouer" type="button">Rejouer</button><input id="usinage" type="range" min="0" max="1000" value="1000" aria-label="Avancement de l'usinage"></div>
+</div>
+<div class="large"><div class="qui"><img draggable="false" src="lenny.webp" alt="Portrait de Lenny Kerfuric" width="180" height="180"><div><h2>Qui suis-je ?</h2>
+<p class="moi">Je m'appelle Lenny Kerfuric, j'ai 22 ans et j'habite au Havre.</p>
+<p>Après un Bac Pro EDPI orienté conception, j'ai choisi le BTS CPRP pour apprendre la fabrication. Je suis aujourd'hui en Licence Pro CAPPI, en alternance au bureau d'études de La Tôlerie Plastique à Octeville-sur-Mer.</p>
+<p class="suite">Je sais concevoir une pièce, préparer sa fabrication et corriger ce qui ne va pas. C'est ce que je veux faire en méthodes.</p></div></div></div></section>
+
+<section id="recherche"><div class="in"><h2>Ce que je recherche</h2>
+<dl class="faits"><div><dt>Poste</dt><dd>Méthodes et amélioration continue</dd></div><div><dt>Formation</dt><dd>Mastère au CESI Rouen</dd></div><div><dt>Début</dt><dd>Octobre 2027</dd></div><div><dt>Durée</dt><dd>24 mois en alternance</dd></div><div><dt>Rythme moyen par mois</dt><dd>3 semaines en entreprise et 1 semaine au CESI</dd></div><div><dt>Secteur</dt><dd>Le Havre et son agglomération</dd></div></dl>
+<h3>Les missions qui m'intéressent</h3><p class="envie">Je souhaite participer à l'amélioration des postes de travail, à l'analyse des problèmes qualité et à la modernisation de la production. En BTS, j'ai déjà contrôlé mes pièces, identifié les écarts et corrigé mes programmes d'usinage.</p></div></section>
+
 <section id="projets"><div class="in"><h2>Mes projets</h2>
 <h3 class="titre">Industrialiser un <b>appui d'amortisseur</b></h3><p class="ou">Pièce de train d'atterrissage. Travail individuel pour l'épreuve E5 du BTS CPRP en 2026.</p>
 <div class="plan2"><figure><svg viewBox="0 0 780 560" role="img" aria-label="Dessin de l'appui d'amortisseur vu de côté, avec ses cotes principales">
@@ -117,40 +141,26 @@ table{border-collapse:collapse;width:100%;margin-top:18px}th,td{text-align:left;
 <div><h4>Fabriquer</h4><p>FAO sur Fusion 360, mors doux et usinage sur un tour CNC Haas ST-15Y.</p></div>
 <div><h4>Contrôler</h4><p>Micromètre, projecteur de profil et colonne de mesure.</p></div></div></div>
 <div class="film vient">
-<figure><img draggable="false" loading="lazy" src="fao.jpg?v=2" alt="FAO sur Fusion 360 : parcours d'outil de contournage sur l'appui d'amortisseur"><figcaption>Simulation sur Fusion 360</figcaption></figure>
-<figure><img draggable="false" loading="lazy" src="ph20.jpg?v=2" alt="Usinage CNC en phase 20 : pièce tournée, serrée dans trois mors durs"><figcaption>Phase 20 avec mors durs</figcaption></figure>
-<figure><img draggable="false" loading="lazy" src="ph30b.jpg?v=2" alt="Usinage CNC en phase 30 : fraisage du six pans de l'appui d'amortisseur"><figcaption>Phase 30 avec mors doux</figcaption></figure>
-<figure><img draggable="false" loading="lazy" style="object-position:50% 25%" src="piece.jpg?v=2" alt="Appui d'amortisseur en aluminium terminé, posé sur une table"><figcaption>Pièce usinée</figcaption></figure></div>
+<figure><img draggable="false" loading="lazy" src="fao.webp" alt="FAO sur Fusion 360 : parcours d'outil de contournage sur l'appui d'amortisseur"><figcaption>Simulation sur Fusion 360</figcaption></figure>
+<figure><img draggable="false" loading="lazy" src="ph20.webp" alt="Usinage CNC en phase 20 : pièce tournée, serrée dans trois mors durs"><figcaption>Phase 20 avec mors durs</figcaption></figure>
+<figure><img draggable="false" loading="lazy" src="ph30b.webp" alt="Usinage CNC en phase 30 : fraisage du six pans de l'appui d'amortisseur"><figcaption>Phase 30 avec mors doux</figcaption></figure>
+<figure><img draggable="false" loading="lazy" style="object-position:50% 25%" src="piece.webp" alt="Appui d'amortisseur en aluminium terminé, posé sur une table"><figcaption>Pièce usinée</figcaption></figure></div>
 <div class="act"><a class="btn" href="appui-amortisseur.html" aria-label="Voir le projet en détail : appui d'amortisseur">Voir le projet en détail</a><a class="btn" href="https://canva.link/wplovnjm67v8a8e" data-goatcounter-click="presentation-appui" data-goatcounter-title="Ouvre la présentation appui" aria-label="Voir la présentation complète : appui d&#39;amortisseur (nouvel onglet)" target="_blank" rel="noopener noreferrer">Voir la présentation complète</a></div>
 <div class="corr"><h3>Ce que j'ai corrigé après les premières pièces</h3><p>Des cotes étaient hors tolérance à cause de correcteurs d'outil mal réglés et l'écrou M12 ne se vissait pas jusqu'au bout. J'ai modifié les programmes puis refait une pièce.</p>
 <table><thead><tr><th>Réglage en phase 20</th><th>Avant</th><th>Après</th><th>But</th></tr></thead><tbody>
 <tr><td>Avance de finition</td><td>1 mm/tr</td><td>0,05 mm/tr</td><td>Meilleur état de surface</td></tr><tr><td>Fin de gorge</td><td>Z-12,4</td><td>Z-13,9</td><td>Gorge plus adaptée</td></tr><tr><td>Fin de filetage</td><td>Z-14,9</td><td>Z-15,2</td><td>Vissage complet de l'écrou</td></tr></tbody></table><p style="margin:20px 0 0">Tout n'était pas encore dans les tolérances à la fin du projet.</p></div></div></section>
 
-<style>
-#lusinage{background:#fff;color:#12335a}#lusinage p,#lusinage figcaption{color:#34506f}#lusinage a{color:#1466d8}#lusinage .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,56px) clamp(28px,5vw,72px);align-items:center}
-[data-piece]{position:relative;aspect-ratio:var(--p,1)}[data-piece] canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}[data-piece] canvas:active{cursor:grabbing}[data-piece] img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;border-radius:0}[data-piece].ok img{display:none}.imp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;align-items:center;margin-top:14px}.imp p{grid-column:1;margin:0;color:inherit;font:500 18px/1.3 Jost,sans-serif;min-height:24px}.imp input{grid-column:1;width:100%;height:32px;margin:0;background:none;accent-color:#12335a;cursor:pointer}.imp button{grid-column:2;grid-row:1/3;min-height:48px;padding:8px 20px;border-radius:24px;border:2px solid #12335a;background:none;color:#12335a;font:500 17px Jost,sans-serif;cursor:pointer}.imp button:hover{background:#12335a;color:#fff}@media(max-width:420px){.imp{grid-template-columns:minmax(0,1fr)}.imp button{grid-column:1;grid-row:auto;justify-self:start}}[data-piece=logo],[data-piece=arbre]{background:linear-gradient(#f1f3f5,#d3d9de);border-radius:18px;overflow:hidden}.logo img{width:100%;height:auto}.logo figcaption{text-align:center}.fait{list-style:none;margin:34px 0 0;padding:0}.fait li{border-top:1px solid #b9cadd;padding:17px 0}.fait h4{font-size:22px;font-weight:600;margin:0 0 3px}.fait p{margin:0}
-#lusinage .bleu{margin-top:18px;border-color:#12335a;color:#12335a}#lusinage .bleu:hover{background:#12335a;color:#fff}.logo{display:grid;gap:28px}.logo .pl{border-radius:18px;display:block}
-@media(max-width:820px){#lusinage .in{grid-template-columns:minmax(0,1fr)}.logo{display:contents}.logo .arbre{order:-1}.logo figure:not(.arbre){order:2}}
-</style>
 <section id="lusinage"><div class="in"><div class="logo"><figure class="vient arbre"><div data-piece="arbre"><img draggable="false" loading="lazy" src="arbre-3d.webp" width="1000" height="1000" alt="Arbre à bride en acier S355 en 3D"></div><figcaption>L'arbre à bride en 3D : tournez‑le</figcaption></figure>
-<figure class="vient"><div data-piece="logo"><img draggable="false" loading="lazy" src="logo3d.jpg?v=3" alt="Logo de Lusinage modélisé sous SolidWorks et imprimé en 3D, bleu et gris"></div><figcaption>Le logo de l'entreprise modélisé sous SolidWorks et imprimé en PLA sur une Bambu Lab X1 Carbon</figcaption></figure></div>
+<figure class="vient"><div data-piece="logo"><img draggable="false" loading="lazy" src="logo3d.webp" alt="Logo de Lusinage modélisé sous SolidWorks et imprimé en 3D, bleu et gris"></div><figcaption>Le logo de l'entreprise modélisé sous SolidWorks et imprimé en PLA sur une Bambu Lab X1 Carbon</figcaption></figure></div>
 <div><h3 class="titre">Un arbre en acier, <b>du devis à la livraison</b></h3><p class="ou">Stage chez Lusinage en première année de BTS, du 26 mai au 11 juillet 2025, dans un bureau d'études mécaniques au Petit-Quevilly : <a href="https://lusinage.com/" target="_blank" rel="noopener noreferrer">lusinage.com</a></p>
 <ul class="fait"><li><h4>Le suivi de l'affaire</h4><p>Modélisation SolidWorks et mise en plan de l'arbre puis chiffrage, devis, facture et bon de livraison.</p></li>
 <li><h4>Logo de l'entreprise en impression 3D</h4><p>Modélisation puis impression en plusieurs pièces.</p></li>
 <li><h4>Un projet de drone terrestre</h4><p>Réunion de lancement, bon de commande du véhicule et planning Gantt.</p></li></ul><a class="btn bleu" href="stage-lusinage.html">Voir le stage en détail</a></div>
 </div></section>
 
-<style>
-#imprimante{background:#000;--r:#ff453c}#imprimante .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8px clamp(28px,4vw,60px);align-items:center}.tt{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px}
-.bascule{display:inline-flex;border:2px solid #fff;border-radius:26px;padding:4px}.bascule button{font:500 17px Jost,sans-serif;color:#fff;background:none;border:0;border-radius:20px;min-height:44px;padding:0 24px;cursor:pointer}.bascule button[aria-pressed=true]{background:#fff;color:#000}
-.vue{position:relative;aspect-ratio:1;margin:0}.vue img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s}.vue img[hidden]{display:block;opacity:0}
-.pt{position:absolute;width:44px;height:44px;margin:-22px;padding:0;border:0;background:none;cursor:pointer;transition:opacity .3s}.pt::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--r);box-shadow:0 0 0 3px #fff;transition:inset .25s}.pt[aria-pressed=true]::before{inset:8px;box-shadow:0 0 0 4px #fff,0 0 0 13px #ff453c55}.avant .pt{opacity:0;pointer-events:none}
-.modifs{list-style:none;margin:0;padding:0}.modifs button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #444;color:#fff;font:inherit;padding:17px 0 17px 22px;cursor:pointer;position:relative}.modifs button::before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:5px;border-radius:3px;background:#3a3a3a;transition:background .25s}.modifs [aria-pressed=true]::before{background:var(--r)}.modifs b{display:block;font:500 23px/1.25 Jost,sans-serif;margin-bottom:3px}.modifs span{color:#d2d2d2}
-@media(max-width:820px){#imprimante .in{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section id="imprimante"><div class="in"><div class="tt"><div><h3 class="titre">Moderniser une <b>imprimante 3D</b></h3><p class="ou">Creality CR-10. Travail en groupe pour le Bac Pro EDPI en 2024. J'ai réalisé la modélisation, les améliorations et le calcul.</p></div>
 <div class="bascule" role="group" aria-label="Comparer"><button type="button" id="b-avant" aria-pressed="false">Avant</button><button type="button" id="b-apres" aria-pressed="true">Après</button></div></div>
-<figure class="vue" id="vue"><img draggable="false" loading="lazy" id="i-avant" hidden src="imp-avant.jpg?v=2" alt="Modèle 3D de l'imprimante Creality CR-10 d'origine"><img draggable="false" loading="lazy" id="i-apres" src="imp-apres.jpg?v=2" alt="Modèle 3D de l'imprimante Creality CR-10 améliorée, avec le champ du scanner en rouge">
+<figure class="vue" id="vue"><img draggable="false" loading="lazy" id="i-avant" hidden src="imp-avant.webp" alt="Modèle 3D de l'imprimante Creality CR-10 d'origine"><img draggable="false" loading="lazy" id="i-apres" src="imp-apres.webp" alt="Modèle 3D de l'imprimante Creality CR-10 améliorée, avec le champ du scanner en rouge">
 <button type="button" class="pt" data-k="0" style="left:11.5%;top:68%" aria-label="Écran tactile" aria-pressed="true"></button><button type="button" class="pt" data-k="1" style="left:28%;top:77%" aria-label="Caméra et scanner laser" aria-pressed="false"></button><button type="button" class="pt" data-k="2" style="left:24%;top:54%" aria-label="Module Wi-Fi" aria-pressed="false"></button><button type="button" class="pt" data-k="3" style="left:40.5%;top:41%" aria-label="Axe Z" aria-pressed="false"></button></figure>
 <ul class="modifs" id="modifs"><li><button type="button" data-k="0" aria-pressed="true"><b>Un écran tactile</b><span>Plus grand et sans molette de réglage.</span></button></li>
 <li><button type="button" data-k="1" aria-pressed="false"><b>Une caméra et un scanner laser</b><span>Fixés sur un support à rotule qui coulisse dans le profilé.</span></button></li>
@@ -158,13 +168,6 @@ table{border-collapse:collapse;width:100%;margin-top:18px}th,td{text-align:left;
 <li><button type="button" data-k="3" aria-pressed="false"><b>Un axe Z précis</b><span>Calcul des pas du moteur : 100 pas par mm pour une avance de 2 mm par tour.</span></button></li></ul>
 <div class="act" style="grid-column:1/-1;margin-top:18px"><a class="btn" href="imprimante-3d.html" aria-label="Voir le projet en détail : imprimante 3D">Voir le projet en détail</a><a class="btn" href="https://canva.link/sjdfztlbkvg1nph" data-goatcounter-click="presentation-imprimante" data-goatcounter-title="Ouvre la présentation imprimante" aria-label="Voir la présentation complète : imprimante 3D (nouvel onglet)" target="_blank" rel="noopener noreferrer">Voir la présentation complète</a></div></div></section>
 
-<style>
-.gantt{list-style:none;margin:0;padding:0}.gantt li,.ans{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px}.gantt li{border-top:1px solid #4d4d4d}.gantt h4,.gantt p{margin:0}.gantt li>div:first-child{padding:18px 0}.gantt p{font-size:15px;line-height:1.5;margin-top:4px}
-.piste,.ans div{position:relative;min-height:44px;background:repeating-linear-gradient(90deg,#4d4d4d 0 1px,#0000 1px 16.6667%) 8.3333% 0}.ans div{background:none;min-height:30px}.ans span{position:absolute;transform:translateX(-50%);color:var(--doux);font:500 16px Jost,sans-serif}
-.piste i{position:absolute;top:calc(50% - 13px);height:26px;border-radius:13px;background:#fff;min-width:14px}.piste .f{background:#6f929c}.piste .v{background:none;border:2px dashed #fff}.piste span{position:absolute;top:calc(50% - 13px);font:500 16px/26px Jost,sans-serif;white-space:nowrap;margin-inline:6px}
-.cle{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:22px}.cle span{display:flex;align-items:center;gap:9px}.cle i{width:26px;height:12px;border-radius:6px;background:#fff}.cle .f{background:#6f929c}
-@media(max-width:760px){.gantt li{grid-template-columns:minmax(0,1fr);padding-bottom:16px}.gantt li>div:first-child{padding-bottom:4px}.ans{display:none}}
-</style>
 <section id="parcours"><div class="in"><h2>Mon parcours</h2><p class="cle"><span><i class="f"></i>Formation</span><span><i></i>Entreprise</span></p>
 <div class="ans" aria-hidden="true"><span style="display:none"></span><div style="grid-column:2"><span style="left:8.33%">2023</span><span style="left:25.0%">2024</span><span style="left:41.67%">2025</span><span style="left:58.33%">2026</span><span style="left:75.0%">2027</span><span style="left:91.67%">2028</span></div></div><ol class="gantt">
 <li><div><h4 aria-level="3">Mastère Manager de la performance et de l'innovation industrielle</h4><p>CESI Rouen. C'est la formation que je vise : je cherche l'entreprise qui m'accueillera en alternance.</p></div><div class="piste"><i class="v" style="left:88.0%;width:12.0%"></i><span style="right:13.5%">Octobre 2027</span></div></li>
@@ -176,10 +179,6 @@ table{border-collapse:collapse;width:100%;margin-top:18px}th,td{text-align:left;
 <li><div><h4 aria-level="3">Stage en bureau d'études CVC</h4><p>BET INCA. Chauffage, ventilation et climatisation.</p></div><div class="piste"><i class="t" style="left:15.33%;width:2.17%"></i><span style="left:19.0%">2023</span></div></li>
 </ol></div></section>
 
-<style>
-#competences{background:var(--creux)}.comp{margin:0}.comp div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2px 40px;align-items:baseline;border-top:1px solid #555;padding:14px 0}.comp dt{font:500 21px/1.3 Jost,sans-serif;color:#fff}.comp dd{margin:0;color:#e2e2e2}
-.bas{margin:28px 0 0;max-width:none}.bas+.bas{margin-top:12px}@media(max-width:760px){.comp div{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section id="competences"><div class="in"><h2>Mes compétences</h2><dl class="comp">
 <div><dt>SolidWorks</dt><dd>Modélisation, assemblages et mises en plan. Je l'utilise en alternance pour des pièces en tôlerie plastique.</dd></div>
 <div><dt>SWOOD CAM</dt><dd>Programmation de l'usinage CNC à La Tôlerie Plastique.</dd></div>
@@ -190,32 +189,14 @@ table{border-collapse:collapse;width:100%;margin-top:18px}th,td{text-align:left;
 <p class="bas">Je sais aussi établir une gamme de fabrication, contrôler des pièces, faire une analyse fonctionnelle et construire un planning Gantt.</p>
 <p class="bas">Langues : français (langue maternelle) et anglais (niveau A2/B1). Loisirs : modélisation 3D, photographie et nouvelles technologies.</p></div></section>
 
-<style>
-#photo{background:#262626}#photo{padding-block:clamp(40px,5vw,64px)}#photo .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:center}#photo h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}#photo p{margin:0}.duo{display:grid}
-.cmp{position:relative;border-radius:18px;overflow:hidden;--x:50%;background:#000}.cmp img{width:100%;height:100%;object-fit:cover}.cmp .av{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.cmp::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff}.cmp i{position:absolute;z-index:1;top:50%;left:var(--x);width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff}.cmp i::before,.cmp i::after{content:"";position:absolute;top:16px;width:9px;height:9px;border:solid #262626;border-width:0 0 3px 3px;transform:rotate(45deg);left:11px}.cmp i::after{left:21px;transform:rotate(225deg)}
-.cmp b{position:absolute;z-index:1;bottom:12px;padding:3px 13px;border-radius:14px;background:#000b;color:#fff;font:500 15px/1.5 Jost,sans-serif}.cmp b:nth-of-type(1){left:12px}.cmp b:nth-of-type(2){right:12px}
-.cmp input{position:absolute;inset:0;z-index:2;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}.cmp:has(input:focus-visible){outline:3px solid var(--acier);outline-offset:3px}
-@media(max-width:760px){#photo .in,.duo{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section id="photo"><div class="in"><div><h2>Je fais aussi de la photo</h2><p>Je retouche mes images sur téléphone avec Snapseed. Faites glisser le curseur pour comparer.</p></div>
-<div class="duo"><div class="cmp"><img draggable="false" loading="lazy" src="mer-apres.jpg" alt="Mur de graffitis face à la mer après retouche : couleurs vives et ciel gris"><img draggable="false" loading="lazy" class="av" src="mer-avant.jpg" alt="La même photo avant retouche : sombre et à contre-jour"><i></i><b>Avant</b><b>Après</b><input type="range" min="0" max="100" value="50" aria-label="Comparer la photo de la mer avant et après retouche"></div></div></div></section>
+<div class="duo"><div class="cmp"><img draggable="false" loading="lazy" src="mer-apres.webp" alt="Mur de graffitis face à la mer après retouche : couleurs vives et ciel gris"><img draggable="false" loading="lazy" class="av" src="mer-avant.webp" alt="La même photo avant retouche : sombre et à contre-jour"><i></i><b>Avant</b><b>Après</b><input type="range" min="0" max="100" value="50" aria-label="Comparer la photo de la mer avant et après retouche"></div></div></div></section>
 
-<style>
-#contact{background:#4a666d}#contact p,#contact dt{color:#f0f4f5}#contact dl div{border-color:#9db3b9}
-#contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}#contact dl{margin:0}#contact dl div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;border-top:1px solid #9db3b9;padding:12px 0;min-height:68px}#contact dt{width:90px}#contact dd{margin:0;font-size:18px;overflow-wrap:anywhere}
-a[target=_blank]::after{content:"";content:"" / " (nouvel onglet)";display:inline-block;flex:none;width:.62em;height:.62em;margin-left:.4em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 1h7v7M9 1 1 9' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 1h7v7M9 1 1 9' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat}footer a{display:inline-block;padding:6px 0;color:inherit}footer{padding:22px var(--g);border-top:1px solid #555;font-size:14px;color:var(--doux)}@media(max-width:760px){#contact .in{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section id="contact"><div class="in"><div><h2>Me contacter</h2><p>Vous cherchez un alternant en méthodes, en production ou en amélioration continue pour octobre 2027 ? Écrivez-moi et je vous répondrai avec plaisir.</p><a class="btn plein" href="CV-Lenny-Kerfuric.pdf?v=6" data-goatcounter-click="ouvre-cv" data-goatcounter-title="Ouvre le CV" target="_blank" rel="noopener noreferrer">Ouvrir mon CV</a></div>
 <dl><div><dt>E-mail</dt><dd id="mel">lenny.kerfu (arobase) gmail.com</dd></div>
 <div><dt>Téléphone</dt><dd id="tel"><button class="btn" id="voir" type="button" data-goatcounter-click="affiche-telephone" data-goatcounter-title="Affiche le téléphone">Afficher le numéro</button></dd></div>
 <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/lenny-kerfuric/" data-goatcounter-click="linkedin" data-goatcounter-title="Ouvre LinkedIn" target="_blank" rel="noopener noreferrer">linkedin.com/in/lenny-kerfuric</a></dd></div>
 <div><dt>Secteur</dt><dd>Le Havre et son agglomération</dd></div></dl></div></section>
-<style>@media print{@page{margin:14mm}:root,body{--bg:#fff!important;--fond:#fff!important;--pan:#fff!important;--creux:#fff!important;--encre:#111!important;--texte:#222!important;--txt:#111!important;--doux:#222!important;--trait:#999!important;--lien:#111!important;--i:#111!important}
-html{scroll-behavior:auto}body{font-size:11pt}*,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important}body,main,section,header,footer,.corr,.qui,#accueil,#projets{background:#fff!important}body *:not(svg):not(svg *){color:#111!important}
-nav,footer,.btn,.act,div.suite,dl>div:has(#voir),.evite,.chemin,.appel,.bascule,.pt,.barre,.cmd,.imp,canvas,#photo,.cle,.piste,.ans,a[target=_blank]::after{display:none!important}header{position:static!important;border:0!important}
-[data-piece] img,[data-piece].ok img,.trois #scene img{display:block!important}#scene{position:static!important;height:auto!important}#scene img{position:static!important;max-height:70mm}.sombre{background:#fff!important}.titre,.tt,h1{break-inside:avoid}.titre,.ou{break-after:avoid}[data-piece]{aspect-ratio:auto!important;background:none!important}[data-piece] img{width:auto!important;height:auto!important;max-height:62mm!important;margin:auto}#lusinage .in{display:block!important}.logo{display:grid!important;grid-template-columns:1fr 1fr;gap:8mm}#imprimante .in{display:block!important}.film img{height:38mm!important}.bloc{margin-top:8mm!important;padding-top:4mm!important}.dit+#scene{margin:0}
-section{padding:6mm 0!important}.hero{display:block!important;min-height:0!important;padding:0!important}.dit{width:auto!important}h1{font-size:30pt!important}.titre{font-size:24pt!important}h2{font-size:18pt!important}h2,h3,h4{break-after:avoid}figure,img,svg,tr,.etapes div,.gantt li,.comp div{break-inside:avoid}.gantt li{display:block!important}img{max-height:90mm;object-fit:contain!important}.corr{margin-right:0!important;border-radius:0!important}.vue{aspect-ratio:auto!important}.vue img{position:static!important;height:80mm!important}}</style>
 </main>
 <footer><div class="in">© 2026 Lenny Kerfuric · <a href="mentions-legales.html">Mentions légales</a></div></footer>
 <script src="site.js?v=2" defer></script><script src="piece.js?v=20" defer></script><script src="count.js?v=1" data-goatcounter="https://lennykerfuric.goatcounter.com/count" defer></script><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf*"}}]},"eagerness":"moderate"}]}</script></body></html>
