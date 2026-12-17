@@ -46,6 +46,7 @@ h1{font-weight:300;font-size:clamp(50px,8.4vw,116px);line-height:1.1;margin:0 0 
 .but{font-size:18px;color:#fff;margin-bottom:26px}.act{display:flex;flex-wrap:wrap;gap:12px}
 #scene{position:absolute;top:0;bottom:90px;left:34%;right:calc(50% - 50vw)}#scene canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#scene canvas:active{cursor:grabbing}
 #scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.trois #scene img{display:none}
+@media(min-width:821px){#scene canvas{-webkit-mask-image:linear-gradient(90deg,#0000 1%,#000 16%);mask-image:linear-gradient(90deg,#0000 1%,#000 16%)}}
 .cmd{position:absolute;z-index:1;right:0;bottom:30px;width:min(54%,600px);display:none;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center}.trois .cmd{display:grid}
 .cmd p{margin:0;color:#fff;font:500 18px/1.3 Jost,sans-serif;min-height:24px}.cmd .btn{grid-row:span 2}
 input[type=range]{width:100%;height:32px;margin:0;background:none;accent-color:#fff;cursor:pointer}
@@ -215,4 +216,4 @@ const montre=v=>{ia.hidden=!v;ip.hidden=v;vue.classList.toggle('avant',v);ba.set
 for(const e of document.querySelectorAll('.cmp input'))e.oninput=()=>e.parentNode.style.setProperty('--x',e.value+'%');
 const ks=document.querySelectorAll('[data-k]');for(const e of ks)e.onclick=()=>{montre(false);for(const x of ks)x.setAttribute('aria-pressed',x.dataset.k===e.dataset.k)};
 document.getElementById('voir').onclick=()=>{const n=['07','81','66','89','74'],l=document.createElement('a');l.href='tel:+33'+n.join('').slice(1);l.textContent=n.join(' ');document.getElementById('tel').replaceChildren(l);l.focus()};
-}</script><script src="piece.js?v=13" defer></script></body></html>
+}</script><script src="piece.js?v=14" defer></script></body></html>
