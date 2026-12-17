@@ -217,4 +217,4 @@ const montre=v=>{ia.hidden=!v;ip.hidden=v;vue.classList.toggle('avant',v);ba.set
 for(const e of document.querySelectorAll('.cmp input'))e.oninput=()=>e.parentNode.style.setProperty('--x',e.value+'%');
 const ks=document.querySelectorAll('[data-k]');for(const e of ks)e.onclick=()=>{montre(false);for(const x of ks)x.setAttribute('aria-pressed',x.dataset.k===e.dataset.k)};
 document.getElementById('voir').onclick=()=>{const n=['07','81','66','89','74'],l=document.createElement('a');l.href='tel:+33'+n.join('').slice(1);l.textContent=n.join(' ');document.getElementById('tel').replaceChildren(l);l.focus()};
-}</script><script src="piece.js?v=7" defer></script></body></html>
+}</script><script src="piece.js?v=8" defer></script></body></html>
