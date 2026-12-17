@@ -42,8 +42,8 @@ nav{display:flex;gap:4px 22px} nav a{text-decoration:none;font-size:16px;padding
 #accueil{position:relative;padding-block:0;background:radial-gradient(90% 80% at 74% 38%,#4c5f65 0,#333a3c 42%,#262626 78%)}
 .hero{position:relative;max-width:1180px;margin:auto;min-height:min(760px,calc(100vh - 66px));display:flex;flex-direction:column;justify-content:center;padding:40px 0}
 .dit{position:relative;z-index:1;width:min(44%,500px);pointer-events:none}.dit a{pointer-events:auto}
-h1{font-weight:300;font-size:clamp(50px,8.4vw,116px);line-height:1.1;margin:0 0 24px;letter-spacing:-.02em}h1 b{display:block;font-weight:700}
-.but{font-size:18px;color:#fff;margin-bottom:26px}.act{display:flex;flex-wrap:wrap;gap:12px}
+h1{font-weight:300;font-size:clamp(48px,7vw,96px);line-height:1.06;margin:0 0 22px;letter-spacing:-.02em}h1 b{display:block;font-weight:700}
+.cherche{font:500 clamp(25px,2.9vw,38px)/1.18 Jost,sans-serif;color:#fff;margin-bottom:16px;text-wrap:balance}.but{font-size:17px;color:#dfe5e7;margin-bottom:26px}.act{display:flex;flex-wrap:wrap;gap:12px}
 #scene{position:absolute;top:0;bottom:90px;left:34%;right:calc(50% - 50vw)}#scene canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#scene canvas:active{cursor:grabbing}
 #scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.trois #scene img{display:none}
 @media(min-width:821px){#scene canvas{-webkit-mask-image:linear-gradient(90deg,#0000 1%,#000 16%);mask-image:linear-gradient(90deg,#0000 1%,#000 16%)}}
@@ -52,12 +52,13 @@ h1{font-weight:300;font-size:clamp(50px,8.4vw,116px);line-height:1.1;margin:0 0 
 input[type=range]{width:100%;height:32px;margin:0;background:none;accent-color:#fff;cursor:pointer}
 .qui{margin-right:min(var(--g)*-1,(1180px - 100vw)/2);background:var(--pan);border-radius:32px 0 0 0;padding:clamp(26px,4vw,48px);display:flex;gap:clamp(22px,4vw,52px);align-items:center}.large{max-width:1180px;margin:auto}
 .qui img{width:clamp(120px,15vw,180px);height:auto;aspect-ratio:1;border-radius:50%;flex:none}.qui h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}.qui p{margin:0;color:#eee}.qui .suite{margin-top:12px}.qui .moi{font:500 clamp(20px,2.2vw,25px)/1.3 Jost,sans-serif;color:#fff;margin-bottom:12px;max-width:none;text-wrap:balance}
-@media(max-width:820px){.hero{min-height:0;padding:34px 0 30px}.dit{width:auto}#scene{position:relative;inset:auto;height:min(78vw,380px);margin:8px calc(var(--g)*-1) 0}.cmd{position:static;width:auto;margin-top:8px}h1{font-size:clamp(58px,17vw,96px)}}
+@media(max-width:820px){.hero{min-height:0;padding:34px 0 30px}.dit{width:auto}#scene{position:relative;inset:auto;height:min(78vw,380px);margin:8px calc(var(--g)*-1) 0}.cmd{position:static;width:auto;margin-top:8px}h1{font-size:clamp(50px,15vw,88px)}}
 @media(max-width:560px){.qui{flex-direction:column;align-items:flex-start}}
 </style>
 <section id="accueil"><div class="hero">
 <div class="dit"><h1>Lenny <b>Kerfuric</b></h1>
-<p class="but">Je conçois des pièces sur SolidWorks et je prépare leur fabrication. Je recherche une alternance en octobre 2027 pour le Mastère Manager de la performance et de l'innovation industrielle du CESI Rouen.</p>
+<p class="cherche">Je cherche une alternance en méthodes et amélioration continue</p>
+<p class="but">À partir d'octobre 2027 au Havre ou dans son agglomération pour préparer le Mastère Manager de la performance et de l'innovation industrielle du CESI Rouen.</p>
 <div class="act"><a class="btn plein" href="#projets">Voir mes projets</a><a class="btn" href="CV-Lenny-Kerfuric.pdf?v=6" target="_blank" rel="noopener">Ouvrir mon CV</a></div></div>
 <div id="scene"><img draggable="false" src="piece-3d.png?v=2" alt="Appui d'amortisseur en aluminium, modélisé en 3D"></div>
 <div class="cmd"><p id="etape">Pièce finie</p><button class="btn" id="rejouer" type="button">Rejouer l'usinage</button><input id="usinage" type="range" min="0" max="1000" value="1000" aria-label="Avancement de l'usinage"></div>
@@ -143,13 +144,13 @@ table{border-collapse:collapse;width:100%;margin-top:18px}th,td{text-align:left;
 #lusinage{background:#fff;color:#12335a}#lusinage p,#lusinage figcaption{color:#34506f}#lusinage a{color:#1466d8}#lusinage .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,56px) clamp(28px,5vw,72px);align-items:center}
 [data-piece]{position:relative;aspect-ratio:var(--p,1)}[data-piece] canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}[data-piece] canvas:active{cursor:grabbing}[data-piece] img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;border-radius:0}[data-piece].ok img{display:none}.imp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;align-items:center;margin-top:14px}.imp p{grid-column:1;margin:0;color:inherit;font:500 18px/1.3 Jost,sans-serif;min-height:24px}.imp input{grid-column:1;width:100%;height:32px;margin:0;background:none;accent-color:#12335a;cursor:pointer}.imp button{grid-column:2;grid-row:1/3;min-height:48px;padding:8px 20px;border-radius:24px;border:2px solid #12335a;background:none;color:#12335a;font:500 17px Jost,sans-serif;cursor:pointer}.imp button:hover{background:#12335a;color:#fff}@media(max-width:420px){.imp{grid-template-columns:minmax(0,1fr)}.imp button{grid-column:1;grid-row:auto;justify-self:start}}[data-piece=logo]{background:linear-gradient(#f1f3f5,#d3d9de);border-radius:18px;overflow:hidden}.logo img{width:100%;height:auto}.logo figcaption{text-align:center}.fait{list-style:none;margin:34px 0 0;padding:0}.fait li{border-top:1px solid #b9cadd;padding:17px 0}.fait h4{font-size:22px;font-weight:600;margin:0 0 3px}.fait p{margin:0}
 #lusinage .bleu{margin-top:18px;border-color:#12335a;color:#12335a}#lusinage .bleu:hover{background:#12335a;color:#fff}.logo{display:grid;gap:28px}.logo .pl{border-radius:18px;display:block}
-@media(max-width:820px){#lusinage .in{grid-template-columns:minmax(0,1fr)}.logo{order:2}}
+@media(max-width:820px){#lusinage .in{grid-template-columns:minmax(0,1fr)}.logo{display:contents}.logo .arbre{order:-1}.logo figure:not(.arbre){order:2}}
 </style>
-<section id="lusinage"><div class="in"><div class="logo"><figure class="vient"><div data-piece="logo"><img draggable="false" loading="lazy" src="logo3d.jpg?v=3" alt="Logo de Lusinage modélisé sous SolidWorks et imprimé en 3D, bleu et gris"></div><figcaption>Le logo de l'entreprise modélisé sous SolidWorks et imprimé en PLA sur une Bambu Lab X1 Carbon</figcaption></figure>
-<figure class="vient"><img draggable="false" loading="lazy" class="pl" src="slicer.jpg?v=2" alt="Trois pièces du logo disposées sur le plateau dans Bambu Studio"><figcaption>Un plateau du logo dans Bambu Studio : 18 h 23 d'impression estimées et 769 g de filament</figcaption></figure></div>
-<div><h3 class="titre">Mon stage chez <b>Lusinage</b></h3><p class="ou">Stage de première année de BTS du 26 mai au 11 juillet 2025 dans un bureau d'études mécaniques au Petit-Quevilly : <a href="https://lusinage.com/" target="_blank" rel="noopener">lusinage.com</a></p>
-<ul class="fait"><li><h4>Logo de l'entreprise en impression 3D</h4><p>Modélisation du logo de l'entreprise puis impression en plusieurs pièces sur une Bambu Lab X1 Carbon.</p></li>
-<li><h4>Suivi d'un arbre mécanique en acier</h4><p>Modélisation et mise en plan d'un arbre mécanique en acier avec le suivi de toute l'affaire : chiffrage, commande et livraison.</p></li>
+<section id="lusinage"><div class="in"><div class="logo"><figure class="vient arbre"><img draggable="false" loading="lazy" class="pl" src="arbre-bride.jpg?v=2" width="1080" height="1015" alt="Arbre à bride en acier S355 usiné sur CNC pendant le stage chez Lusinage"><figcaption>L'arbre à bride en acier S355, environ 14 kg, usiné sur CNC</figcaption></figure>
+<figure class="vient"><div data-piece="logo"><img draggable="false" loading="lazy" src="logo3d.jpg?v=3" alt="Logo de Lusinage modélisé sous SolidWorks et imprimé en 3D, bleu et gris"></div><figcaption>Le logo de l'entreprise modélisé sous SolidWorks et imprimé en PLA sur une Bambu Lab X1 Carbon</figcaption></figure></div>
+<div><h3 class="titre">Un arbre en acier, <b>du devis à la livraison</b></h3><p class="ou">Stage chez Lusinage en première année de BTS, du 26 mai au 11 juillet 2025, dans un bureau d'études mécaniques au Petit-Quevilly : <a href="https://lusinage.com/" target="_blank" rel="noopener">lusinage.com</a></p>
+<ul class="fait"><li><h4>Le suivi de l'affaire</h4><p>Modélisation SolidWorks et mise en plan de l'arbre puis chiffrage, devis, facture et bon de livraison.</p></li>
+<li><h4>Logo de l'entreprise en impression 3D</h4><p>Modélisation du logo de l'entreprise puis impression en plusieurs pièces sur une Bambu Lab X1 Carbon.</p></li>
 <li><h4>Un projet de drone terrestre</h4><p>Participation au lancement du projet de recherche, bon de commande du véhicule et planning Gantt.</p></li></ul><a class="btn bleu" href="stage-lusinage.html">Voir le stage en détail</a></div>
 </div></section>
 
