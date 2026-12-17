@@ -10,5 +10,5 @@
     if (c.closest(zone) || [...document.images].some(i => { const r = i.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; })) e.preventDefault();
   };
   addEventListener('contextmenu', bloque, true);
-  addEventListener('dragstart', e => { if (e.target instanceof Element && e.target.matches('img,canvas')) e.preventDefault(); }, true);
+  addEventListener('dragstart', e => e.preventDefault(), true);
 })();
