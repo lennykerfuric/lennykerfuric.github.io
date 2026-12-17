@@ -62,7 +62,7 @@ input[type=range]{width:100%;height:32px;margin:0;background:none;accent-color:#
 <p class="but">À partir d'octobre 2027 au Havre ou dans son agglomération pour préparer le Mastère Manager de la performance et de l'innovation industrielle du CESI Rouen.</p>
 <div class="act"><a class="btn plein" href="#projets">Voir mes projets</a><a class="btn" href="CV-Lenny-Kerfuric.pdf?v=6" target="_blank" rel="noopener">Ouvrir mon CV</a></div></div>
 <div id="scene"><img draggable="false" src="piece-3d.png?v=2" alt="Appui d'amortisseur en aluminium, modélisé en 3D"></div>
-<div class="cmd"><p id="etape">Pièce finie</p><button class="btn" id="rejouer" type="button">Rejouer l'usinage</button><input id="usinage" type="range" min="0" max="1000" value="1000" aria-label="Avancement de l'usinage"></div>
+<div class="cmd"><p id="etape">Pièce finie</p><button class="btn" id="rejouer" type="button">Rejouer</button><input id="usinage" type="range" min="0" max="1000" value="1000" aria-label="Avancement de l'usinage"></div>
 </div>
 <div class="large"><div class="qui"><img draggable="false" src="lenny.jpg?v=2" alt="Portrait de Lenny Kerfuric" width="180" height="180"><div><h2>Qui suis-je ?</h2>
 <p class="moi">Je m'appelle Lenny Kerfuric, j'ai 22 ans et j'habite au Havre.</p>
@@ -218,4 +218,4 @@ const montre=v=>{ia.hidden=!v;ip.hidden=v;vue.classList.toggle('avant',v);ba.set
 for(const e of document.querySelectorAll('.cmp input'))e.oninput=()=>e.parentNode.style.setProperty('--x',e.value+'%');
 const ks=document.querySelectorAll('[data-k]');for(const e of ks)e.onclick=()=>{montre(false);for(const x of ks)x.setAttribute('aria-pressed',x.dataset.k===e.dataset.k)};
 document.getElementById('voir').onclick=()=>{const n=['07','81','66','89','74'],l=document.createElement('a');l.href='tel:+33'+n.join('').slice(1);l.textContent=n.join(' ');document.getElementById('tel').replaceChildren(l);l.focus()};
-}</script><script src="piece.js?v=16" defer></script></body></html>
+}</script><script src="piece.js?v=17" defer></script></body></html>
