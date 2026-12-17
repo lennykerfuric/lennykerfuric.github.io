@@ -58,7 +58,7 @@ input[type=range]{width:100%;height:32px;margin:0;background:none;accent-color:#
 <div class="dit"><h1>Lenny <b>Kerfuric</b></h1>
 <p class="but">Je conçois des pièces sur SolidWorks et je prépare leur fabrication. Je recherche une alternance en octobre 2027 pour le Mastère Manager de la performance et de l'innovation industrielle du CESI Rouen.</p>
 <div class="act"><a class="btn plein" href="#projets">Voir mes projets</a><a class="btn" href="CV-Lenny-Kerfuric.pdf?v=5" target="_blank" rel="noopener">Ouvrir mon CV</a></div></div>
-<div id="scene"><img src="piece-3d.png" alt="Appui d'amortisseur en aluminium, modélisé en 3D"></div>
+<div id="scene"><img src="piece-3d.png?v=2" alt="Appui d'amortisseur en aluminium, modélisé en 3D"></div>
 <div class="cmd"><p id="etape">Pièce finie</p><button class="btn" id="rejouer" type="button">Rejouer l'usinage</button><input id="usinage" type="range" min="0" max="1000" value="1000" aria-label="Avancement de l'usinage"></div>
 </div>
 <div class="large"><div class="qui"><img src="lenny.jpg?v=2" alt="Portrait de Lenny Kerfuric" width="180" height="180"><div><h2>Qui suis-je ?</h2>
@@ -142,11 +142,11 @@ table{border-collapse:collapse;width:100%;margin-top:18px}th,td{text-align:left;
 
 <style>
 #lusinage{background:#fff;color:#12335a}#lusinage p,#lusinage figcaption{color:#34506f}#lusinage a{color:#1466d8}#lusinage .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,56px) clamp(28px,5vw,72px);align-items:center}
-.logo img{width:100%;height:auto}.logo figcaption{text-align:center}.fait{list-style:none;margin:34px 0 0;padding:0}.fait li{border-top:1px solid #b9cadd;padding:17px 0}.fait h4{font-size:22px;font-weight:600;margin:0 0 3px}.fait p{margin:0}
+[data-piece]{position:relative;aspect-ratio:var(--p,1)}[data-piece] canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}[data-piece] canvas:active{cursor:grabbing}[data-piece] img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;border-radius:0}[data-piece].ok img{display:none}.logo img{width:100%;height:auto}.logo figcaption{text-align:center}.fait{list-style:none;margin:34px 0 0;padding:0}.fait li{border-top:1px solid #b9cadd;padding:17px 0}.fait h4{font-size:22px;font-weight:600;margin:0 0 3px}.fait p{margin:0}
 #lusinage .bleu{margin-top:18px;border-color:#12335a;color:#12335a}#lusinage .bleu:hover{background:#12335a;color:#fff}.logo{display:grid;gap:28px}.logo .pl{border-radius:18px;display:block}
 @media(max-width:820px){#lusinage .in{grid-template-columns:minmax(0,1fr)}.logo{order:2}}
 </style>
-<section id="lusinage"><div class="in"><div class="logo"><figure class="vient"><img loading="lazy" src="logo3d.jpg?v=3" alt="Logo de Lusinage modélisé sous SolidWorks et imprimé en 3D, bleu et gris"><figcaption>Le logo de l'entreprise modélisé sous SolidWorks et imprimé en PLA</figcaption></figure>
+<section id="lusinage"><div class="in"><div class="logo"><figure class="vient"><div data-piece="logo"><img loading="lazy" src="logo3d.jpg?v=3" alt="Logo de Lusinage modélisé sous SolidWorks et imprimé en 3D, bleu et gris"></div><figcaption>Le logo de l'entreprise modélisé sous SolidWorks et imprimé en PLA. Tournez-le avec la souris ou le doigt.</figcaption></figure>
 <figure class="vient"><img loading="lazy" class="pl" src="slicer.jpg?v=2" alt="Trois pièces du logo disposées sur le plateau dans Bambu Studio"><figcaption>Un plateau du logo dans Bambu Studio : 18 h 23 d'impression estimées et 769 g de filament</figcaption></figure></div>
 <div><h3 class="titre">Mon stage chez <b>Lusinage</b></h3><p class="ou">Stage de première année de BTS du 26 mai au 11 juillet 2025 dans un bureau d'études mécaniques au Petit-Quevilly : <a href="https://lusinage.com/" target="_blank" rel="noopener">lusinage.com</a></p>
 <ul class="fait"><li><h4>Logo de l'entreprise en impression 3D</h4><p>Modélisation du logo de l'entreprise puis impression en plusieurs pièces sur une Bambu Lab X1 Carbon.</p></li>
@@ -217,4 +217,4 @@ const montre=v=>{ia.hidden=!v;ip.hidden=v;vue.classList.toggle('avant',v);ba.set
 for(const e of document.querySelectorAll('.cmp input'))e.oninput=()=>e.parentNode.style.setProperty('--x',e.value+'%');
 const ks=document.querySelectorAll('[data-k]');for(const e of ks)e.onclick=()=>{montre(false);for(const x of ks)x.setAttribute('aria-pressed',x.dataset.k===e.dataset.k)};
 document.getElementById('voir').onclick=()=>{const n=['07','81','66','89','74'],l=document.createElement('a');l.href='tel:+33'+n.join('').slice(1);l.textContent=n.join(' ');document.getElementById('tel').replaceChildren(l);l.focus()};
-}</script><script src="piece.js?v=6" defer></script></body></html>
+}</script><script src="piece.js?v=7" defer></script></body></html>
