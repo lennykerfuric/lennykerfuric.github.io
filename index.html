@@ -41,7 +41,7 @@ nav{display:flex;gap:4px 22px} nav a{text-decoration:none;font-size:16px;padding
 h1{font-weight:300;font-size:clamp(48px,7vw,96px);line-height:1.06;margin:0 0 22px;letter-spacing:-.02em}h1 b{display:block;font-weight:700}
 .cherche{font:500 clamp(25px,2.9vw,38px)/1.18 Jost,sans-serif;color:#fff;margin-bottom:16px;text-wrap:balance}.but{font-size:17px;color:#dfe5e7;margin-bottom:26px}.act{display:flex;flex-wrap:wrap;gap:12px}
 #scene{position:absolute;top:0;bottom:90px;left:34%;right:calc(50% - 50vw)}#scene canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#scene canvas:active{cursor:grabbing}
-#scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.trois #scene img{display:none}
+#scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.trois #scene img{display:none}#voir3d{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:1;background:#1a2123cc;backdrop-filter:blur(4px)}.trois #voir3d,#voir3d[hidden]{display:none}
 #scene canvas{-webkit-mask-image:linear-gradient(0deg,#0000 0,#000 16%);mask-image:linear-gradient(0deg,#0000 0,#000 16%)}
 @media(min-width:821px){#scene canvas{-webkit-mask-image:linear-gradient(90deg,#0000 1%,#000 16%),linear-gradient(0deg,#0000 0,#000 22%);mask-image:linear-gradient(90deg,#0000 1%,#000 16%),linear-gradient(0deg,#0000 0,#000 22%);-webkit-mask-composite:source-in;mask-composite:intersect}}
 .cmd{position:absolute;z-index:1;right:0;bottom:30px;width:min(54%,600px);display:none;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center}.trois .cmd{display:grid}
@@ -112,17 +112,13 @@ section{padding:6mm 0!important}.hero{display:block!important;min-height:0!impor
 <p class="cherche">Je cherche une alternance en génie industriel</p>
 <p class="but">Méthodes, production, amélioration continue ou qualité&nbsp;: à partir de la rentrée 2027 au Havre ou dans son agglomération pour préparer un diplôme d'ingénieur.</p>
 <div class="act"><a class="btn plein" href="#projets">Voir mes projets</a><a class="btn" href="CV-Lenny-Kerfuric.pdf?v=9" data-goatcounter-click="ouvre-cv" data-goatcounter-title="Ouvre le CV" target="_blank" rel="noopener noreferrer">Ouvrir mon CV</a></div></div>
-<div id="scene"><img draggable="false" src="piece-3d.webp" alt="Appui d'amortisseur en aluminium, modélisé en 3D"></div>
+<div id="scene"><img draggable="false" src="piece-3d.webp" width="1000" height="1000" alt="Appui d'amortisseur en aluminium, modélisé en 3D"><button class="btn" id="voir3d" type="button" hidden>Manipuler en 3D</button></div>
 <div class="cmd"><p id="etape">Pièce finie</p><button class="btn" id="rejouer" type="button">Rejouer</button><input id="usinage" type="range" min="0" max="1000" value="1000" aria-label="Avancement de l'usinage"></div>
 </div>
 <div class="large"><div class="qui"><img draggable="false" src="lenny.webp" alt="Portrait de Lenny Kerfuric" width="180" height="180"><div><h2>Qui suis-je ?</h2>
 <p class="moi">Je m'appelle Lenny Kerfuric, j'ai 22 ans et j'habite au Havre.</p>
 <p>Après un Bac Pro EDPI orienté conception, j'ai choisi le BTS CPRP pour apprendre la fabrication. Je suis aujourd'hui en Licence Pro CAPPI, en alternance au bureau d'études de La Tôlerie Plastique à Octeville-sur-Mer.</p>
 <p class="suite">Je sais concevoir une pièce, préparer sa fabrication et corriger ce qui ne va pas. Je veux maintenant aller plus loin en améliorant toute la production.</p></div></div></div></section>
-
-<section id="recherche"><div class="in"><h2>Ce que je recherche</h2>
-<dl class="faits"><div><dt>Poste</dt><dd>Ingénieur génie industriel&nbsp;: méthodes, production, amélioration continue, qualité</dd></div><div><dt>Formation</dt><dd>Cycle ingénieur génie industriel (diplôme reconnu par la CTI)</dd></div><div><dt>Début</dt><dd>Rentrée 2027</dd></div><div><dt>Durée</dt><dd>3 ans en alternance</dd></div><div><dt>Rythme</dt><dd>Surtout en entreprise avec des périodes en école</dd></div><div><dt>Secteur</dt><dd>Le Havre et son agglomération</dd></div></dl>
-<h3>Les missions qui m'intéressent</h3><p class="envie">Je souhaite participer à l'amélioration des postes de travail, à l'analyse des problèmes qualité, à l'organisation de la production et à la conduite de projets industriels.</p><p class="envie">En alternance je rédige des gammes de fabrication et je fais le lien entre le bureau d'études et l'atelier pour que les pièces soient faisables. En Licence Pro j'apprends à optimiser les postes de travail et à améliorer les procédés. En BTS j'avais déjà contrôlé mes pièces, identifié les écarts et corrigé mes programmes d'usinage.</p></div></section>
 
 <section id="projets"><div class="in"><h2>Mes projets</h2>
 <h3 class="titre">Industrialiser un <b>appui d'amortisseur</b></h3><p class="ou">Pièce de train d'atterrissage. Travail individuel pour l'épreuve E5 du BTS CPRP en 2026.</p>
@@ -168,6 +164,10 @@ section{padding:6mm 0!important}.hero{display:block!important;min-height:0!impor
 <li><button type="button" data-k="3" aria-pressed="false"><b>Un axe Z précis</b><span>Calcul des pas du moteur : 100 pas par mm pour une avance de 2 mm par tour.</span></button></li></ul>
 <div class="act" style="grid-column:1/-1;margin-top:18px"><a class="btn" href="imprimante-3d.html" aria-label="Voir le projet en détail : imprimante 3D">Voir le projet en détail</a><a class="btn" href="https://canva.link/sjdfztlbkvg1nph" data-goatcounter-click="presentation-imprimante" data-goatcounter-title="Ouvre la présentation imprimante" aria-label="Voir la présentation complète : imprimante 3D (nouvel onglet)" target="_blank" rel="noopener noreferrer">Voir la présentation complète</a></div></div></section>
 
+<section id="recherche"><div class="in"><h2>Ce que je recherche</h2>
+<dl class="faits"><div><dt>Poste</dt><dd>Ingénieur génie industriel&nbsp;: méthodes, production, amélioration continue, qualité</dd></div><div><dt>Formation</dt><dd>Cycle ingénieur génie industriel (diplôme reconnu par la CTI)</dd></div><div><dt>Début</dt><dd>Rentrée 2027</dd></div><div><dt>Durée</dt><dd>3 ans en alternance</dd></div><div><dt>Rythme</dt><dd>Surtout en entreprise avec des périodes en école</dd></div><div><dt>Secteur</dt><dd>Le Havre et son agglomération</dd></div></dl>
+<h3>Les missions qui m'intéressent</h3><p class="envie">Je souhaite participer à l'amélioration des postes de travail, à l'analyse des problèmes qualité, à l'organisation de la production et à la conduite de projets industriels.</p><p class="envie">En alternance je rédige des gammes de fabrication et je fais le lien entre le bureau d'études et l'atelier pour que les pièces soient faisables. En Licence Pro j'apprends à optimiser les postes de travail et à améliorer les procédés. En BTS j'avais déjà contrôlé mes pièces, identifié les écarts et corrigé mes programmes d'usinage.</p></div></section>
+
 <section id="parcours"><div class="in"><h2>Mon parcours</h2><p class="cle"><span><i class="f"></i>Formation</span><span><i></i>Entreprise</span></p>
 <div class="ans" aria-hidden="true"><span style="display:none"></span><div style="grid-column:2"><span style="left:5.56%">2022</span><span style="left:16.67%">2023</span><span style="left:27.78%">2024</span><span style="left:38.89%">2025</span><span style="left:50.0%">2026</span><span style="left:61.11%">2027</span><span style="left:72.22%">2028</span><span style="left:83.33%">2029</span><span style="left:94.44%">2030</span></div></div><ol class="gantt">
 <li><div><h4 aria-level="3">Cycle ingénieur en alternance</h4><p>Formations visées : diplôme d'ingénieur Génie industriel de l'ENSICAEN ou du Cnam en partenariat avec l'ITII Normandie, ou cycle ingénieur de l'ISEL à Vernon. Je recherche l'entreprise qui m'accueillera en alternance.</p></div><div class="piste"><i class="v" style="left:63.0%;width:33.3%"></i><span style="right:38.5%">2027 / 2030</span></div></li>
@@ -199,4 +199,4 @@ section{padding:6mm 0!important}.hero{display:block!important;min-height:0!impor
 <div><dt>Secteur</dt><dd>Le Havre et son agglomération</dd></div></dl></div></section>
 </main>
 <footer><div class="in">© 2026 Lenny Kerfuric · <a href="mentions-legales.html">Mentions légales</a></div></footer>
-<script src="site.js?v=2" defer></script><script src="piece.js?v=29" defer></script><script src="count.js?v=1" data-goatcounter="https://lennykerfuric.goatcounter.com/count" defer></script><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf*"}}]},"eagerness":"moderate"}]}</script></body></html>
+<script src="site.js?v=2" defer></script><script src="charge3d.js?v=1" defer></script><script src="count.js?v=1" data-goatcounter="https://lennykerfuric.goatcounter.com/count" defer></script><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf*"}}]},"eagerness":"moderate"}]}</script></body></html>
