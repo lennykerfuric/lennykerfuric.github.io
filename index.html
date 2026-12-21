@@ -41,7 +41,7 @@ nav{display:flex;gap:4px 22px} nav a{text-decoration:none;font-size:16px;padding
 h1{font-weight:300;font-size:clamp(48px,7vw,96px);line-height:1.06;margin:0 0 22px;letter-spacing:-.02em}h1 b{display:block;font-weight:700}
 .cherche{font:500 clamp(25px,2.9vw,38px)/1.18 Jost,sans-serif;color:#fff;margin-bottom:16px;text-wrap:balance}.but{font-size:17px;color:#dfe5e7;margin-bottom:26px}.act{display:flex;flex-wrap:wrap;gap:12px}
 #scene{position:absolute;top:0;bottom:90px;left:34%;right:calc(50% - 50vw)}#scene canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#scene canvas:active{cursor:grabbing}
-#scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.trois #scene img{display:none}#voir3d{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:1;background:#1a2123cc;backdrop-filter:blur(4px)}.trois #voir3d,#voir3d[hidden]{display:none}
+#scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.trois #scene img{display:none}
 #scene canvas{-webkit-mask-image:linear-gradient(0deg,#0000 0,#000 16%);mask-image:linear-gradient(0deg,#0000 0,#000 16%)}
 @media(min-width:821px){#scene canvas{-webkit-mask-image:linear-gradient(90deg,#0000 1%,#000 16%),linear-gradient(0deg,#0000 0,#000 22%);mask-image:linear-gradient(90deg,#0000 1%,#000 16%),linear-gradient(0deg,#0000 0,#000 22%);-webkit-mask-composite:source-in;mask-composite:intersect}}
 .cmd{position:absolute;z-index:1;right:0;bottom:30px;width:min(54%,600px);display:none;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center}.trois .cmd{display:grid}
@@ -112,7 +112,7 @@ section{padding:6mm 0!important}.hero{display:block!important;min-height:0!impor
 <p class="cherche">Je cherche une alternance en génie industriel</p>
 <p class="but">Méthodes, production, amélioration continue ou qualité&nbsp;: à partir de la rentrée 2027 au Havre ou dans son agglomération pour préparer un diplôme d'ingénieur.</p>
 <div class="act"><a class="btn plein" href="#projets">Voir mes projets</a><a class="btn" href="CV-Lenny-Kerfuric.pdf?v=9" data-goatcounter-click="ouvre-cv" data-goatcounter-title="Ouvre le CV" target="_blank" rel="noopener noreferrer">Ouvrir mon CV</a></div></div>
-<div id="scene"><img draggable="false" src="piece-3d.webp" width="1600" height="1200" alt="Appui d'amortisseur en aluminium, modélisé en 3D"><button class="btn" id="voir3d" type="button" hidden>Manipuler en 3D</button></div>
+<div id="scene"><img draggable="false" src="piece-3d.webp" width="1600" height="1200" alt="Appui d'amortisseur en aluminium, modélisé en 3D"></div>
 <div class="cmd"><p id="etape">Pièce finie</p><button class="btn" id="rejouer" type="button">Rejouer</button><input id="usinage" type="range" min="0" max="1000" value="1000" aria-label="Avancement de l'usinage"></div>
 </div>
 <div class="large"><div class="qui"><img draggable="false" src="lenny.webp" alt="Portrait de Lenny Kerfuric" width="180" height="180"><div><h2>Qui suis-je ?</h2>
@@ -199,4 +199,4 @@ section{padding:6mm 0!important}.hero{display:block!important;min-height:0!impor
 <div><dt>Secteur</dt><dd>Le Havre et son agglomération</dd></div></dl></div></section>
 </main>
 <footer><div class="in">© 2026 Lenny Kerfuric · <a href="mentions-legales.html">Mentions légales</a></div></footer>
-<script src="site.js?v=2" defer></script><script src="charge3d.js?v=1" defer></script><script src="count.js?v=1" data-goatcounter="https://lennykerfuric.goatcounter.com/count" defer></script><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf*"}}]},"eagerness":"moderate"}]}</script></body></html>
+<script src="site.js?v=2" defer></script><script src="charge3d.js?v=2" defer></script><script src="count.js?v=1" data-goatcounter="https://lennykerfuric.goatcounter.com/count" defer></script><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf*"}}]},"eagerness":"moderate"}]}</script></body></html>
