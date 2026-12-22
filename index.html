@@ -45,6 +45,9 @@ nav{display:flex;gap:4px 22px} nav a{text-decoration:none;font-size:16px;padding
 .dit{position:relative;z-index:1;width:min(44%,500px);pointer-events:none}.dit a{pointer-events:auto}
 h1{font-weight:300;font-size:clamp(48px,7vw,96px);line-height:1.06;margin:0 0 22px;letter-spacing:-.02em}h1 b{display:block;font-weight:700}
 .cherche{font:500 clamp(25px,2.9vw,38px)/1.18 Jost,sans-serif;color:#fff;margin-bottom:16px;text-wrap:balance}.but{font-size:17px;color:#dfe5e7;margin-bottom:26px}.act{display:flex;flex-wrap:wrap;gap:12px}
+.dispo{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff33;color:#dfe5e7;font-size:14px;font-weight:500;margin-bottom:18px}
+.dispo i{width:8px;height:8px;flex:none;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 #4ade8066;animation:pouls 2s infinite}
+@keyframes pouls{70%{box-shadow:0 0 0 6px #4ade8000}100%{box-shadow:0 0 0 0 #4ade8000}}
 #scene{position:absolute;top:0;bottom:90px;left:34%;right:calc(50% - 50vw)}#scene canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#scene canvas:active{cursor:grabbing}
 #scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.trois #scene img{display:none}
 #scene canvas{-webkit-mask-image:linear-gradient(0deg,#0000 0,#000 16%);mask-image:linear-gradient(0deg,#0000 0,#000 16%)}
@@ -113,7 +116,7 @@ section{padding:6mm 0!important}.hero{display:block!important;min-height:0!impor
 <main id="contenu" tabindex="-1">
 
 <section id="accueil"><div class="hero">
-<div class="dit"><h1>Lenny <b>Kerfuric</b></h1>
+<div class="dit"><p class="dispo"><i aria-hidden="true"></i>Disponible pour une alternance — rentrée 2027</p><h1>Lenny <b>Kerfuric</b></h1>
 <p class="cherche">Je cherche une alternance en génie industriel</p>
 <p class="but">Méthodes, production, amélioration continue ou qualité&nbsp;: à partir de la rentrée 2027 au Havre ou dans son agglomération pour préparer un diplôme d'ingénieur.</p>
 <div class="act"><a class="btn plein" href="#projets">Voir mes projets</a><a class="btn" href="CV-Lenny-Kerfuric.pdf?v=10" download="CV-Lenny-Kerfuric.pdf" data-goatcounter-click="ouvre-cv" data-goatcounter-title="Télécharge le CV" target="_blank" rel="noopener noreferrer">Télécharger mon CV</a></div></div>
