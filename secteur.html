@@ -18,6 +18,7 @@ h1{font-family:Jost,Futura,'Century Gothic',sans-serif;font-weight:400;font-size
 #carte{position:fixed;inset:0}
 footer{position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:12px clamp(16px,4vw,32px);background:linear-gradient(transparent,#262626cc 40%,#262626ee);font-size:14px;color:var(--doux);text-align:center}
 .leaflet-container{background:#e5e3df}
+.leaflet-bottom.leaflet-left{margin-bottom:54px}
 </style>
 </head>
 <body>
@@ -28,7 +29,8 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:12px clamp(16
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 var centre = [49.4938, 0.1079];
-var carte = L.map('carte', {zoomControl: true}).setView(centre, 11);
+var carte = L.map('carte', {zoomControl: false}).setView(centre, 11);
+L.control.zoom({position: 'bottomleft'}).addTo(carte);
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -43,7 +45,7 @@ var zone = L.circle(centre, {
   fillOpacity: 0.12
 }).addTo(carte);
 
-L.marker(centre).addTo(carte).bindPopup('Le Havre').openPopup();
+L.marker(centre).addTo(carte);
 
 carte.fitBounds(zone.getBounds(), {padding: [20, 20]});
 </script>
