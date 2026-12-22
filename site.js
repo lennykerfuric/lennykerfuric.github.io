@@ -20,10 +20,4 @@ const haut=document.getElementById('haut');
 const bascule=()=>haut.classList.toggle('visible',h.scrollTop>500);
 addEventListener('scroll',bascule,{passive:true});bascule();
 haut.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-
-fetch('https://api.github.com/repos/lennykerfuric/lennykerfuric.github.io/commits?path=index.html&per_page=1').then(r=>r.ok?r.json():null).then(j=>{
-  if(!j||!j[0])return;
-  const d=new Date(j[0].commit.author.date);
-  document.getElementById('maj').textContent=' · Mis à jour le '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-}).catch(()=>{});
 }
