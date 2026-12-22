@@ -16,13 +16,6 @@ const cTel=document.getElementById('copier-tel');
 document.getElementById('voir').onclick=()=>{const n=['07','81','66','89','74'],l=document.createElement('a');telNumero=n.join(' ');l.href='tel:+33'+n.join('').slice(1);l.textContent=telNumero;document.getElementById('tel').replaceChildren(l);l.focus();cTel.hidden=false};
 cTel.onclick=function(){if(telNumero)copie(this,telNumero)};
 
-document.getElementById('vcard').onclick=function(){
-  const tel='+33'+['07','81','66','89','74'].join('').slice(1);
-  const vcf=['BEGIN:VCARD','VERSION:3.0','N:Kerfuric;Lenny;;;','FN:Lenny Kerfuric',"TITLE:Technicien bureau d'études en alternance",'ORG:La Tôlerie Plastique','EMAIL;TYPE=INTERNET:'+ma,'TEL;TYPE=CELL:'+tel,'ADR;TYPE=HOME:;;;Le Havre;;;France','URL:https://lennykerfuric.github.io/','NOTE:Recherche une alternance en génie industriel à partir de la rentrée 2027.','END:VCARD'].join('\r\n');
-  const u=URL.createObjectURL(new Blob([vcf],{type:'text/vcard'})),l=document.createElement('a');
-  l.href=u;l.download='Lenny-Kerfuric.vcf';l.click();URL.revokeObjectURL(u);
-};
-
 const haut=document.getElementById('haut');
 const bascule=()=>haut.classList.toggle('visible',h.scrollTop>500);
 addEventListener('scroll',bascule,{passive:true});bascule();
