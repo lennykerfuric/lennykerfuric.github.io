@@ -17,7 +17,7 @@ header a:hover{text-decoration:underline}
 h1{font-family:Jost,Futura,'Century Gothic',sans-serif;font-weight:400;font-size:clamp(18px,2.4vw,22px);margin:0}
 #carte{position:fixed;inset:0}
 footer{position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:12px clamp(16px,4vw,32px);background:linear-gradient(transparent,#262626cc 40%,#262626ee);font-size:14px;color:var(--doux);text-align:center}
-.leaflet-container{background:#1a1a1a}
+.leaflet-container{background:#e5e3df}
 </style>
 </head>
 <body>
@@ -30,22 +30,22 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:12px clamp(16
 var centre = [49.4938, 0.1079];
 var carte = L.map('carte', {zoomControl: true}).setView(centre, 11);
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  maxZoom: 19
+  maxZoom: 20
 }).addTo(carte);
 
-L.circle(centre, {
+var zone = L.circle(centre, {
   radius: 15000,
-  color: '#b9ced6',
-  weight: 2,
-  fillColor: '#b9ced6',
+  color: '#1466d8',
+  weight: 3,
+  fillColor: '#1466d8',
   fillOpacity: 0.12
 }).addTo(carte);
 
 L.marker(centre).addTo(carte).bindPopup('Le Havre').openPopup();
 
-carte.fitBounds(L.circle(centre, {radius: 15000}).getBounds(), {padding: [20, 20]});
+carte.fitBounds(zone.getBounds(), {padding: [20, 20]});
 </script>
 </body>
 </html>
