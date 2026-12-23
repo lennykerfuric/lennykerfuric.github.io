@@ -1,53 +1,33 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self' data:; connect-src 'self' https://lennykerfuric.goatcounter.com/count; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#262626">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Secteur recherché – Le Havre et son agglomération – Lenny Kerfuric</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="polices.css">
+<link rel="stylesheet" href="leaflet/leaflet.css"><link rel="stylesheet" href="polices.css">
 <style>
 :root{color-scheme:dark;--fond:#262626;--doux:#cfcfcf;--acier:#b9ced6}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--fond);color:#fff;font:16px/1.6 'Open Sans',Arial,sans-serif}
-header{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;gap:18px;padding:16px clamp(16px,4vw,32px);background:linear-gradient(#262626ee,#262626cc 70%,transparent)}
-header a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;background:var(--fond);color:#fff;font:16px/1.6 'Open Sans',Arial,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;padding:10px clamp(16px,4vw,32px)}
+header a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
 header a:hover{text-decoration:underline}
-h1{font-family:Jost,Futura,'Century Gothic',sans-serif;font-weight:400;font-size:clamp(18px,2.4vw,22px);margin:0}
-#carte{position:fixed;inset:0}
-footer{position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:12px clamp(16px,4vw,32px);background:linear-gradient(transparent,#262626cc 40%,#262626ee);font-size:14px;color:var(--doux);text-align:center}
-.leaflet-container{background:#e5e3df}
-.leaflet-bottom.leaflet-left{margin-bottom:54px}
-</style>
-</head>
-<body>
-<header><a href="index.html#recherche" aria-label="Retour au site">← Retour</a><h1>Secteur recherché : Le Havre et son agglomération</h1></header>
-<div id="carte" role="img" aria-label="Carte : rayon de 15 km autour du Havre"></div>
-<footer>Rayon de 15 km autour du Havre</footer>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script>
-var centre = [49.4938, 0.1079];
-var carte = L.map('carte', {zoomControl: false}).setView(centre, 11);
-L.control.zoom({position: 'bottomleft'}).addTo(carte);
-
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  maxZoom: 19
-}).addTo(carte);
-
-var zone = L.circle(centre, {
-  radius: 15000,
-  color: '#1466d8',
-  weight: 3,
-  fillColor: '#1466d8',
-  fillOpacity: 0.12
-}).addTo(carte);
-
-L.marker(centre).addTo(carte);
-
-carte.fitBounds(zone.getBounds(), {padding: [20, 20]});
-</script>
-</body>
-</html>
+h1{font-family:Jost,Futura,'Century Gothic',sans-serif;font-weight:400;font-size:clamp(18px,2.4vw,22px);line-height:1.3;margin:0}
+:focus-visible{outline:3px solid var(--acier);outline-offset:3px}
+main{position:relative;flex:1;min-height:320px}
+#carte{position:absolute;inset:0;z-index:0;background:#333a3c}
+#accord{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(90% 80% at 50% 40%,#4c5f65 0,#333a3c 45%,#262626 85%)}
+#accord[hidden]{display:none}#accord div{max-width:480px;text-align:center}
+#accord h2{font:500 clamp(24px,4vw,32px)/1.2 Jost,sans-serif;margin:0 0 10px}#accord p{margin:0 0 20px;color:#e6eaec}
+.btn{min-height:48px;padding:8px 24px;border-radius:24px;border:2px solid #fff;background:#fff;color:#262626;font:500 17px Jost,sans-serif;cursor:pointer}.btn:hover{background:none;color:#fff}.btn:disabled{cursor:progress;background:none;color:#fff}
+footer{padding:10px clamp(16px,4vw,32px);font-size:14px;color:var(--doux);text-align:center}footer a{color:inherit;display:inline-block;padding:4px 0}
+</style></head><body>
+<header><a href="./#recherche">← Retour au site</a><h1>Secteur recherché : Le Havre et son agglomération</h1></header>
+<main><div id="carte" role="region" aria-label="Carte : rayon de 15 km autour du Havre" tabindex="-1"></div>
+<div id="accord"><div><h2>15 km autour du Havre</h2><p id="info" role="status">La carte vient d'OpenStreetMap. En l'affichant, votre adresse IP est transmise à ce service.</p><button class="btn" id="afficher" type="button">Afficher la carte</button></div></div></main>
+<footer>Rayon de 15 km autour du Havre · <a href="mentions-legales.html">Mentions légales</a></footer>
+<script src="leaflet/leaflet.js" defer></script><script src="secteur.js?v=1" defer></script><script src="count.js?v=1" data-goatcounter="https://lennykerfuric.goatcounter.com/count" defer></script></body></html>
