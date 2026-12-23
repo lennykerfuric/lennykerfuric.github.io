@@ -13,5 +13,5 @@ window.copier=(bouton,texte,ok='Copié !')=>{
   if(!navigator.clipboard)return rate();
   navigator.clipboard.writeText(texte).then(()=>{bouton.textContent=ok;setTimeout(()=>{bouton.textContent=t;bouton.disabled=false},1500)},rate);
 };
-for(const a of document.querySelectorAll('a[download]'))a.addEventListener('click',()=>window.message('Téléchargement du CV lancé'));
+for(const a of document.querySelectorAll('a[download]'))a.addEventListener('click',()=>window.message(a.download.startsWith('CV')?'Téléchargement du CV lancé':'Téléchargement du portfolio lancé'));
 }
