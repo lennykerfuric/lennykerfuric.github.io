@@ -7,7 +7,7 @@ const vue=$('vue'),R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixel
 const s=new T.Scene();s.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment()).texture;s.environmentIntensity=.75;
 const l=new T.DirectionalLight(0xffffff,1.6);s.add(l);
 const o=construire(m,b,src.carte);s.add(o);const U=o.userData,cam=new T.PerspectiveCamera(28,1,10,9000),C=new OrbitControls(cam,R.domElement);
-C.enableDamping=true;C.dampingFactor=.12;C.enableZoom=false;C.minDistance=60;C.maxDistance=5200;
+R.domElement.style.touchAction='pan-y';C.enableDamping=true;C.dampingFactor=.12;C.enableZoom=false;C.minDistance=60;C.maxDistance=5200;
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let ap=false,ec=0,ecV=0,champ=true,seul=null,vol=null,sale=true;const maj=()=>sale=true;U.maj=maj;C.addEventListener('change',maj);
 const CEN=new T.Vector3(75,235,-240);
