@@ -1,6 +1,6 @@
 // Modele 3D de la Creality CR-10 du projet U34 de Lenny Kerfuric.
 // Contient des pieces de https://github.com/Creality3DPrinting/CR-10, converties, simplifiees et modifiees en decembre 2026.
-// Licence GPL-3.0 : voir cr10-licence.txt
+// Licence GPL-3.0 : voir cr10-gpl-3.0.txt
 // Imprimante du projet U34. Repere en mm : X vers la droite, Y vers l'arriere, Z vers le haut, Z=0 = dessus du cadre.
 // « Creality » = piece de la CAO officielle (GPL-3.0) ; « Word » = piece refaite d'apres les images du dossier, cotes approchees.
 import * as T from './three.module.min.js';
