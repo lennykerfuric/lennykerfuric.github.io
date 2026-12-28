@@ -2,6 +2,7 @@
 import * as T from './three.module.min.js';
 import { OrbitControls } from './OrbitControls.js';
 import { RoomEnvironment } from './RoomEnvironment.js';
+import { gestes } from './gestes.js';
 const V = (...a) => new T.Vector3(...a), P2 = 2 * Math.PI;
 const MAT = { alu: ['#b9bdc2', .4, .5], acier: ['#8f9297', .42, .5], bleu: ['#0b5fd0', .6, 0], gris: ['#3d4a5c', .6, 0] };
 
@@ -82,15 +83,16 @@ export async function vue(el, nom) {
   const M = {}; for (const [g, m] of corps) { const [c, r, k] = MAT[m]; M[m] ||= new T.MeshStandardMaterial({ color: c, roughness: r, metalness: k, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }); o.add(new T.Mesh(g, M[m]), new T.Mesh(g, contour)); }
   const tg = new T.BufferGeometry(); tg.setAttribute('position', new T.Float32BufferAttribute(traits, 3)); o.add(new T.LineSegments(tg, new T.LineBasicMaterial({ color: '#14161a', transparent: true, opacity: .9 })));
   const B = new T.Box3().setFromObject(o), c = B.getCenter(V()), cam = new T.PerspectiveCamera(20, 1, 1, 9000), C = new OrbitControls(cam, R.domElement), D = V(...dir).normalize();
-  C.enableDamping = true; C.dampingFactor = .12; C.enableZoom = false; C.enablePan = false; R.domElement.style.touchAction = 'pan-y'; C.target.copy(c);
+  C.enableDamping = true; C.dampingFactor = .12; C.enableZoom = false; R.domElement.style.touchAction = 'pan-y'; C.target.copy(c);
+  const vise = gestes(C, cam, R.domElement, () => o.children.filter(m => m.isMesh && m.material != contour), c, B.getSize(V()).length() / 2, !sombre);
   let sale = true, visible = true, dist = 1; const maj = () => { sale = true; }; C.addEventListener('change', maj);
   // distance pour que la piece remplisse la vue
   const cadre = () => { const f = Math.tan(cam.fov * Math.PI / 360), x = V().crossVectors(V(0, 1, 0), D).normalize(), y = V().crossVectors(D, x), v = V(); let d = 0; const p = tg.attributes.position; for (let i = 0; i < p.count; i += 3) { v.fromBufferAttribute(p, i).sub(c); const z = v.dot(D); d = Math.max(d, z + Math.abs(v.dot(y)) / f, z + Math.abs(v.dot(x)) / (f * cam.aspect)); } return d * marge * (sombre ? 1.36 : 1.1); };
-  const depart = () => { C.enableDamping = false; C.update(); C.enableDamping = true; dist = cadre(); cam.position.copy(c).addScaledVector(D, dist); C.minDistance = dist * .25; C.maxDistance = dist * 1.6; C.update(); maj(); };
-  const zoom = f => { const d = cam.position.clone().sub(c), n = Math.min(C.maxDistance, Math.max(C.minDistance, d.length() * f)); cam.position.copy(c).addScaledVector(d.normalize(), n); C.update(); maj(); };
+  const depart = () => { C.enableDamping = false; C.update(); C.enableDamping = true; C.target.copy(c); dist = cadre(); cam.position.copy(c).addScaledVector(D, dist); C.minDistance = dist * .05; C.maxDistance = dist * 1.6; C.update(); maj(); };
+  const zoom = f => { C.touche = true; vise(); const q = C.target, d = cam.position.clone().sub(q), n = Math.min(C.maxDistance, Math.max(C.minDistance, d.length() * f)); cam.position.copy(q).addScaledVector(d.normalize(), n); C.update(); maj(); };
   const mesure = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; R.setSize(w, h, false); taille.value.set(w, h).multiplyScalar(R.getPixelRatio()); cam.aspect = w / h; cam.updateProjectionMatrix(); if (!C.touche) depart(); maj(); };
   new ResizeObserver(mesure).observe(el); mesure();
-  const cv = R.domElement; cv.addEventListener('pointerdown', () => { C.touche = true; C.enableZoom = true; }); cv.addEventListener('pointerleave', () => { C.enableZoom = false; });
+  const cv = R.domElement; cv.addEventListener('pointerdown', () => { C.touche = true; C.enableZoom = true; }); cv.addEventListener('pointerleave', () => { C.enableZoom = false; }); cv.addEventListener('dblclick', () => { C.touche = false; depart(); });
   const z = document.createElement('div'); z.className = 'zoom3d'; z.style.cssText = 'position:absolute;right:12px;bottom:12px;display:flex;gap:8px;z-index:3'; z.append(bouton('+', 'Zoomer', () => zoom(.77)), bouton('\u2212', 'D\u00e9zoomer', () => zoom(1.3)), bouton('\u21ba', 'Vue de d\u00e9part', () => { C.touche = false; depart(); })); if (!sombre) el.append(z);
   new IntersectionObserver(e => { visible = e.at(-1).isIntersecting; }).observe(el);
   const dl = V(); R.setAnimationLoop(() => { if (!visible) return; C.update(); if (!sale) return; sale = false; dl.set(-.45, .85, .55).applyQuaternion(cam.quaternion); l.position.copy(c).addScaledVector(dl, 500); l.target.position.copy(c); R.render(s, cam); });
