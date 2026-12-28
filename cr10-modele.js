@@ -18,7 +18,7 @@ const TEINTES = {
 const SN = Math.sin(Math.atan2(56, 68)), CS = Math.cos(Math.atan2(56, 68)), nrm = d => [0, -SN * d, CS * d];
 const ETAPES = {
   'Tôle avant': [[0, -100, 0]], 'Tôle arrière': [[0, 100, 0]], 'Pieds': [[0, 0, -130]], 'Plaques sous les angles': [[0, 0, -65]],
-  'Galets du plateau': [[0, 0, 40]], 'Chariot du plateau': [[0, 0, 85]], 'Plateau chauffant': [[0, 0, 145]], 'Vis du plateau': [[0, 0, 215]],
+  'Vis des galets': [[0, 0, 22]], 'Galets du plateau': [[0, 0, 50]], 'Entretoises des galets': [[0, 0, 75]], 'Écrous du plateau': [[0, 0, 80]], 'Chariot du plateau': [[0, 0, 105]], 'Écrous des galets': [[0, 0, 125]], 'Plateau chauffant': [[0, 0, 165]], 'Vis du plateau': [[0, 0, 235]],
   'Moteur du plateau (axe Y)': [[0, 0, -100]], 'Courroie du plateau': [[0, 0, 20]],
   'Traverse du haut': [[0, 0, 110]], 'Équerres du haut': [[0, 0, 50]], 'Équerre en T gauche': [[-80, 0, 0]], 'Équerre en T droite': [[80, 0, 0]],
   'Moteur Z gauche': [[0, 100, 0]], 'Moteur Z droite': [[0, 100, 0]], 'Accouplement Z gauche': [[0, 100, 0], [0, 0, 30]], 'Accouplement Z droite': [[0, 100, 0], [0, 0, 30]],
@@ -79,15 +79,26 @@ export function construire(meta, bin, carteUrl) {
 
   // ===== plateau =====
   const PX = L / 2, PY = 270, DX = 155.5, DY = 165;
+  // percages : 4 vis de coin (plateau + chariot) et 6 axes de galets (chariot)
+  const COINS = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [a * (DX - 7), b * (DY - 7)]), GX = [RX[0] - 9.7, RX[1] + 29.7], GY = [195, 269, 343];
+  const trou = (s, x, y, r) => { const h = new T.Path(); h.absarc(x, y, r, 0, Math.PI * 2, true); s.holes.push(h); };
+  const bague = (mat, r, ri, z0, z1, x, y, n = 28) => { const s = new T.Shape(); if (n < 12) { for (let i = 0; i < n; i++) s[i ? 'lineTo' : 'moveTo'](r * Math.cos(i * 2 * Math.PI / n), r * Math.sin(i * 2 * Math.PI / n)); } else s.absarc(0, 0, r, 0, Math.PI * 2); trou(s, 0, 0, ri); return plat(mat, s, z1 - z0, new T.Matrix4().makeTranslation(x, y, z0)); };
   piece('Plateau chauffant', 'Word', [0, 0, 150]);
-  { const s = new T.Shape(), r = 4; s.moveTo(-DX + r, -DY); s.lineTo(DX - r, -DY); s.quadraticCurveTo(DX, -DY, DX, -DY + r); s.lineTo(DX, DY - r); s.quadraticCurveTo(DX, DY, DX - r, DY); s.lineTo(-DX + r, DY); s.quadraticCurveTo(-DX, DY, -DX, DY - r); s.lineTo(-DX, -DY + r); s.quadraticCurveTo(-DX, -DY, -DX + r, -DY); plat('plateau', s, 3.4, new T.Matrix4().makeTranslation(PX, PY, 41.2)); }
+  { const s = new T.Shape(), r = 4; s.moveTo(-DX + r, -DY); s.lineTo(DX - r, -DY); s.quadraticCurveTo(DX, -DY, DX, -DY + r); s.lineTo(DX, DY - r); s.quadraticCurveTo(DX, DY, DX - r, DY); s.lineTo(-DX + r, DY); s.quadraticCurveTo(-DX, DY, -DX, DY - r); s.lineTo(-DX, -DY + r); s.quadraticCurveTo(-DX, -DY, -DX + r, -DY); for (const c of COINS) trou(s, ...c, 2.3); plat('plateau', s, 3.4, new T.Matrix4().makeTranslation(PX, PY, 41.2)); }
   for (const [x, y] of [[0, -DY + 3], [0, DY - 3], [-DX + 3, 0], [DX - 3, 0]]) cyl('acier', 2, 1.6, PX + x, PY + y, 45.2);
   piece('Vis du plateau', 'Word', [0, 0, 195]);
-  for (const a of [-1, 1]) for (const b of [-1, 1]) { const x = PX + a * (DX - 5), y = PY + b * (DY - 5); cyl('acier', 2, 32, x, y, 31); cyl('acier', 4.6, 6, x, y, 47.6, 'z', 6); cyl('acier', 4.6, 4, x, y, 17, 'z', 6); }
+  for (const [a, b] of COINS) { cyl('acier', 2, 29.6, PX + a, PY + b, 29.8); cyl('acier', 4.6, 6, PX + a, PY + b, 47.6, 'z', 6); }
+  piece('Écrous du plateau', 'Word', [0, 0, 80]);
+  for (const [a, b] of COINS) bague('acier', 4.6, 2, 17.5, 21.5, PX + a, PY + b, 6);
   piece('Chariot du plateau', 'Word', [0, 0, 95]);
-  { const s = new T.Shape(), x = DX, y = DY, c = 26, e = 62; s.moveTo(-x, -y + c); s.quadraticCurveTo(-x, -y, -x + c, -y); s.bezierCurveTo(-x + 78, -y, -x + 60, -y + e, 0, -y + e); s.bezierCurveTo(x - 60, -y + e, x - 78, -y, x - c, -y); s.quadraticCurveTo(x, -y, x, -y + c); s.bezierCurveTo(x, -y + 82, x - 36, -y + 78, x - 36, 0); s.bezierCurveTo(x - 36, y - 78, x, y - 82, x, y - c); s.quadraticCurveTo(x, y, x - c, y); s.bezierCurveTo(x - 78, y, x - 60, y - e, 0, y - e); s.bezierCurveTo(-x + 60, y - e, -x + 78, y, -x + c, y); s.quadraticCurveTo(-x, y, -x, y - c); s.bezierCurveTo(-x, y - 82, -x + 36, y - 78, -x + 36, 0); s.bezierCurveTo(-x + 36, -y + 78, -x, -y + 82, -x, -y + c); plat('plaque', s, 3, new T.Matrix4().makeTranslation(PX, PY, 21.5)); }
+  { const s = new T.Shape(), x = DX, y = DY, c = 14, e = 62; s.moveTo(-x, -y + c); s.quadraticCurveTo(-x, -y, -x + c, -y); s.bezierCurveTo(-x + 78, -y, -x + 60, -y + e, 0, -y + e); s.bezierCurveTo(x - 60, -y + e, x - 78, -y, x - c, -y); s.quadraticCurveTo(x, -y, x, -y + c); s.bezierCurveTo(x, -y + 82, x - 36, -y + 78, x - 36, 0); s.bezierCurveTo(x - 36, y - 78, x, y - 82, x, y - c); s.quadraticCurveTo(x, y, x - c, y); s.bezierCurveTo(x - 78, y, x - 60, y - e, 0, y - e); s.bezierCurveTo(-x + 60, y - e, -x + 78, y, -x + c, y); s.quadraticCurveTo(-x, y, -x, y - c); s.bezierCurveTo(-x, y - 82, -x + 36, y - 78, -x + 36, 0); s.bezierCurveTo(-x + 36, -y + 78, -x, -y + 82, -x, -y + c); for (const q of COINS) trou(s, ...q, 2.3); GX.forEach((gx, i) => GY.forEach(gy => trou(s, gx - PX, gy - PY, i ? 3.7 : 2.8))); plat('plaque', s, 3, new T.Matrix4().makeTranslation(PX, PY, 21.5)); }
   piece('Galets du plateau', 'Creality', [0, 0, 55]);
-  for (const x of [RX[0] - 9.7, RX[1] + 29.7]) for (const y of [195, 269, 343]) { const i = inst[24]; off(i, 'galet', [x - i.c.x, y - i.c.y, 10 - i.c.z]); cyl('acier', 5.5, 10.4, x, y, 10); cyl('acier', 4, 6.5, x, y, 18.3); cyl('acier', 4.3, 3, x, y, 26); }
+  // empilage repris de la CAO Creality : vis M5 par dessous, galet, entretoise (excentrique a droite), chariot perce, rondelle, ecrou frein
+  const axes = f => GX.forEach((x, i) => GY.forEach(y => f(x, y, i)));
+  axes((x, y) => { const i = inst[24]; off(i, 'galet', [x - i.c.x, y - i.c.y, 10 - i.c.z]); bague('acier', 5.5, 2.6, 4.8, 15.2, x, y); });
+  piece('Vis des galets', 'Montage', [0, 0, 22]); axes((x, y) => { cyl('acier', 2.5, 25, x, y, 17.3); cyl('acier', 4.75, 2.9, x, y, 3.3); });
+  piece('Entretoises des galets', 'Montage', [0, 0, 75]); axes((x, y, i) => { bague('acier', i ? 5.7 : 4, 2.6, 15.2, 21.5, x, y, i ? 6 : 28); if (i) bague('acier', 3.6, 2.6, 21.5, 23.9, x, y); });
+  piece('Écrous des galets', 'Montage', [0, 0, 125]); axes((x, y) => { bague('acier', 5, 2.6, 24.5, 25.1, x, y); bague('acier', 4.6, 2.5, 25.1, 29, x, y, 6); });
 
   // ===== axe Y =====
   piece('Moteur du plateau (axe Y)', 'Creality', [0, 60, -110]);
