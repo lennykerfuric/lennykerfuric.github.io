@@ -196,18 +196,8 @@ export function construire(meta, bin, carteUrl) {
   vers('Champ du scanner', [-20, -190, 170], 'ap')(() => { const c = new T.ConeGeometry(92, 300, 48, 1, true); c.rotateX(Math.PI); c.translate(0, 150, 0); const e = new T.Mesh(c, mats.champ); e.position.set(-24, 29, 24); e.rotation.x = .1; e.userData.passif = true; P.add(e); });
   pieces.at(-1).userData.champ = true;
 
-  // lignes d'eclatement : de la position montee a la position eclatee
-  const trait = new T.LineDashedMaterial({ color: '#111316', dashSize: 9, gapSize: 5, transparent: true, opacity: 0 }), traits = new T.Group(); racine.add(traits);
-  for (const p of pieces) {
-    const et = p.userData.et; if (!et.length || p.userData.champ) continue;
-    const ax = et[0].clone().normalize(), cs = []; const b = new T.Box3(), c = V(), v = V(); p.updateMatrixWorld(true);
-    p.traverse(e => { if (!e.isMesh || e.isInstancedMesh) return; e.geometry.computeBoundingBox(); e.updateWorldMatrix(true, false); b.copy(e.geometry.boundingBox).applyMatrix4(e.matrixWorld).getCenter(c); const pr = c.clone().addScaledVector(ax, -c.dot(ax)); const q = cs.find(k => k.pr.distanceTo(pr) < 32); if (!q) cs.push({ pr, c: c.clone(), t: b.getSize(v).length() }); else if (b.getSize(v).length() > q.t) { q.c = c.clone(); q.t = v.length(); } });
-    const grand = cs.reduce((a, k) => k.t > a.t ? k : a), gars = cs.length <= 6 && grand.t < 130 ? cs : [grand], g = new T.Group();
-    for (const k of gars) { const pts = [k.c.clone()]; et.forEach(e => pts.push(pts.at(-1).clone().add(e))); const l = new T.Line(new T.BufferGeometry().setFromPoints(pts), trait); l.computeLineDistances(); l.userData.passif = true; g.add(l); }
-    traits.add(g); p.userData.trait = g;
-  }
   // t de 0 a 1 : les etapes s'enchainent, comme dans l'animation d'eclatement
-  const eclater = t => { for (const p of pieces) { const et = p.userData.et, n = et.length; p.position.set(0, 0, 0); et.forEach((e, i) => p.position.addScaledVector(e, Math.max(0, Math.min(1, t * n - i)))); } trait.opacity = Math.max(0, (t - .55) / .45) * .85; traits.visible = t > .55; };
+  const eclater = t => { for (const p of pieces) { const et = p.userData.et, n = et.length; p.position.set(0, 0, 0); et.forEach((e, i) => p.position.addScaledVector(e, Math.max(0, Math.min(1, t * n - i)))); } };
   eclater(0);
   racine.userData = { mats, pieces, utilises, eclater, teinte(ap) { for (const k in TEINTES) mats[k].color.set(TEINTES[k][ap ? 1 : 0]); mats.ecran.transparent = ap; mats.ecran.opacity = ap ? .92 : 1; } };
   racine.rotation.x = -Math.PI / 2;

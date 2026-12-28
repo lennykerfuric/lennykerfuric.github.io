@@ -1,5 +1,5 @@
 import * as T from './three.module.min.js';import{OrbitControls}from'./OrbitControls.js';import{RoomEnvironment}from'./RoomEnvironment.js';
-import{construire}from'./cr10-modele.js?v=2';
+import{construire}from'./cr10-modele.js?v=3';
 const $=i=>document.getElementById(i),ok=r=>{if(!r.ok)throw 0;return r};
 const src={av:'imp-avant.webp?v=2',ap:'imp-apres.webp?v=2',carte:'cr10-carte.png'};
 const [m,b]=await Promise.all([fetch('cr10-l.json').then(ok).then(r=>r.json()),fetch('cr10-l.bin').then(ok).then(r=>r.arrayBuffer())]);
@@ -15,7 +15,7 @@ const recul=()=>{const a=vue.clientWidth/vue.clientHeight;return (ecV?2350:1900)
 const aller=(cible,dir,dist)=>{vol={t:0,a:C.target.clone(),b:cible,p:cam.position.clone(),q:cible.clone().add(dir.clone().normalize().multiplyScalar(dist))};if(calme)vol.t=1;maj()};
 const DIR=new T.Vector3(.62,.42,.76),dirNow=()=>cam.position.clone().sub(C.target);
 const accueil=(d=DIR)=>aller(CEN.clone().add(ecV?new T.Vector3(-10,30,70):new T.Vector3()),d,recul());
-const montre=()=>U.pieces.forEach(p=>{const q=p.userData;p.visible=(!q.mode||q.mode==(ap?'ap':'av'))&&(!q.champ||champ)&&(!seul||p===seul);if(q.trait)q.trait.visible=p.visible&&!seul});
+const montre=()=>U.pieces.forEach(p=>{const q=p.userData;p.visible=(!q.mode||q.mode==(ap?'ap':'av'))&&(!q.champ||champ)&&(!seul||p===seul)});
 const info=p=>{$('info').innerHTML='';if(!p){$('info').textContent='Glissez pour tourner. Cliquez sur une pièce pour la voir de près.';return}const n=document.createElement('span');n.className='nom';n.textContent=p.userData.nom;$('info').append(n,p.userData.src=='Montage'?'Pièce simplifiée, montage repris des fichiers 3D publiés par Creality.':p.userData.src=='Creality ferme'?'Pièce simplifiée, aux dimensions des fichiers 3D publiés par Creality.':p.userData.src=='Creality'?'Pièce issue des fichiers 3D publiés par Creality.':'Pièce refaite d\u2019après les images du dossier, cotes approchées.')};
 const legende=()=>{$('info').textContent=ap?"L'imprimante après mes modifications. En rouge, le champ du scanner.":"L'imprimante d'origine"};
 const isole=p=>{seul=p;montre();$('retour').hidden=!p;info(p);if(!p){accueil(dirNow());return}o.updateMatrixWorld(true);const q=new T.Box3().setFromObject(p),r=q.getSize(new T.Vector3()).length()/2;aller(q.getCenter(new T.Vector3()),dirNow(),Math.max(90,r*4.6*Math.max(1,vue.clientHeight/vue.clientWidth)))};
