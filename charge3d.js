@@ -1,8 +1,8 @@
-// Charge la 3D sans ralentir le premier affichage : après chargement sur ordinateur, au clic sur téléphone.
+// Charge la 3D sans ralentir le premier affichage : toute seule après chargement sur ordinateur et sur l'accueil, au clic sur téléphone pour les autres pages.
 // Affiche l'avancement et explique le problème si la 3D ne peut pas s'ouvrir.
 {
 const URL3D='piece.js?v=29',POIDS=955000;
-const auto=matchMedia('(min-width:821px) and (pointer:fine)').matches;
+const auto=matchMedia('(min-width:821px) and (pointer:fine)').matches||(!!document.getElementById('scene')&&!(navigator.connection&&navigator.connection.saveData));
 const st=document.createElement('style');
 st.textContent='.voir3d{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;justify-content:center;min-height:48px;width:max-content;max-width:92%;padding:8px 22px;border-radius:24px;border:2px solid #fff;background:#1a2123;color:#fff;font:500 17px/1.25 Jost,sans-serif;cursor:pointer}.voir3d:disabled{cursor:progress;opacity:1}.voir3d[hidden]{display:none}@media print{.voir3d{display:none}}';
 document.head.append(st);
