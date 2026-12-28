@@ -30,7 +30,7 @@ const ETAPES = {
   'Galets côté gauche': [[0, -45, 0]], 'Galets côté droit': [[0, -45, 0]], 'Plaque du moteur X': [[0, -95, 0]], 'Plaque de guidage droite': [[0, -95, 0]], 'Capot du moteur X': [[0, -100, 0], [-170, 0, 0]], 'Fin de course X': [[0, -45, 0], [-170, 0, 0]], 'Poulie du moteur X': [[0, -10, 0], [-170, 0, 0]], 'Moteur X': [[0, 60, 0], [-170, 0, 0]], 'Vis du moteur X et du capot': [[0, 125, 0], [-170, 0, 0]], 'Contre-plaque droite': [[0, 45, 0]],
   'Équerre de l\'extrudeur': [[0, 170, 0]], 'Moteur de l\'extrudeur': [[0, 170, 0], [0, 0, -60]], 'Extrudeur': [[0, 170, 0], [0, 0, 50]],
   'Profilé de l\'axe X': [[0, -150, 0]], 'Galets de la tête': [[0, -195, 0]], 'Chariot de la tête': [[0, -240, 0]], 'Bloc à côté de la tête': [[0, -285, 0]], 'Buse et corps de chauffe': [[0, -285, 0]], 'Patte du ventilateur': [[0, -330, 0]], 'Ventilateur': [[0, -375, 0]],
-  'Dessus du nouveau boîtier': [[0, 0, 130]], 'Carte mère avec Wi-Fi': [[0, 0, 65]], 'Petit écran': [nrm(60)], 'Molette': [nrm(60)], 'Grand écran tactile': [nrm(60)],
+  'Dessus du boîtier': [[0, 0, 130]], 'Carte mère avec Wi-Fi': [[0, 0, 65]], 'Petit écran': [nrm(60)], 'Molette': [nrm(60)], 'Grand écran tactile': [nrm(60)],
   // support : il sort du profile, la vis de la rotule sort sur le cote, puis tout monte dans l'axe
   'Vis longues du bras': [[0, -180, 0], NUL, NUL], 'Bras mécano-soudé': [[0, -100, 0], NUL, NUL], 'Écrous du bras': [[0, 45, 0], NUL, NUL],
   'Vis de la rotule': [[0, -100, 0], [35, 0, 0], NUL], 'Écrou de la rotule': [[0, -100, 0], [-35, 0, 0], NUL],
@@ -221,11 +221,11 @@ export function construire(meta, bin, carteUrl) {
   for (const y of [75, 224]) for (const z of [21, 46]) cyl('trou', 2.3, .6, BX + 125, BY + y, BZ + z, 'x');
   piece('Petit écran', 'Word', [-190, -110, 130], 'av'); ecran('av');
   piece('Molette', 'Word', [-190, -150, 100], 'av'); { const m = surPente(66, 0, 0); const a = pose(new T.CylinderGeometry(9, 10.5, 5, 32).rotateX(Math.PI / 2), 'acier', m.clone().multiply(new T.Matrix4().makeTranslation(0, 17, 3))); pose(new T.CylinderGeometry(6, 7, 15, 24).rotateX(Math.PI / 2), 'acier', m.clone().multiply(new T.Matrix4().makeTranslation(0, 17, 12))); }
-  piece('Nouveau boîtier', 'Word', LG, 'ap'); coque(); pan('ap');
+  piece('Boîtier', 'Word', LG, 'ap'); coque(); pan('ap');
   for (const y of [57, 222]) cyl('trou', 2.6, .6, BX + 125, BY + y, BZ + 19, 'x');
   { const rang = [[72, 5], [36, 5]], pts = []; for (const [z, n] of rang) for (let r = 0; r < n; r++) for (let c = 0; c < 31; c++) pts.push([78 + c * 6.2 + (r % 2) * 3.1, z + r * 5]); for (const x of [BX + 125.1, BX - .1]) { const im = new T.InstancedMesh(new T.CircleGeometry(1.75, 12).rotateY(Math.PI / 2), mats.trou, pts.length); pts.forEach(([y, z], i) => im.setMatrixAt(i, new T.Matrix4().makeTranslation(x, BY + y, BZ + z))); P.add(im); } }
   boite('trou', [BX + 124.8, BY + 126, BZ + 97], [BX + 125.3, BY + 152, BZ + 100.5]); boite('trou', [BX + 124.8, BY + 157, BZ + 97], [BX + 125.3, BY + 165, BZ + 100.5]); boite('prise', [BX + 124.8, BY + 104, BZ + 16], [BX + 125.6, BY + 118, BZ + 27]);
-  piece('Dessus du nouveau boîtier', 'Word', [-190, -30, 190], 'ap'); boite('dessus', [BX, BY + 68, BZ + 104], [BX + 125, BY + 300, BZ + 106]);
+  piece('Dessus du boîtier', 'Word', [-190, -30, 190], 'ap'); boite('dessus', [BX, BY + 68, BZ + 104], [BX + 125, BY + 300, BZ + 106]);
   piece('Grand écran tactile', 'Word', [-190, -130, 130], 'ap'); ecran('ap');
   piece('Carte mère avec Wi-Fi', 'Word', [-190, -30, 120], 'ap');
   { const t = new T.TextureLoader().load(carteUrl, () => racine.userData.maj && racine.userData.maj()); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; const m = new T.MeshStandardMaterial({ map: t, roughness: .6 }); boite('noir', [BX + 12, BY + 140, BZ + 8], [BX + 112, BY + 262, BZ + 9.6]); const e = new T.Mesh(new T.PlaneGeometry(100, 122), m); e.position.set(BX + 62, BY + 201, BZ + 9.8); P.add(e); }
@@ -242,8 +242,10 @@ export function construire(meta, bin, carteUrl) {
     // platine percee, aretes verticales arrondies cote exterieur
     const p = forme([[SX - 20.5, ZC - 15.5], [SX + 20.5, ZC - 15.5], [SX + 20.5, ZC + 15.5], [SX - 20.5, ZC + 15.5]]); for (const v of VB) trou(p, ...v, 1.7); plat('support', p, 8, mXZ(0));
     for (const k of [-1, 1]) { const b = new T.Shape(), a = SX + 20.5 * k; b.moveTo(a, 0); b.lineTo(a, -8); b.quadraticCurveTo(a + 2.5 * k, -8, a + 2.5 * k, -5.5); b.lineTo(a + 2.5 * k, 0); plat('support', b, 31, new T.Matrix4().makeTranslation(0, 0, ZC - 15.5)); }
-    // te soude au dos de la platine
-    boite('support', [SX - 3, 0, ZC - 2.1], [SX + 3, 2, ZC + 2.1]); plat('support', forme([[1.95, ZC - 5], [3.6, ZC - 5], [4.5, ZC - 4.1], [4.5, ZC + 4.1], [3.6, ZC + 5], [1.95, ZC + 5]]), 6, mYZ(SX - 3));
+    // tenon en T soude au dos de la platine, d'apres la piece surlignee en jaune sur la capture de Lenny : il suit la rainure
+    // (levre, flanc puis paroi a 45 degres) avec 0,25 a 0,3 mm de jeu pour coulisser, et il est creuse au milieu pour ne pas toucher le fond
+    const demi = [[0, 3], [2.05, 3], [2.05, 4.95], [3.7, 4.95], [5.1, 3.55], [4.3, 3.55]];
+    plat('support', forme([...demi, ...demi.slice().reverse().map(([y, z]) => [y, -z])].map(([y, z]) => [y, ZC + z])), 8, mYZ(SX - 4));
   }
   piece('Vis longues du bras', 'Word', [], 'ap'); for (const [x, z] of VB) chc(vers3('y', x, -8, z), 3, 32);
   piece('Écrous du bras', 'Word', [], 'ap'); for (const [x, z] of VB) ecrou(vers3('y', x, 20, z), 3, 2.4);
@@ -277,12 +279,13 @@ export function construire(meta, bin, carteUrl) {
   const NOTES = {
     'Capot du moteur X': 'Boîte creuse qui cache la poulie et le fin de course. Le moteur est juste derrière la plaque.',
     'Fin de course X': 'Petit interrupteur qui indique à la machine que la tête est arrivée au bout de l\'axe X.',
-    'Bras mécano-soudé': 'Le té au dos se glisse dans la rainure du profilé. Quatre vis longues et quatre écrous le bloquent.',
+    'Bras mécano-soudé': 'Le tenon en T au dos suit la forme de la rainure du profilé avec un petit jeu. Le bras coulisse puis quatre vis longues et quatre écrous le bloquent.',
     'Caméra': 'Un trou fileté dessous : elle se visse sur son embout.', 'Scanner laser': 'Un trou fileté dessous : il se visse sur son embout.',
     'Embouts filetés': 'Ils traversent la plaque de montage et sont bloqués par un écrou dessous.',
     'Pieds': 'Une vis par dessous traverse chaque pied et se prend dans un écrou logé dans la rainure du profilé.'
   };
   for (const p of pieces) p.userData.note = NOTES[p.userData.nom] || '';
+  pieces.find(p => p.userData.nom == 'Bras mécano-soudé').userData.dir = V(.62, .3, -.62);
 
   // t de 0 a 1 : les etapes s'enchainent, comme dans l'animation d'eclatement
   const eclater = t => { for (const p of pieces) { const et = p.userData.et, n = et.length; p.position.set(0, 0, 0); et.forEach((e, i) => p.position.addScaledVector(e, Math.max(0, Math.min(1, t * n - i)))); } };

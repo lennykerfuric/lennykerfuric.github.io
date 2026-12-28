@@ -27,5 +27,7 @@ const go=async()=>{
 const ajoute=e=>{const b=document.createElement('button');b.type='button';b.className='voir3d';b.textContent='Manipuler en 3D';b.hidden=auto;b.onclick=go;e.append(b);bs.push(b)};
 const sc=document.getElementById('scene');if(sc)ajoute(sc);
 document.querySelectorAll('[data-piece]').forEach(ajoute);
+// lien direct du portfolio PDF et des QR codes : lance la 3D et l'amène à l'écran
+const p3=location.hash=='#3d'&&!sc&&document.querySelector('[data-piece]');if(p3){const la=()=>p3.scrollIntoView({block:'center'});la();addEventListener('load',la);go()}
 if(auto)addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(go));
 }
