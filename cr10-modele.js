@@ -23,7 +23,7 @@ const ETAPES = {
   'Traverse du haut': [[0, 0, 110]], 'Équerres du haut': [[0, 0, 50]], 'Équerre en T gauche': [[-80, 0, 0]], 'Équerre en T droite': [[80, 0, 0]],
   'Moteur Z gauche': [[0, 100, 0]], 'Moteur Z droite': [[0, 100, 0]], 'Accouplement Z gauche': [[0, 100, 0], [0, 0, 30]], 'Accouplement Z droite': [[0, 100, 0], [0, 0, 30]],
   'Vis trapézoïdale Z gauche': [[0, 100, 0], [0, 0, 75]], 'Vis trapézoïdale Z droite': [[0, 100, 0], [0, 0, 75]], 'Palier haut gauche': [[0, 100, 0], [0, 0, 135]], 'Palier haut droite': [[0, 100, 0], [0, 0, 135]],
-  'Galets côté gauche': [[0, -45, 0]], 'Galets côté droit': [[0, -45, 0]], 'Plaque du moteur X': [[0, -95, 0]], 'Plaque de guidage droite': [[0, -95, 0]], 'Moteur X': [[0, 60, 0]], 'Bloc avant du moteur X': [[0, -150, 0]], 'Contre-plaque droite': [[0, 45, 0]],
+  'Galets côté gauche': [[0, -45, 0]], 'Galets côté droit': [[0, -45, 0]], 'Plaque du moteur X': [[0, -95, 0]], 'Plaque de guidage droite': [[0, -95, 0]], 'Moteur X': [[0, 60, 0], [-170, 0, 0]], 'Capot du moteur X': [[0, -190, 0]], 'Contre-plaque droite': [[0, 45, 0]],
   'Équerre de l\'extrudeur': [[0, 170, 0]], 'Moteur de l\'extrudeur': [[0, 170, 0], [0, 0, -60]], 'Extrudeur': [[0, 170, 0], [0, 0, 50]],
   'Profilé de l\'axe X': [[0, -150, 0]], 'Galets de la tête': [[0, -195, 0]], 'Chariot de la tête': [[0, -240, 0]], 'Bloc à côté de la tête': [[0, -285, 0]], 'Buse et corps de chauffe': [[0, -285, 0]], 'Patte du ventilateur': [[0, -330, 0]], 'Ventilateur': [[0, -375, 0]],
   'Dessus du nouveau boîtier': [[0, 0, 130]], 'Carte mère avec Wi-Fi': [[0, 0, 65]], 'Petit écran': [nrm(60)], 'Molette': [nrm(60)], 'Grand écran tactile': [nrm(60)],
@@ -138,8 +138,16 @@ export function construire(meta, bin, carteUrl) {
   piece('Plaque du moteur X', 'Creality', [-110, -60, 0]); g.filter(i => !estE(i) && !dX(i) && ![352, 455].includes(i.k) && i.c.y < 289).forEach(i => off(i, mat(i), D));
   piece('Galets côté gauche', 'Creality', [-110, -20, 0]); g.filter(i => !estE(i) && !dX(i) && ![352, 455].includes(i.k) && i.c.y >= 289).forEach(i => off(i, mat(i), D));
   piece('Moteur X', 'Creality', [-150, 60, 0]); g.filter(i => i.k == 480 || i.k == 481).forEach(i => off(i, i.k == 480 ? 'moteur' : 'acier', D)); { flasque([-25, 426], 285.2, 293, 'y'); flasque([-25, 426], 317, 325.1, 'y'); }
-  // bloc lisse et ferme a la demande de Lenny (le fichier Creality a des vis, une grille et un cote ouvert) ; encombrement Creality
-  piece('Bloc avant du moteur X', 'Creality ferme', [0, 0, 0]); { const b = .8, r = 21 - b, k = 5.2, s = new T.Shape(); s.moveTo(-r + k, -r); s.lineTo(r - k, -r); s.absarc(r - k, -r + k, k, -Math.PI / 2, 0); s.lineTo(r, r - k); s.absarc(r - k, r - k, k, 0, Math.PI / 2); s.lineTo(-r + k, r); s.absarc(-r + k, r - k, k, Math.PI / 2, Math.PI); s.lineTo(-r, -r + k); s.absarc(-r + k, -r + k, k, Math.PI, Math.PI * 1.5); plat('noir', s, 34 - 2 * b, new T.Matrix4().makeTranslation(-25.3, 281.7 - b, 426).multiply(new T.Matrix4().makeRotationX(Math.PI / 2)), b); }
+  // capot du moteur X : lisse et ferme devant a la demande de Lenny, creux comme dans le fichier Creality (il cache la poulie) ; encombrement Creality
+  piece('Capot du moteur X', 'Creality ferme', [0, 0, 0]); {
+    const b = .8, h = 34 - 2 * b, ep = 2.2, rond = (C, r, k) => { const s = new C(); s.moveTo(-r + k, -r); s.lineTo(r - k, -r); s.absarc(r - k, -r + k, k, -Math.PI / 2, 0); s.lineTo(r, r - k); s.absarc(r - k, r - k, k, 0, Math.PI / 2); s.lineTo(-r + k, r); s.absarc(-r + k, r - k, k, Math.PI / 2, Math.PI); s.lineTo(-r, -r + k); s.absarc(-r + k, -r + k, k, Math.PI, Math.PI * 1.5); return s; };
+    const m = new T.Matrix4().makeTranslation(-25.3, 281.7 - b, 426).multiply(new T.Matrix4().makeRotationX(Math.PI / 2)), r = 21 - b;
+    // retire la face arriere pour ouvrir le capot cote plaque
+    const ouvert = (g, z) => { g = g.index ? g.toNonIndexed() : g; const p = g.attributes.position, q = g.attributes.normal, P2 = [], N2 = []; for (let i = 0; i < p.count; i += 3) { if ([0, 1, 2].every(j => p.getZ(i + j) < z + .001)) continue; for (let j = 0; j < 3; j++) { P2.push(p.getX(i + j), p.getY(i + j), p.getZ(i + j)); N2.push(q.getX(i + j), q.getY(i + j), q.getZ(i + j)); } } const o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(P2, 3)); o.setAttribute('normal', new T.Float32BufferAttribute(N2, 3)); return o; };
+    pose(ouvert(new T.ExtrudeGeometry(rond(T.Shape, r, 5.2), { depth: h, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 2, curveSegments: 20 }), -b), 'noir', m);
+    pose(ouvert(new T.ExtrudeGeometry(rond(T.Shape, r - ep, 3.4), { depth: h + b - ep, bevelEnabled: false, curveSegments: 20 }).translate(0, 0, -b), -b), 'noir', m);
+    const bord = rond(T.Shape, r, 5.2); bord.holes.push(rond(T.Path, r - ep, 3.4)); pose(new T.ShapeGeometry(bord, 20).translate(0, 0, -b), 'noir', m);
+  }
   piece('Équerre de l\'extrudeur', 'Creality', [-60, 100, 0]); off(inst[352], 'plaque', D);
   piece('Moteur de l\'extrudeur', 'Creality', [-30, 170, 0]); off(inst[455], 'moteur', D); { const i = inst[455], x = i.c.x; flasque([x, 345], 426.9, 434.5); flasque([x, 345], 459, 466.9); }
   piece('Extrudeur', 'Creality', [-30, 170, 60]); s5.filter(i => estE(i) && i.k != 476 && i.c.y > 290).forEach(i => off(i, [457, 462].includes(i.k) ? 'extru' : /Screw|washer|Spring|joint|gear/i.test(i.n) ? 'acier' : 'extru', D));
