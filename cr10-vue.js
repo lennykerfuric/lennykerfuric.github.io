@@ -12,7 +12,7 @@ const sol=new T.Mesh(new T.PlaneGeometry(9000,9000).rotateX(-Math.PI/2),new T.Sh
 const o=construire(m,b,src.carte);s.add(o);const U=o.userData,cam=new T.PerspectiveCamera(28,1,10,9000),C=new OrbitControls(cam,R.domElement);
 R.domElement.style.touchAction='pan-y';C.enableDamping=true;C.dampingFactor=.12;C.enableZoom=false;C.minDistance=60;C.maxDistance=5200;
 // aretes visibles, comme dans SolidWorks
-{const trait=new T.LineBasicMaterial({color:'#15181b',transparent:true,opacity:.8}),vus=new Map(),q=[];
+{const trait=new T.LineBasicMaterial({color:'#2b2f34',transparent:true,opacity:.3}),vus=new Map(),q=[];
 for(const p of U.pieces)if(!p.userData.champ)p.traverse(k=>{if(k.isMesh)q.push(k)});
 for(const k of q){k.castShadow=k.receiveShadow=true;for(const a of [k.material].flat())Object.assign(a,{polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:2});if(k.isInstancedMesh)continue;if(!vus.has(k.geometry))vus.set(k.geometry,new T.EdgesGeometry(k.geometry,32));const e=new T.LineSegments(vus.get(k.geometry),trait);e.raycast=()=>{};k.add(e)}}
 o.updateMatrixWorld(true);for(const p of U.pieces)p.userData.bas=new T.Box3().setFromObject(p).min.y;
