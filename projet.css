@@ -38,6 +38,16 @@ footer{padding:22px var(--g);background:var(--fond);border-top:1px solid #555;fo
 footer a{display:inline-block;padding:6px 0;color:inherit}
 a[target=_blank]::after{content:"";content:"" / " (nouvel onglet)";display:inline-block;flex:none;width:.62em;height:.62em;margin-left:.4em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 1h7v7M9 1 1 9' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 1h7v7M9 1 1 9' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat}
 .appel{margin-top:clamp(44px,6vw,72px);padding:clamp(26px,4vw,44px);border-radius:24px;border:2px solid var(--trait)}.appel h2{margin-bottom:10px}.appel p{margin-bottom:20px}.act{display:flex;flex-wrap:wrap;gap:12px}.btn.plein{background:var(--encre);color:var(--bg)}.btn.plein:hover{background:none;color:var(--encre)}.appel+.suite{margin-top:32px;border-top:0;padding-top:0}
+/* memes couleurs que l'accueil : papier clair, encre et bleu acier */
+.clair{--bg:#f2f4f5;--encre:#1a2123;--texte:#3a474c;--trait:#1a212333;--lien:#3f6673}
+.clair :focus-visible{outline-color:#3f6673}.clair header :focus-visible{outline-color:#8fc3d3}
+.clair .ou{max-width:74ch;font-weight:600;font-size:17px;color:var(--lien)}
+.clair figcaption{font-size:15px;line-height:1.45}
+.clair .resume,.clair .bloc,.clair .suite{border-top-width:1px}.clair .resume{border-bottom-width:1px}
+.clair .photos img{border-radius:6px}
+.clair .appel{border-width:1px;border-radius:6px;background:#fff}
+.clair .btn.plein:hover{background:var(--lien);border-color:var(--lien);color:#fff}
+.clair .copier{opacity:1}.clair .chemin{max-width:none}
 @media print{@page{margin:14mm}:root,body{--bg:#fff!important;--fond:#fff!important;--pan:#fff!important;--creux:#fff!important;--encre:#111!important;--texte:#222!important;--txt:#111!important;--doux:#222!important;--trait:#999!important;--lien:#111!important;--i:#111!important}
 html{scroll-behavior:auto}body{font-size:11pt}*,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important}body,main,section,header,footer,.corr,.qui,#accueil,#projets{background:#fff!important}body *:not(svg):not(svg *){color:#111!important}
 nav,footer,.btn,.act,div.suite,dl>div:has(#voir),.evite,.chemin,.bascule,.pt,.barre,.cmd,.imp,canvas,.cle,.piste,.ans,a[target=_blank]::after{display:none!important}header{position:static!important;border:0!important}

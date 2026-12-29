@@ -1,7 +1,7 @@
 import * as T from './three.module.min.js';import{OrbitControls}from'./OrbitControls.js';import{gestes}from'./gestes.js?v=2';import{ombre,aretes,silhouettes,regle}from'./rendu-sw.js';
 import{construire}from'./cr10-modele.js?v=8';
 const $=i=>document.getElementById(i),ok=r=>{if(!r.ok)throw 0;return r};
-const src={av:'imp-avant.webp?v=2',ap:'imp-apres.webp?v=2',carte:'cr10-carte.png'};
+const src={av:'imp-avant.webp?v=3',ap:'imp-apres.webp?v=3',carte:'cr10-carte.png'};
 const [m,b]=await Promise.all([fetch('cr10-l.json').then(ok).then(r=>r.json()),fetch('cr10-l.bin').then(ok).then(r=>r.arrayBuffer())]);
 const vue=$('vue'),R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));vue.prepend(R.domElement);
 const s=new T.Scene(),petit=matchMedia('(pointer:coarse)').matches;
@@ -22,7 +22,7 @@ const DIR=new T.Vector3(.62,.42,.76),dirNow=()=>cam.position.clone().sub(C.targe
 const accueil=(d=DIR)=>aller(CEN.clone().add(ecV?new T.Vector3(-10,30,70):new T.Vector3()),d,recul());
 const montre=()=>{U.pieces.forEach(p=>{const q=p.userData;p.visible=(!q.mode||q.mode==(ap?'ap':'av'))&&(!q.champ||champ)&&(!seul||p===seul)})};
 const info=p=>{$('info').innerHTML='';if(!p){$('info').textContent=petit?'Un doigt pour tourner, deux doigts pour zoomer et déplacer. Touchez une pièce pour la voir de près.':'Glissez pour tourner. Cliquez sur une pièce pour la voir de près. La molette zoome là où vous pointez et le clic droit déplace la vue.';return}const n=document.createElement('span');n.className='nom';n.textContent=p.userData.nom;$('info').append(n);if(ap&&p.userData.materiau){const k=document.createElement('span');k.className='mat';k.textContent='Matériau : '+p.userData.materiau+'. ';$('info').append(k)}if(p.userData.note)$('info').append(p.userData.note)};
-const legende=()=>{$('info').textContent=ap?"L'imprimante après mes modifications. En rouge, le champ du scanner.":"L'imprimante d'origine"};
+const legende=()=>{$('info').textContent=$('deux')?"Choisissez « Modèle 3D » pour tourner autour de l'imprimante et voir chaque pièce de près.":ap?"L'imprimante après mes modifications. En rouge, le champ du scanner.":"L'imprimante d'origine"};
 const isole=p=>{seul=p;montre();$('retour').hidden=!p;info(p);if(!p){accueil(dirNow());return}o.updateMatrixWorld(true);const q=new T.Box3().setFromObject(p),r=q.getSize(new T.Vector3()).length()/2;aller(q.getCenter(new T.Vector3()),p.userData.dir||dirNow(),Math.max(90,r*4.6*Math.max(1,vue.clientHeight/vue.clientWidth)))};
 const version=v=>{ap=v;U.teinte(v);$('bav').ariaPressed=!v;$('bap').ariaPressed=v;$('bch').hidden=!v||!$('photo').hidden;$('photo').src=v?src.ap:src.av;$('photo').alt=v?"Modèle 3D de l'imprimante Creality CR-10 avec écran tactile, caméra et scanner laser":"Modèle 3D de l'imprimante Creality CR-10 d'origine";if(seul&&seul.userData.mode&&seul.userData.mode!=(v?'ap':'av'))isole(null);if(!$('photo').hidden)legende();else info(seul);montre();maj()};
 const mode3d=v=>{$('photo').hidden=v;R.domElement.style.visibility=v?'':'hidden';$('b3d').ariaPressed=v;$('bimg').ariaPressed=!v;$('bec').ariaPressed=v&&!!ecV;document.querySelector('.zoom').hidden=!v;$('bch').hidden=!v||!ap;$('retour').hidden=!v||!seul;v?info(seul):legende();maj()};
