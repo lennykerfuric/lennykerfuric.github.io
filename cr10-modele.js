@@ -224,9 +224,11 @@ export function construire(meta, bin, carteUrl) {
   const RAL = 45, SX = 82, YB = -64.5 - RAL, ZC = -10, ZR = 23.5, RO = 50; // rallonge du bras pour laisser avancer le plateau avec une piece imprimee dessus, axe du bras, axe du montant vertical, milieu de la rainure, vis de la rotule, centre de la rotule
   const VB = [-15, 15].flatMap(x => [-6.3, 6.3].map(z => [SX + x, ZC + z]));
   piece('Bras mécano-soudé', 'Word', [], 'ap');
-  { // deux flancs en L, un gousset entre les deux
+  { // deux flancs en L, un gousset et une ame entre les deux
     const f = forme([[-8, ZC - 7.5], [-70.5 - RAL, ZC - 7.5], [-72 - RAL, ZC - 6], [-72 - RAL, 27], [-57 - RAL, 27], [-57 - RAL, ZC + 7.5], [-8, ZC + 7.5]]); trou(f, YB, ZR, 2.6);
     plat('support', f, 4.5, mYZ(SX - 7)); plat('support', f, 4.5, mYZ(SX + 2.5));
+    // ame soudee entre les deux flancs : elle evite que le bras parte sur le cote
+    plat('support', forme([[-22.5, ZC - 7.5], [-57 - RAL, ZC - 7.5], [-57 - RAL, ZC + 7.5], [-22.5, ZC + 7.5]]), 5, mYZ(SX - 2.5));
     plat('support', forme([[-8, ZC - 15.5], [-14.7, ZC - 15.5], [-22.5, ZC - 7.5], [-22.5, ZC + 7.5], [-14.7, ZC + 15.5], [-8, ZC + 15.5]]), 5, mYZ(SX - 2.5));
     // platine percee, aretes verticales arrondies cote exterieur
     const p = forme([[SX - 20.5, ZC - 15.5], [SX + 20.5, ZC - 15.5], [SX + 20.5, ZC + 15.5], [SX - 20.5, ZC + 15.5]]); for (const v of VB) trou(p, ...v, 1.7); plat('support', p, 8, mXZ(0));
@@ -267,7 +269,7 @@ export function construire(meta, bin, carteUrl) {
   const NOTES = {
     'Capot du moteur X': 'Boîte creuse qui cache la poulie et le fin de course. Une ouverture sur le côté laisse passer le levier. Le moteur est juste derrière la plaque.',
     'Fin de course X': 'Petit interrupteur qui indique à la machine que la tête est arrivée au bout de l\'axe X.',
-    'Bras mécano-soudé': 'Le tenon en T au dos suit la forme de la rainure du profilé avec un petit jeu. Le bras coulisse puis quatre vis longues et quatre écrous le bloquent.',
+    'Bras mécano-soudé': 'Le tenon en T au dos suit la forme de la rainure du profilé avec un petit jeu. Le bras coulisse puis quatre vis longues et quatre écrous le bloquent. Une âme soudée entre les deux flancs le rigidifie.',
     'Caméra': 'Un trou fileté dessous : elle se visse sur son embout.', 'Scanner laser': 'Un trou fileté dessous : il se visse sur son embout.',
     'Embouts filetés': 'Ils traversent la plaque de montage et sont bloqués par un écrou dessous.',
     'Pieds': 'Une vis par dessous traverse chaque pied et se prend dans un écrou logé dans la rainure du profilé.'
