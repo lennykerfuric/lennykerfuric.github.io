@@ -221,11 +221,11 @@ export function construire(meta, bin, carteUrl) {
 
   // ===== camera et scanner =====
   // d'apres les diapos 9 et 10 du projet U34 : bras en L mecano-soude, platine a quatre vis longues, te qui coulisse dans la rainure, rotule, embouts filetes
-  const SX = 82, YB = -64.5, ZC = -10, ZR = 23.5, RO = 50; // axe du bras, axe du montant vertical, milieu de la rainure, vis de la rotule, centre de la rotule
+  const RAL = 45, SX = 82, YB = -64.5 - RAL, ZC = -10, ZR = 23.5, RO = 50; // rallonge du bras pour laisser avancer le plateau avec une piece imprimee dessus, axe du bras, axe du montant vertical, milieu de la rainure, vis de la rotule, centre de la rotule
   const VB = [-15, 15].flatMap(x => [-6.3, 6.3].map(z => [SX + x, ZC + z]));
   piece('Bras mécano-soudé', 'Word', [], 'ap');
   { // deux flancs en L, un gousset entre les deux
-    const f = forme([[-8, ZC - 7.5], [-70.5, ZC - 7.5], [-72, ZC - 6], [-72, 27], [-57, 27], [-57, ZC + 7.5], [-8, ZC + 7.5]]); trou(f, YB, ZR, 2.6);
+    const f = forme([[-8, ZC - 7.5], [-70.5 - RAL, ZC - 7.5], [-72 - RAL, ZC - 6], [-72 - RAL, 27], [-57 - RAL, 27], [-57 - RAL, ZC + 7.5], [-8, ZC + 7.5]]); trou(f, YB, ZR, 2.6);
     plat('support', f, 4.5, mYZ(SX - 7)); plat('support', f, 4.5, mYZ(SX + 2.5));
     plat('support', forme([[-8, ZC - 15.5], [-14.7, ZC - 15.5], [-22.5, ZC - 7.5], [-22.5, ZC + 7.5], [-14.7, ZC + 15.5], [-8, ZC + 15.5]]), 5, mYZ(SX - 2.5));
     // platine percee, aretes verticales arrondies cote exterieur
