@@ -5,7 +5,7 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
 // les points rouges sont poses sur l'image : une amelioration cliquee affiche donc l'image d'apres
 const montre=()=>{document.getElementById('bap').click();document.getElementById('bimg').click()};
 const ks=document.querySelectorAll('[data-k]');for(const e of ks)e.onclick=()=>{montre();for(const x of ks)x.setAttribute('aria-pressed',x.dataset.k===e.dataset.k)};
-const ma=['lenny.kerfu','gmail.com'].join('@'),mel=document.createElement('a');mel.href='mailto:'+ma+'?subject='+encodeURIComponent('Alternance 2027');mel.textContent=ma;mel.dataset.goatcounterClick='clic-email';mel.dataset.goatcounterTitle='Clique sur l\'e-mail';document.getElementById('mel').replaceChildren(mel);
+const ma=['lenny.kerfu','gmail.com'].join('@'),mel=document.createElement('a');mel.href='mailto:'+ma+'?subject='+encodeURIComponent('Alternance');mel.textContent=ma;mel.dataset.goatcounterClick='clic-email';mel.dataset.goatcounterTitle='Clique sur l\'e-mail';document.getElementById('mel').replaceChildren(mel);
 
 document.getElementById('copier-mail').onclick=function(){window.copier(this,ma)};
 
