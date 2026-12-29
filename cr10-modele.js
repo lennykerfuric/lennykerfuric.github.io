@@ -137,7 +137,7 @@ export function construire(meta, bin, carteUrl) {
   piece('Support du moteur Y', 'Word', [0, 60, -50]);
   { const s = forme([[PX - 30, 416], [PX + 30, 416], [PX + 30, PR], [PX - 30, PR]]); trou(s, PX, 440, 11.3); plat('plaque', s, 3, new T.Matrix4()); } for (const x of [-15.5, 15.5]) for (const y of [424.5, 455.5]) vis(PX + x, y, 4.2, 'z', 2.8, 2.4); for (const x of [-20, 20]) vis(PX + x, 478, 4.5);
   piece('Tendeur de courroie', 'Word', [0, -70, 60]);
-  boite('plaque', [PX - 24, 0, 0], [PX + 24, 36, 3]); for (const x of [-17, 17]) vis(PX + x, 10, 4.5); cyl('acier', 7.88, 8.6, PX, 25, 11); cyl('acier', 9.5, 1.4, PX, 25, 6); cyl('acier', 9.5, 1.4, PX, 25, 16); cyl('acier', 3.8, 6, PX, 25, 20, 'z', 6);
+  boite('plaque', [PX - 24, 0, 0], [PX + 24, 36, 3]); for (const x of [-17, 17]) vis(PX + x, 10, 4.5); cyl('acier', 7.88, 8.6, PX, 25, 11); cyl('acier', 9.5, 1.4, PX, 25, 6); cyl('acier', 9.5, 1.4, PX, 25, 16); cyl('acier', 3.8, 4, PX, 25, 18.9, 'z', 6);
   piece('Courroie du plateau', 'Word', [0, 0, 30]);
   for (const x of [-8.6, 8.6]) boite('courroie', [PX + x - .7, 25, 8], [PX + x + .7, 440, 14]);
   for (const [y, a] of [[25, Math.PI], [440, 0]]) { const g = new T.CylinderGeometry(9.3, 9.3, 6, 24, 1, true, a + Math.PI / 2, Math.PI); g.rotateX(Math.PI / 2); pose(g, 'courroie').position.set(PX, y, 11); }
@@ -170,22 +170,13 @@ export function construire(meta, bin, carteUrl) {
   piece('Galets côté gauche', 'CAO', [-110, -20, 0]); g.filter(i => !estE(i) && !dX(i) && ![352, 455].includes(i.k) && i.c.y >= 289).forEach(i => off(i, mat(i), D));
   piece('Moteur X', 'CAO', [-150, 60, 0]); g.filter(i => i.k == 480).forEach(i => off(i, 'moteur', D)); { flasque([-25.3, 425.95], 284.75, 292.75, 'y'); flasque([-25.3, 425.95], 317.15, 324.75, 'y'); }
   piece('Poulie du moteur X', 'CAO'); g.filter(i => i.k == 481).forEach(i => off(i, 'acier', D));
-  // fin de course recule de quelques mm pour tenir dans le capot ferme de Lenny
-  piece('Fin de course X', 'CAO'); for (const k of [476, 483, 484]) off(inst[k], k == 476 ? 'boitier' : 'acier', [-10.4, -4.1, 177]);
+  // fin de course : son levier depasse du capot, le chariot de la tete vient appuyer dessus
+  piece('Fin de course X', 'CAO'); for (const k of [476, 483, 484]) off(inst[k], k == 476 ? 'boitier' : 'acier', [-7.4, -4.1, 177]);
   // quatre vis longues par l'arriere : elles traversent le moteur et la plaque puis se vissent dans les plots du capot
   const VX = [-15.5, 15.5].flatMap(x => [-15.5, 15.5].map(z => [x, z]));
   piece('Vis du moteur X et du capot', 'Montage'); for (const [x, z] of VX) chc(vers3('-y', -25.3 + x, 324.8, 425.95 + z), 3, 52);
-  // capot du moteur X : lisse et ferme devant a la demande de Lenny, creux (il cache la poulie)
-  piece('Capot du moteur X', 'CAO', [0, 0, 0]); {
-    const b = .8, h = 34 - 2 * b, ep = 2.2, rond = (C, r, k) => { const s = new C(); s.moveTo(-r + k, -r); s.lineTo(r - k, -r); s.absarc(r - k, -r + k, k, -Math.PI / 2, 0); s.lineTo(r, r - k); s.absarc(r - k, r - k, k, 0, Math.PI / 2); s.lineTo(-r + k, r); s.absarc(-r + k, r - k, k, Math.PI / 2, Math.PI); s.lineTo(-r, -r + k); s.absarc(-r + k, -r + k, k, Math.PI, Math.PI * 1.5); return s; };
-    const m = new T.Matrix4().makeTranslation(-25.3, 281.7 - b, 426).multiply(new T.Matrix4().makeRotationX(Math.PI / 2)), r = 21 - b;
-    // retire la face arriere pour ouvrir le capot cote plaque
-    const ouvert = (g, z) => { g = g.index ? g.toNonIndexed() : g; const p = g.attributes.position, q = g.attributes.normal, P2 = [], N2 = []; for (let i = 0; i < p.count; i += 3) { if ([0, 1, 2].every(j => p.getZ(i + j) < z + .001)) continue; for (let j = 0; j < 3; j++) { P2.push(p.getX(i + j), p.getY(i + j), p.getZ(i + j)); N2.push(q.getX(i + j), q.getY(i + j), q.getZ(i + j)); } } const o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(P2, 3)); o.setAttribute('normal', new T.Float32BufferAttribute(N2, 3)); return o; };
-    pose(ouvert(new T.ExtrudeGeometry(rond(T.Shape, r, 5.2), { depth: h, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 2, curveSegments: 20 }), -b), 'noir', m);
-    pose(ouvert(new T.ExtrudeGeometry(rond(T.Shape, r - ep, 3.4), { depth: h + b - ep, bevelEnabled: false, curveSegments: 20 }).translate(0, 0, -b), -b), 'noir', m);
-    const bord = rond(T.Shape, r, 5.2); bord.holes.push(rond(T.Path, r - ep, 3.4)); pose(new T.ShapeGeometry(bord, 20).translate(0, 0, -b), 'noir', m);
-    for (const [x, z] of VX) { const q = disque(3.1); trou(q, 0, 0, 1.58); plat('noir', q, 13, m.clone().multiply(new T.Matrix4().makeTranslation(x, z, -b))); }
-  }
+  // capot du moteur X : ferme devant, une fenetre cote chariot laisse passer le levier du fin de course
+  piece('Capot du moteur X', 'CAO'); monde('capot', 'noir');
   piece('Équerre de l\'extrudeur', 'CAO', [-60, 100, 0]); off(inst[352], 'plaque', D);
   piece('Moteur de l\'extrudeur', 'CAO', [-30, 170, 0]); off(inst[455], 'moteur', D); { const i = inst[455], x = i.c.x; flasque([x, 344.95], 427, 434.6); flasque([x, 344.95], 459, 466.97); }
   piece('Extrudeur', 'CAO', [-30, 170, 60]); s5.filter(i => estE(i) && i.k != 476 && i.c.y > 290).forEach(i => off(i, [457, 462].includes(i.k) ? 'extru' : /^(vis|rondelle|ressort|raccord|pignon)/.test(i.n) ? 'acier' : 'extru', D));
@@ -194,7 +185,7 @@ export function construire(meta, bin, carteUrl) {
   piece('Plaque de guidage droite', 'CAO', [110, -60, 0]); d.filter(i => i.c.y < 289).forEach(i => off(i, mat(i), [14, -2, 177]));
   piece('Galets côté droit', 'CAO', [110, -20, 0]); d.filter(i => i.c.y >= 289).forEach(i => off(i, mat(i), [14, -2, 177]));
   piece('Contre-plaque droite', 'Word', [130, 70, 0]);
-  { const s = new T.Shape(); s.moveTo(366, 384); s.quadraticCurveTo(366, 372, 378, 372); s.lineTo(416, 372); s.quadraticCurveTo(430, 372, 430, 386); s.lineTo(430, 398); s.quadraticCurveTo(430, 408, 422, 412); s.lineTo(422, 428); s.quadraticCurveTo(430, 432, 430, 442); s.lineTo(430, 454); s.quadraticCurveTo(430, 468, 416, 468); s.lineTo(378, 468); s.quadraticCurveTo(366, 468, 366, 456); plat('plaque', s, 3, mXZ(YP + 27)); { const q = forme([[377, YP + 24], [411, YP + 24], [411, YP + 56], [377, YP + 56]]); trou(q, L - 20.4, 329.6, 5.6); plat('plaque', q, 3, new T.Matrix4().makeTranslation(0, 0, 468)); bague('laiton', 5.5, 4.1, 469, 477, L - 20.4, 329.6); } }
+  { const s = new T.Shape(); s.moveTo(366, 390); s.quadraticCurveTo(366, 378, 378, 378); s.lineTo(416, 378); s.quadraticCurveTo(430, 378, 430, 390); s.lineTo(430, 398); s.quadraticCurveTo(430, 408, 422, 412); s.lineTo(422, 428); s.quadraticCurveTo(430, 432, 430, 442); s.lineTo(430, 454); s.quadraticCurveTo(430, 468, 416, 468); s.lineTo(378, 468); s.quadraticCurveTo(366, 468, 366, 456); plat('plaque', s, 3, mXZ(YP + 27)); { const q = forme([[377, YP + 24], [411, YP + 24], [411, YP + 56], [377, YP + 56]]); trou(q, L - 20.4, 329.6, 5.6); plat('plaque', q, 3, new T.Matrix4().makeTranslation(0, 0, 468)); bague('laiton', 5.5, 4.1, 469, 477, L - 20.4, 329.6); } }
 
   // ===== tete =====
   const C = [37, -2, 177], tete = s5.filter(i => dedans(i, [130, 212, 150, 420, 190, 335]) && ![495, 597, 598, 605, 606, 607, 608, 609, 610].includes(i.k) && i.c.y > 262);
@@ -274,7 +265,7 @@ export function construire(meta, bin, carteUrl) {
   pieces.at(-1).userData.champ = true;
 
   const NOTES = {
-    'Capot du moteur X': 'Boîte creuse qui cache la poulie et le fin de course. Le moteur est juste derrière la plaque.',
+    'Capot du moteur X': 'Boîte creuse qui cache la poulie et le fin de course. Une ouverture sur le côté laisse passer le levier. Le moteur est juste derrière la plaque.',
     'Fin de course X': 'Petit interrupteur qui indique à la machine que la tête est arrivée au bout de l\'axe X.',
     'Bras mécano-soudé': 'Le tenon en T au dos suit la forme de la rainure du profilé avec un petit jeu. Le bras coulisse puis quatre vis longues et quatre écrous le bloquent.',
     'Caméra': 'Un trou fileté dessous : elle se visse sur son embout.', 'Scanner laser': 'Un trou fileté dessous : il se visse sur son embout.',
