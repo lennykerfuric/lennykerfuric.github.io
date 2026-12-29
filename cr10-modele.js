@@ -270,7 +270,7 @@ export function construire(meta, bin, carteUrl) {
     'Capot du moteur X': 'Boîte creuse qui cache la poulie et le fin de course. Une ouverture sur le côté laisse passer le levier. Le moteur est juste derrière la plaque.',
     'Fin de course X': 'Petit interrupteur qui indique à la machine que la tête est arrivée au bout de l\'axe X.',
     'Bras mécano-soudé': 'Le tenon en T au dos suit la forme de la rainure du profilé avec un petit jeu. Le bras coulisse puis quatre vis longues et quatre écrous le bloquent. Une âme soudée entre les deux flancs le rigidifie.',
-    'Caméra': 'Un trou fileté dessous : elle se visse sur son embout.', 'Scanner laser': 'Un trou fileté dessous : il se visse sur son embout.',
+    'Caméra': 'Elle filme l\'impression. Un trou fileté dessous : elle se visse sur son embout.', 'Scanner laser': 'Il mesure la forme de la pièce pendant l\'impression. Un trou fileté dessous : il se visse sur son embout.',
     'Embouts filetés': 'Ils traversent la plaque de montage et sont bloqués par un écrou dessous.',
     'Pieds': 'Une vis par dessous traverse chaque pied et se prend dans un écrou logé dans la rainure du profilé.'
   };

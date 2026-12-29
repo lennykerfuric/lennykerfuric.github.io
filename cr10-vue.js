@@ -1,5 +1,5 @@
 import * as T from './three.module.min.js';import{OrbitControls}from'./OrbitControls.js';import{gestes}from'./gestes.js?v=2';import{ombre,aretes,silhouettes,regle}from'./rendu-sw.js';
-import{construire}from'./cr10-modele.js?v=13';
+import{construire}from'./cr10-modele.js?v=14';
 const $=i=>document.getElementById(i),ok=r=>{if(!r.ok)throw 0;return r};
 const src={av:'imp-avant.webp?v=7',ap:'imp-apres.webp?v=7',carte:'cr10-carte.png'};
 const [m,b]=await Promise.all([fetch('cr10-pieces.json?v=3').then(ok).then(r=>r.json()),fetch('cr10-pieces.bin?v=3').then(ok).then(r=>r.arrayBuffer())]);
