@@ -245,9 +245,9 @@ h2{margin-bottom:4mm!important}
 .duo.gauche{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
 .grande img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px}
 #projets .chiffres{border-color:var(--filet);margin-top:clamp(28px,4vw,48px)}
-.photos{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;gap:16px;margin-top:clamp(24px,3vw,36px)}
-.photos img{width:100%;height:clamp(230px,23vw,300px);object-fit:cover;border-radius:6px}
-.photos .plan img{height:clamp(230px,23vw,300px);object-fit:contain;background:#fff;border-radius:6px;padding:10px}
+.photos{display:grid;grid-template-columns:1.42fr .996fr 1.021fr .751fr;gap:16px;margin-top:clamp(24px,3vw,36px)}
+.photos img{width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover;border-radius:6px}
+.photos .plan img{aspect-ratio:1.42;object-fit:contain;background:#fff;border-radius:6px;padding:10px}
 .trio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:32px clamp(20px,2.4vw,32px);align-items:center}
 .trio>div:first-child{padding-right:clamp(0px,2vw,28px)}
 .trio figure img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px}
@@ -287,9 +287,9 @@ h2{margin-bottom:4mm!important}
 #contact dl div{border-color:#ffffff3d}
 @media(max-width:1000px){.trio{grid-template-columns:1fr 1fr}
 .trio>div:first-child{grid-column:1/-1}
-.photos{grid-template-columns:repeat(3,minmax(0,1fr))}
+.photos{grid-template-columns:.996fr 1.021fr .751fr}
 .photos figure:first-child{grid-column:1/-1}
-.photos .plan img{height:auto}}
+.photos .plan img{aspect-ratio:auto}}
 @media(max-width:820px){.qui2,.duo,.duo.gauche,#competences .comp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){#parcours .piste{min-height:0;background:none}
 #parcours .piste i{display:none}
@@ -299,10 +299,8 @@ h2{margin-bottom:4mm!important}
 @media(max-width:560px){.trio,.trio>figure{grid-template-columns:minmax(0,1fr)}
 .trio figure img,.trio [data-piece]{aspect-ratio:5/4}
 .trio figure img.entier{aspect-ratio:1140/1015}
-.photos{grid-template-columns:1fr 1fr;gap:14px 10px}
-.photos img{height:52vw}
+.photos{grid-template-columns:.996fr 1.021fr;gap:14px 10px}
 .photos figure:last-child{grid-column:1/-1}
-.photos figure:last-child img{height:92vw;object-position:50% 12%!important}
 .trio{gap:14px 10px}
 #projets .chiffres{grid-template-columns:minmax(0,1fr);gap:12px}
 #competences .comp div{grid-template-columns:minmax(0,1fr)}
@@ -342,9 +340,9 @@ h2{margin-bottom:4mm!important}
 <div class="act"><a class="btn plein" href="appui-amortisseur.html" aria-label="Voir le projet en détail : appui d'amortisseur">Voir le projet en détail</a><a class="btn" href="https://canva.link/wplovnjm67v8a8e" data-goatcounter-click="presentation-appui" data-goatcounter-title="Ouvre la présentation appui" aria-label="Voir la présentation complète : appui d&#39;amortisseur (nouvel onglet)" target="_blank" rel="noopener noreferrer">Voir la présentation complète</a></div></div></div>
 <dl class="chiffres"><div><dt>Perpendicularité mesurée</dt><dd>0,029 mm</dd><dd class="pr">pour 0,05 mm maximum</dd></div><div><dt>Usinage simulé</dt><dd>12 min 33</dd><dd class="pr">pour les deux phases</dd></div><div><dt>Coût calculé</dt><dd>47,44 € par pièce</dd><dd class="pr">pour une série de 50</dd></div></dl>
 <div class="photos"><figure><a class="plan" href="plan-appui.png?v=2" target="_blank" rel="noopener" aria-label="Ouvrir le plan complet"><img draggable="false" loading="lazy" src="plan-appui-cotes.png" width="1330" height="720" alt="Appui d'amortisseur vu de côté avec ses cotes principales, d'après le plan"></a><figcaption>Le plan. Cliquez pour l'ouvrir en entier.</figcaption></figure>
-<figure><img draggable="false" loading="lazy" src="fao.webp" width="1120" height="1125" alt="FAO sur Fusion 360 : parcours d'outil de contournage sur l'appui d'amortisseur"><figcaption>Simulation sur Fusion 360</figcaption></figure>
-<figure><img draggable="false" loading="lazy" src="ph20.webp" width="1120" height="1097" alt="Usinage CNC en phase 20 : pièce tournée, serrée dans trois mors durs"><figcaption>Phase 20 avec mors durs</figcaption></figure>
-<figure><img draggable="false" loading="lazy" style="object-position:50% 25%" src="piece.webp" width="1000" height="1332" alt="Appui d'amortisseur en aluminium terminé, posé sur une table"><figcaption>La pièce usinée</figcaption></figure></div></article>
+<figure><img draggable="false" loading="lazy" style="--r:1120/1125" src="fao.webp" width="1120" height="1125" alt="FAO sur Fusion 360 : parcours d'outil de contournage sur l'appui d'amortisseur"><figcaption>Simulation sur Fusion 360</figcaption></figure>
+<figure><img draggable="false" loading="lazy" style="--r:1120/1097" src="ph20.webp" width="1120" height="1097" alt="Usinage CNC en phase 20 : pièce tournée, serrée dans trois mors durs"><figcaption>Phase 20 avec mors durs</figcaption></figure>
+<figure><img draggable="false" loading="lazy" style="--r:1000/1332" src="piece.webp" width="1000" height="1332" alt="Appui d'amortisseur en aluminium terminé, posé sur une table"><figcaption>La pièce usinée</figcaption></figure></div></article>
 
 <article class="proj" id="lusinage"><div class="trio"><div><h3 class="titre">Un arbre en acier, <b>du devis à la livraison</b></h3><p class="ou">Stage de mai à juillet 2025 chez <a href="https://lusinage.com/" target="_blank" rel="noopener noreferrer">Lusinage</a>, bureau d'études mécaniques au Petit-Quevilly.</p>
 <p>J'ai modélisé cet arbre à bride d'environ 14 kg sous SolidWorks et fait son plan. J'ai ensuite suivi l'affaire : chiffrage, devis, facture et bon de livraison. La pièce a été usinée sur CNC puis livrée.</p>
@@ -387,7 +385,7 @@ h2{margin-bottom:4mm!important}
 <div><dt>Impression 3D</dt><dd>ABS et PLA avec Bambu Studio.</dd></div>
 <div><dt>Langues</dt><dd>Français langue maternelle et anglais niveau A2/B1.</dd></div></dl></div></section>
 
-<section id="contact"><div class="in"><div><h2>Me contacter</h2><p>Vous cherchez un apprenti ingénieur en génie industriel pour la rentrée 2027 ? Écrivez-moi et je vous répondrai avec plaisir.</p><div class="act"><a class="btn plein" href="CV-Lenny-Kerfuric.pdf?v=11" download="CV-Lenny-Kerfuric.pdf" data-goatcounter-click="ouvre-cv" data-goatcounter-title="Télécharge le CV" target="_blank" rel="noopener noreferrer">Télécharger mon CV</a><a class="btn" href="Portfolio-Lenny-Kerfuric.pdf?v=13" download="Portfolio-Lenny-Kerfuric.pdf" data-goatcounter-click="ouvre-portfolio" data-goatcounter-title="Télécharge le portfolio PDF" target="_blank" rel="noopener noreferrer">Mes projets en 7 pages (PDF)</a></div><p style="margin-top:18px"><a href="CV-Lenny-Kerfuric-ATS.pdf?v=3" download="CV-Lenny-Kerfuric-ATS.pdf" data-goatcounter-click="ouvre-cv-ats" data-goatcounter-title="Télécharge le CV ATS" target="_blank" rel="noopener noreferrer">Télécharger mon CV simplifié (ATS)</a></p></div>
+<section id="contact"><div class="in"><div><h2>Me contacter</h2><p>Vous cherchez un apprenti ingénieur en génie industriel pour la rentrée 2027 ? Écrivez-moi et je vous répondrai avec plaisir.</p><div class="act"><a class="btn plein" href="CV-Lenny-Kerfuric.pdf?v=11" download="CV-Lenny-Kerfuric.pdf" data-goatcounter-click="ouvre-cv" data-goatcounter-title="Télécharge le CV" target="_blank" rel="noopener noreferrer">Télécharger mon CV</a><a class="btn" href="Portfolio-Lenny-Kerfuric.pdf?v=14" download="Portfolio-Lenny-Kerfuric.pdf" data-goatcounter-click="ouvre-portfolio" data-goatcounter-title="Télécharge le portfolio PDF" target="_blank" rel="noopener noreferrer">Mes projets en 7 pages (PDF)</a></div><p style="margin-top:18px"><a href="CV-Lenny-Kerfuric-ATS.pdf?v=3" download="CV-Lenny-Kerfuric-ATS.pdf" data-goatcounter-click="ouvre-cv-ats" data-goatcounter-title="Télécharge le CV ATS" target="_blank" rel="noopener noreferrer">Télécharger mon CV simplifié (ATS)</a></p></div>
 <dl><div><dt>E-mail</dt><dd class="coord"><span id="mel">lenny.kerfu (arobase) gmail.com</span><button class="copier" id="copier-mail" type="button" aria-label="Copier l'e-mail" data-goatcounter-click="copie-email" data-goatcounter-title="Copie l'e-mail">Copier</button></dd></div>
 <div><dt>Téléphone</dt><dd class="coord"><span id="tel"><button class="btn" id="voir" type="button" data-goatcounter-click="affiche-telephone" data-goatcounter-title="Affiche le téléphone">Afficher le numéro</button></span><button class="copier" id="copier-tel" type="button" hidden aria-label="Copier le téléphone" data-goatcounter-click="copie-telephone" data-goatcounter-title="Copie le téléphone">Copier</button></dd></div>
 <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/lenny-kerfuric/" data-goatcounter-click="linkedin" data-goatcounter-title="Ouvre LinkedIn" target="_blank" rel="noopener noreferrer">linkedin.com/in/lenny-kerfuric</a></dd></div>
