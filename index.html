@@ -251,6 +251,7 @@ h2{margin-bottom:4mm!important}
 .trio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:32px clamp(20px,2.4vw,32px);align-items:center}
 .trio>div:first-child{padding-right:clamp(0px,2vw,28px)}
 .trio figure img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.trio figure img.entier{object-fit:contain;background:linear-gradient(#eff3f6 50%,#dee4e9 50%)}
 .trio [data-piece]{border-radius:6px;background:#eef0f5 url(fond-sw.webp) center/100% 100%}
 .trio [data-piece] img{object-fit:contain}
 #imprimante{--r:#e0322b}
@@ -297,6 +298,7 @@ h2{margin-bottom:4mm!important}
 #parcours .cle{display:none}}
 @media(max-width:560px){.trio,.trio>figure{grid-template-columns:minmax(0,1fr)}
 .trio figure img,.trio [data-piece]{aspect-ratio:5/4}
+.trio figure img.entier{aspect-ratio:1140/1015}
 .photos{grid-template-columns:1fr 1fr;gap:14px 10px}
 .photos img{height:52vw}
 .photos figure:last-child{grid-column:1/-1}
@@ -347,7 +349,7 @@ h2{margin-bottom:4mm!important}
 <article class="proj" id="lusinage"><div class="trio"><div><h3 class="titre">Un arbre en acier, <b>du devis à la livraison</b></h3><p class="ou">Stage de mai à juillet 2025 chez <a href="https://lusinage.com/" target="_blank" rel="noopener noreferrer">Lusinage</a>, bureau d'études mécaniques au Petit-Quevilly.</p>
 <p>J'ai modélisé cet arbre à bride d'environ 14 kg sous SolidWorks et fait son plan. J'ai ensuite suivi l'affaire : chiffrage, devis, facture et bon de livraison. La pièce a été usinée sur CNC puis livrée.</p>
 <p>J'ai aussi modélisé et imprimé en 3D le logo de l'entreprise et fait le planning Gantt d'un projet de drone terrestre.</p><div class="act"><a class="btn plein" href="stage-lusinage.html">Voir le stage en détail</a></div></div>
-<figure><img draggable="false" loading="lazy" src="arbre-bride.webp?v=2" width="1140" height="1015" alt="Arbre à bride en acier S355 usiné sur CNC pendant le stage chez Lusinage"><figcaption>L'arbre usiné, en acier S355</figcaption></figure>
+<figure><img class="entier" draggable="false" loading="lazy" src="arbre-bride.webp?v=2" width="1140" height="1015" alt="Arbre à bride en acier S355 usiné sur CNC pendant le stage chez Lusinage"><figcaption>L'arbre usiné, en acier S355</figcaption></figure>
 <figure><div data-piece="arbre"><img draggable="false" loading="lazy" src="arbre-3d.webp?v=3" width="1000" height="1000" alt="Arbre à bride en acier S355 en 3D"></div><figcaption>En 3D : tournez-le et zoomez</figcaption></figure></div></article>
 
 <article class="proj" id="imprimante"><div class="duo gauche"><div><div class="cmd3" hidden><div class="choix" role="group" aria-label="Affichage"><button type="button" id="bimg" aria-pressed="true">Images</button><button type="button" id="b3d" aria-pressed="false">Modèle 3D</button></div><div class="choix" role="group" aria-label="Version"><button type="button" id="bav" aria-pressed="true">Avant</button><button type="button" id="bap" aria-pressed="false">Après</button></div><button type="button" id="bec" aria-pressed="false" hidden>Vue éclatée</button><button type="button" id="bch" aria-pressed="true" hidden>Champ du scanner</button></div>
