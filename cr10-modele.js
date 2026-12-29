@@ -6,15 +6,15 @@
 import * as T from './three.module.min.js';
 const L = 414, PR = 488, YP = 288, V = (...a) => new T.Vector3(...a);
 // Avant : le gris par defaut de SolidWorks partout, sans materiau. Apres : couleur, rugosite et metal de chaque materiau.
-const GRIS = '#9da0b1', CREUX = '#44464f';
+const GRIS = '#cad1ee', CREUX = '#53555f'; // gris par defaut de SolidWorks
+// version amelioree : couleur, reflet et nom du materiau (apparences de SolidWorks)
 const TEINTES = {
-  alu: ['#232427', .5, .35], plaque: ['#cf151b', .5, .1], avant: ['#303236', .55, .2],
-  pied: ['#c9181d', .7, 0], noir: ['#1b1c1f', .6, 0], galet: ['#1d1e20', .8, 0],
-  acier: ['#c3c6ca', .34, .75], moteur: ['#1c1d20', .55, .2], culasse: ['#c0c2c5', .42, .6],
-  extru: ['#1d1e21', .5, .2], laiton: ['#c29a45', .35, .75], plateau: ['#b7babc', .5, .15],
-  courroie: ['#2c2d2f', .85, 0], prise: ['#e6e6e2', .6, 0], blanc: ['#c9181d', .55, 0], brun: ['#1b1c1f', .55, .1],
-  boitier: ['#85847f', .5, .3], dessus: ['#363637', .5, .25], face: ['#8f8e8a', .5, .25],
-  ecran: ['#2b2a78', .3, 0], trou: ['#0b0b0c', .9, 0], support: ['#b9bcc0', .42, .5], bleu: ['#1c49c9', .45, 0]
+  alu: ['#3c3c3c', .3, 'aluminium anodisé noir'], plateau: ['#d6d9da', .42, 'aluminium'], culasse: ['#aab2c4', .42, 'aluminium moulé'],
+  plaque: ['#f72121', .3, 'acier peint en rouge'], avant: ['#3d4040', .35, 'acier peint en noir'], dessus: ['#363939', .35, 'acier peint en noir'], moteur: ['#232527', .35, 'acier peint en noir'],
+  boitier: ['#a5a4a1', .5, 'acier'], face: ['#a5a4a1', .5, 'acier'], support: ['#c6c1bc', .59, 'acier'], acier: ['#cccecc', .59, 'acier'], laiton: ['#d3aa21', .59, 'laiton'],
+  noir: ['#26262a', .2, 'ABS noir'], extru: ['#232528', .2, 'ABS noir'], brun: ['#212226', .2, 'ABS noir'], blanc: ['#ee2222', .2, 'ABS rouge'], prise: ['#f4f4f0', .2, 'ABS blanc'], bleu: ['#1a4fe0', .2, 'ABS bleu'],
+  galet: ['#1f2022', .1, 'POM noir'], pied: ['#ee2222', 0, 'caoutchouc'], courroie: ['#303133', 0, 'caoutchouc'],
+  ecran: ['#1a1670', .75, 'verre'], trou: ['#0b0b0c', 0, '']
 };
 // Eclate facon SolidWorks : etapes droites, dans l'axe de montage. Le cadre et les montants restent fixes.
 const SN = Math.sin(Math.atan2(56, 68)), CS = Math.cos(Math.atan2(56, 68)), nrm = d => [0, -SN * d, CS * d];
@@ -37,7 +37,7 @@ const ETAPES = {
   'Socle de la rotule': [[0, -100, 0], NUL, [0, 0, 25]], 'Bague de serrage': [[0, -100, 0], NUL, [0, 0, 48]]
 };
 export function construire(meta, bin, carteUrl) {
-  const mats = {}; for (const k in TEINTES) { const t = TEINTES[k]; mats[k] = new T.MeshStandardMaterial({ color: t[0], roughness: t[1], metalness: t[2], side: T.DoubleSide }); }
+  const mats = {}; for (const k in TEINTES) { const t = TEINTES[k]; mats[k] = new T.MeshPhongMaterial({ color: t[0], side: T.DoubleSide }); mats[k].userData.nom = t[2]; }
   mats.champ = new T.MeshBasicMaterial({ color: '#ff3b45', transparent: true, opacity: .2, side: T.DoubleSide, depthWrite: false });
   // --- geometries officielles
   const geos = meta.g.map(o => { if (!o) return null; const q = new Uint16Array(bin, o.p, o.v * 4), p = new Float32Array(o.v * 3); for (let i = 0; i < o.v; i++) for (let j = 0; j < 3; j++) p[3 * i + j] = q[4 * i + j] / 65535 * o.s[j] + o.a[j]; const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(bin, o.n, o.v * 4), 4, true)); g.setIndex(new T.BufferAttribute(new (o.w == 2 ? Uint16Array : Uint32Array)(bin, o.x, o.k), 1)); g.computeBoundingBox(); return g; });
@@ -285,12 +285,16 @@ export function construire(meta, bin, carteUrl) {
     'Pieds': 'Une vis par dessous traverse chaque pied et se prend dans un écrou logé dans la rainure du profilé.'
   };
   for (const p of pieces) p.userData.note = NOTES[p.userData.nom] || '';
+  const PRECIS = { 'Plaques sous les angles': 'acier peint en noir', 'Plaque de montage': 'acier peint en noir', 'Carte mère avec Wi-Fi': 'époxy (circuit imprimé)', 'Accouplement Z': 'aluminium', 'Poulie du moteur X': 'aluminium', 'Buse et corps de chauffe': 'laiton et aluminium', 'Fin de course X': 'ABS noir', 'Scanner laser': 'ABS noir', 'Palier haut': 'ABS rouge' };
+  // materiau de chaque piece : celui qui a le plus de surface d'abord, deux au plus
+  for (const p of pieces) { const s = {}, a = V(), b = V(), c = V(); p.traverse(o => { if (!o.isMesh || Array.isArray(o.material)) return; const n = o.material.userData.nom, q = o.geometry.attributes.position, x = o.geometry.index; if (!n) return; const N = x ? x.count : q.count, at = i => x ? x.getX(i) : i; let t = 0; for (let i = 0; i < N; i += 3) { a.fromBufferAttribute(q, at(i)); b.fromBufferAttribute(q, at(i + 1)).sub(a); c.fromBufferAttribute(q, at(i + 2)).sub(a); t += b.cross(c).length(); } s[n] = (s[n] || 0) + t; });
+    const l = Object.entries(s).sort((x, y) => y[1] - x[1]), t = l.reduce((x, y) => x + y[1], 0); p.userData.materiau = PRECIS[p.userData.nom.replace(/ (gauche|droite)$/, '')] || l.filter(x => x[1] > t * .08).slice(0, 2).map(x => x[0]).join(' et '); }
   pieces.find(p => p.userData.nom == 'Bras mécano-soudé').userData.dir = V(.62, .3, -.62);
 
   // t de 0 a 1 : les etapes s'enchainent, comme dans l'animation d'eclatement
   const eclater = t => { for (const p of pieces) { const et = p.userData.et, n = et.length; p.position.set(0, 0, 0); et.forEach((e, i) => p.position.addScaledVector(e, Math.max(0, Math.min(1, t * n - i)))); } };
   eclater(0);
-  racine.userData = { mats, pieces, utilises, eclater, teinte(ap) { for (const k in TEINTES) { const t = ap ? TEINTES[k] : [k == 'trou' ? CREUX : GRIS, .62, 0]; mats[k].color.set(t[0]); mats[k].roughness = t[1]; mats[k].metalness = t[2]; } mats.ecran.transparent = ap; mats.ecran.opacity = ap ? .92 : 1; } };
+  racine.userData = { mats, pieces, utilises, eclater, teinte(ap) { for (const k in TEINTES) { mats[k].color.set(ap ? TEINTES[k][0] : k == 'trou' ? CREUX : GRIS); if (mats[k].userData.reflet) mats[k].userData.reflet.value = ap ? TEINTES[k][1] : .17; } mats.ecran.transparent = ap; mats.ecran.opacity = ap ? .92 : 1; } };
   racine.rotation.x = -Math.PI / 2;
   return racine;
 }

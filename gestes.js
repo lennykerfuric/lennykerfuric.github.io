@@ -11,7 +11,7 @@ export function gestes(C, cam, cv, objets, centre, rayon, libre = true) {
   const vise = (x, y) => {
     const r = cv.getBoundingClientRect(); x == null ? p.set(0, 0) : p.set((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2);
     rc.setFromCamera(p, cam); const h = rc.intersectObjects(objets(), true).find(k => k.object.isMesh && !k.object.userData.passif); if (!h) return;
-    const d = v.copy(h.point).sub(cam.position).dot(cam.getWorldDirection(av)); if (d > C.minDistance) C.target.copy(cam.position).addScaledVector(av, d);
+    const d = v.copy(h.point).sub(cam.position).dot(cam.getWorldDirection(av)); if (cam.isOrthographicCamera || d > C.minDistance) C.target.copy(cam.position).addScaledVector(av, d);
   };
   cv.addEventListener('wheel', e => { doigts = false; C.zoomSpeed = 2.4; if (C.enableZoom && e.timeStamp - t > 180) vise(e.clientX, e.clientY); t = e.timeStamp; }, { capture: true, passive: true });
   cv.addEventListener('mousedown', e => { if (e.button == 1) e.preventDefault(); });
