@@ -33,11 +33,23 @@ const SILH = mat('attribute vec3 a, b, c, na, nb, nc;\n' + TRAIT + `void main() 
 }`);
 const quad = () => { const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([0, -1, 0, 1, -1, 0, 1, 1, 0, 0, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; };
 const lignes = (tab, pas, noms, m) => {
-  const g = quad(), b = new T.InstancedInterleavedBuffer(tab, pas); noms.forEach((n, i) => g.setAttribute(n, new T.InterleavedBufferAttribute(b, 3, i * 3))); g.instanceCount = tab.length / pas;
+  const g = quad(), b = new T.InstancedInterleavedBuffer(tab, pas); noms.forEach((n, i) => g.setAttribute(n, new T.InterleavedBufferAttribute(b, 3, i * 3))); g.instanceCount = tab.length / pas; g.boundingBox = new T.Box3(); // boite vide : les traits ne comptent pas quand on cadre une piece
   return () => { const k = new T.Mesh(g, m); k.frustumCulled = false; k.raycast = () => {}; return k; };
 };
 // points : [ax, ay, az, bx, by, bz, ...]
 export const aretes = points => lignes(points instanceof Float32Array ? points : new Float32Array(points), 6, ['a', 'b'], ARETE);
+// aretes vives d'une piece dont chaque face a ses vraies normales : on compare les normales des deux faces et non les triangles,
+// sinon les petits triangles etires d'un arrondi donnent de faux traits
+export const vives = (geo, deg) => {
+  const p = geo.attributes.position, n = geo.attributes.normal, ix = geo.index.array, co = Math.cos(deg * Math.PI / 180), som = new Map(), num = [], A = new Map(), t = [];
+  for (let i = 0; i < p.count; i++) { const k = [p.getX(i), p.getY(i), p.getZ(i)].map(v => Math.round(v * 1e4)).join(); if (!som.has(k)) som.set(k, som.size); num.push(som.get(k)); }
+  const vif = (i, j) => { const a = [n.getX(i), n.getY(i), n.getZ(i)], b = [n.getX(j), n.getY(j), n.getZ(j)]; return a[0] * b[0] + a[1] * b[1] + a[2] * b[2] <= co * Math.hypot(...a) * Math.hypot(...b); };
+  const trace = (i, j) => t.push(p.getX(i), p.getY(i), p.getZ(i), p.getX(j), p.getY(j), p.getZ(j));
+  for (let f = 0; f < ix.length; f += 3) { const q = [ix[f], ix[f + 1], ix[f + 2]], s = q.map(i => num[i]); if (s[0] == s[1] || s[1] == s[2] || s[2] == s[0]) continue;
+    for (let e = 0; e < 3; e++) { let i = q[e], j = q[(e + 1) % 3]; if (num[i] > num[j]) [i, j] = [j, i]; const k = num[i] + '_' + num[j], v = A.get(k); if (v === undefined) A.set(k, [i, j]); else if (v) { if (vif(v[0], i) || vif(v[1], j)) trace(i, j); A.set(k, null); } } }
+  for (const v of A.values()) if (v) trace(...v);
+  return new Float32Array(t);
+};
 // contours apparents des faces courbes, calcules a chaque image a partir des normales ; null si la piece n'a que des faces planes
 export const silhouettes = geo => {
   const p = geo.attributes.position, n = geo.attributes.normal, ix = geo.index, N = ix ? ix.count : p.count, t = [], at = k => ix ? ix.getX(k) : k;

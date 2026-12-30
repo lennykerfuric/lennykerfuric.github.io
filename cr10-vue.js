@@ -1,5 +1,5 @@
-import * as T from './three.module.min.js';import{OrbitControls}from'./OrbitControls.js';import{gestes}from'./gestes.js?v=2';import{ombre,aretes,silhouettes,regle}from'./rendu-sw.js';
-import{construire}from'./cr10-modele.js?v=14';
+import * as T from './three.module.min.js';import{OrbitControls}from'./OrbitControls.js';import{gestes}from'./gestes.js?v=2';import{ombre,aretes,silhouettes,regle,vives}from'./rendu-sw.js?v=2';
+import{construire}from'./cr10-modele.js?v=15';
 const $=i=>document.getElementById(i),ok=r=>{if(!r.ok)throw 0;return r};
 const src={av:'imp-avant.webp?v=7',ap:'imp-apres.webp?v=7',carte:'cr10-carte.png'};
 const [m,b]=await Promise.all([fetch('cr10-pieces.json?v=3').then(ok).then(r=>r.json()),fetch('cr10-pieces.bin?v=3').then(ok).then(r=>r.arrayBuffer())]);
@@ -10,7 +10,7 @@ R.domElement.style.touchAction='pan-y';C.enableDamping=true;C.dampingFactor=.12;
 // eclairage, aretes et silhouettes comme dans SolidWorks
 {const g=new Map(),q=[],f=new Set();for(const p of U.pieces)if(!p.userData.champ)p.traverse(k=>{if(k.isMesh)q.push(k)});
 for(const k of q){for(const a of[k.material].flat())if(!f.has(a)&&!a.isMeshBasicMaterial){f.add(a);ombre(a,.42,'assemblage')}if(k.isInstancedMesh||k.userData.sansTrait)continue;
-if(!g.has(k.geometry))k.geometry.computeBoundingSphere(),g.set(k.geometry,[aretes(new T.EdgesGeometry(k.geometry,32).attributes.position.array),k.geometry.boundingSphere.radius>(petit?9:2.5)?silhouettes(k.geometry):null]);for(const l of g.get(k.geometry))if(l)k.add(l())}}
+if(!g.has(k.geometry))k.geometry.computeBoundingSphere(),g.set(k.geometry,[aretes(k.geometry.userData.normales?vives(k.geometry,32):new T.EdgesGeometry(k.geometry,32).attributes.position.array),k.geometry.boundingSphere.radius>(petit?9:2.5)?silhouettes(k.geometry):null]);for(const l of g.get(k.geometry))if(l)k.add(l())}}
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let ap=false,ec=0,ecV=0,champ=true,seul=null,vol=null,sale=true;const maj=()=>sale=true;U.maj=maj;C.addEventListener('change',maj);
 const CEN=new T.Vector3(75,235,-240);
