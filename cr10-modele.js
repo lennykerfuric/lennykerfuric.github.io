@@ -4,13 +4,11 @@
 // « CAO » = piece redessinee avec CadQuery ; « Word » = piece refaite d'apres les images du dossier, cotes approchees.
 import * as T from './three.module.min.js';
 const L = 414, PR = 488, YP = 288.55, V = (...a) => new T.Vector3(...a);
-// Avant : le gris par defaut de SolidWorks partout, sans materiau. Apres : couleur, rugosite et metal de chaque materiau.
-const GRIS = '#cad1ee', CREUX = '#53555f'; // gris par defaut de SolidWorks
-// version amelioree : couleur, reflet et nom du materiau (apparences de SolidWorks)
+// couleur, reflet et nom de chaque materiau (apparences de SolidWorks), les memes avant et apres
 const TEINTES = {
-  alu: ['#3c3c3c', .3, 'aluminium anodisé noir'], plateau: ['#d6d9da', .42, 'aluminium'], culasse: ['#aab2c4', .42, 'aluminium moulé'],
+  alu: ['#3c3c3c', .3, 'aluminium anodisé noir'], plateau: ['#e5eaed', .42, 'aluminium'], culasse: ['#e5eaed', .42, 'aluminium moulé'],
   plaque: ['#f72121', .3, 'acier peint en rouge'], avant: ['#3d4040', .35, 'acier peint en noir'], dessus: ['#363939', .35, 'acier peint en noir'], moteur: ['#232527', .35, 'acier peint en noir'],
-  boitier: ['#a5a4a1', .5, 'acier'], face: ['#a5a4a1', .5, 'acier'], support: ['#c6c1bc', .59, 'acier'], acier: ['#cccecc', .59, 'acier'], laiton: ['#d3aa21', .59, 'laiton'],
+  boitier: ['#c6c1bc', .5, 'acier'], face: ['#c6c1bc', .5, 'acier'], support: ['#c6c1bc', .5, 'acier'], acier: ['#c6c1bc', .5, 'acier'], laiton: ['#d3aa21', .59, 'laiton'],
   noir: ['#26262a', .2, 'ABS noir'], extru: ['#232528', .2, 'ABS noir'], brun: ['#212226', .2, 'ABS noir'], blanc: ['#ee2222', .2, 'ABS rouge'], prise: ['#f4f4f0', .2, 'ABS blanc'], bleu: ['#1a4fe0', .2, 'ABS bleu'],
   galet: ['#1f2022', .1, 'POM noir'], pied: ['#ee2222', 0, 'caoutchouc'], courroie: ['#303133', 0, 'caoutchouc'],
   ecran: ['#1a1670', .75, 'verre'], trou: ['#0b0b0c', 0, '']
@@ -37,7 +35,7 @@ const ETAPES = {
 };
 export function construire(meta, bin, carteUrl) {
   const mats = {}; for (const k in TEINTES) { const t = TEINTES[k]; mats[k] = new T.MeshPhongMaterial({ color: t[0], side: T.DoubleSide }); mats[k].userData.nom = t[2]; }
-  mats.champ = new T.MeshBasicMaterial({ color: '#ff3b45', transparent: true, opacity: .2, side: T.DoubleSide, depthWrite: false });
+  mats.champ = new T.MeshBasicMaterial({ color: '#ff2a2a', transparent: true, opacity: .15, vertexColors: true, side: T.DoubleSide, depthWrite: false }); mats.laser = new T.MeshBasicMaterial({ color: '#ff1a1a' });
   // --- geometries des pieces
   const geos = meta.g.map(o => { if (!o) return null; const q = new Uint16Array(bin, o.p, o.v * 4), p = new Float32Array(o.v * 3); for (let i = 0; i < o.v; i++) for (let j = 0; j < 3; j++) p[3 * i + j] = q[4 * i + j] / 65535 * o.s[j] + o.a[j]; const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(bin, o.n, o.v * 4), 4, true)); g.setIndex(new T.BufferAttribute(new (o.w == 2 ? Uint16Array : Uint32Array)(bin, o.x, o.k), 1)); g.computeBoundingBox(); g.userData.normales = true; return g; });
   const N = new T.Matrix4().set(0, 0, 1, -391, -1, 0, 0, 286, 0, -1, 0, -26, 0, 0, 0, 1);
@@ -263,9 +261,19 @@ export function construire(meta, bin, carteUrl) {
   vers('Embouts filetés', 68, 'ap')(() => { filetage(3.7, Z0 - 5.5, Z1 + 12, ici(...EC, 0), 1.3); filetage(3.7, Z0 - 5.5, Z1 + 8, ici(...ES, 0), 1.3); });
   vers('Caméra', 108, 'ap')(() => { const z = Z1 + 4; boiteTaraudee('noir', [4, -8, z], [44, 10, z + 42], ...EC, 4.1, 11); boite('noir', [8, 10, z + 4], [40, 12.5, z + 38]); cyl('noir', 12, 5, 24, 15, z + 21, 'y'); cyl('noir', 7.5, 5.5, 24, 20.25, z + 21, 'y'); cyl('noir', 5.4, 4.5, 24, 25.25, z + 21, 'y'); cyl('acier', 4, .3, 24, 27.6, z + 21, 'y'); });
   vers('Scanner laser', 108, 'ap')(() => { boiteTaraudee('noir', [-44, -30, Z1], [-4, 28, Z1 + 34], ...ES, 4.1, 11); boite('plateau', [-37, 27.6, Z1 + 7], [-11, 28.5, Z1 + 27]); cyl('bleu', 4, 1, -24, -8, Z1 + 34.4); });
-  vers('Champ du scanner', 108, 'ap')(() => { const c = new T.ConeGeometry(92, 300, 48, 1, true); c.rotateX(Math.PI); c.translate(0, 150, 0); const e = new T.Mesh(c, mats.champ); e.position.set(-24, 29, Z1 + 17); e.rotation.x = .24; e.userData.passif = true; P.add(e); });
+  // champ du scanner : le volume couvert depuis la fenetre du scanner, avec la grille de mesure au bout, juste au-dessus du plateau
+  piece('Champ du scanner', 'Word', [], 'ap'); { const q = P.userData, s = pieces.find(p => p.userData.nom == 'Scanner laser').userData; q.et = s.et.map(e => e.clone()); q.ex = s.ex.clone();
+    const W = [[57.6, -67.4, 76.5], [81, -75.2, 76.5], [81.4, -73.6, 94.4], [58, -65.8, 94.4]].map(e => V(...e)), loin = V(69.5 + .3735 * 400, -70.6 + .9277 * 400, 0), F = [[-95, 48], [95, 48], [95, 178], [-95, 178]].map(([l, z]) => V(loin.x + .9277 * l, loin.y - .3735 * l, z));
+    // le volume : plus dense pres du scanner
+    const pts = [], c = []; const tri = (...l) => { for (const [v, a] of l) { pts.push(v.x, v.y, v.z); c.push(1, 1, 1, a); } };
+    for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; tri([W[i], .8], [F[i], .25], [F[j], .25], [W[i], .8], [F[j], .25], [W[j], .8]); } tri([F[0], .5], [F[1], .5], [F[2], .5], [F[0], .5], [F[2], .5], [F[3], .5]);
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pts, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 4)); const vol = new T.Mesh(g, mats.champ); vol.userData.passif = true; vol.renderOrder = 5; P.add(vol);
+    // les traits : quatre aretes, le cadre et la grille de 12 sur 8
+    const fil = (a, b, r) => { const d = b.clone().sub(a), e = new T.Mesh(new T.CylinderGeometry(r, r, d.length(), 8), mats.laser); e.position.copy(a).add(b).multiplyScalar(.5); e.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); e.userData.passif = true; e.renderOrder = 6; P.add(e); }, entre = (a, b, k) => a.clone().lerp(b, k);
+    for (let i = 0; i < 4; i++) { fil(W[i], F[i], .6); fil(F[i], F[(i + 1) % 4], .9); } for (let k = 1; k < 8; k++) fil(entre(F[0], F[3], k / 8), entre(F[1], F[2], k / 8), .45); for (let k = 1; k < 12; k++) fil(entre(F[0], F[1], k / 12), entre(F[3], F[2], k / 12), .45); }
   pieces.at(-1).userData.champ = true;
 
+  for (const p of pieces) if (/^(Accouplement Z|Poulie du moteur X|Buse et corps)/.test(p.userData.nom)) p.traverse(k => { if (k.material === mats.acier) k.material = mats.plateau; });
   const NOTES = {
     'Capot du moteur X': 'Boîte creuse qui cache la poulie et le fin de course. Une ouverture sur le côté laisse passer le levier. Le moteur est juste derrière la plaque.',
     'Fin de course X': 'Petit interrupteur qui indique à la machine que la tête est arrivée au bout de l\'axe X.',
@@ -285,7 +293,7 @@ export function construire(meta, bin, carteUrl) {
   const eclater = t => { for (const p of pieces) { const et = p.userData.et, n = et.length; p.position.set(0, 0, 0); et.forEach((e, i) => p.position.addScaledVector(e, Math.max(0, Math.min(1, t * n - i)))); } };
   eclater(0);
   percee.visible = false;
-  racine.userData = { mats, pieces, utilises, eclater, teinte(ap) { pleine.visible = !ap; percee.visible = ap; for (const k in TEINTES) { mats[k].color.set(ap ? TEINTES[k][0] : k == 'trou' ? CREUX : GRIS); if (mats[k].userData.reflet) mats[k].userData.reflet.value = ap ? TEINTES[k][1] : .17; } mats.ecran.transparent = ap; mats.ecran.opacity = ap ? .92 : 1; } };
+  racine.userData = { mats, pieces, utilises, eclater, teinte(ap) { pleine.visible = !ap; percee.visible = ap; for (const k in TEINTES) { mats[k].color.set(TEINTES[k][0]); if (mats[k].userData.reflet) mats[k].userData.reflet.value = TEINTES[k][1]; } } };
   racine.rotation.x = -Math.PI / 2;
   return racine;
 }

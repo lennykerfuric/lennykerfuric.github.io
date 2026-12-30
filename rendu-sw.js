@@ -2,8 +2,8 @@
 // aretes vives, aretes tangentes et silhouettes en noir a epaisseur constante a l'ecran.
 import * as T from './three.module.min.js';
 export const RES = { value: new T.Vector2(1, 1) }, EP = { value: 1.4 };
-// piece : lumieres par defaut de SolidWorks ; assemblage : reglage releve sur les captures de l'imprimante
-const LUM = { piece: ['vec3(7.1, 7.1, 0.)', 'vec3(-3.4, 6.1, -7.1)', 'vec3(-9.2, 3.4, -1.8)', 'vec3(.3, .1, .2)', '.3'], assemblage: ['vec3(.155, .31, .455)', 'vec3(-3.4, 6.1, -7.1)', 'vec3(-9.2, 3.4, -1.8)', 'vec3(.572, .06, .12)', '.3'] };
+// lumieres par defaut de SolidWorks : trois directions, leurs forces et la part du reflet
+const LUM = { piece: ['vec3(7.1, 7.1, 0.)', 'vec3(-3.4, 6.1, -7.1)', 'vec3(-9.2, 3.4, -1.8)', 'vec3(.3, .1, .2)', '.3'] };
 const ECL = ([l1, l2, l3, d, r]) => `{
  vec3 nM = normalize(inverseTransformDirection(normal, viewMatrix)), vM = normalize(vec3(viewMatrix[0][2], viewMatrix[1][2], viewMatrix[2][2]));
  vec3 l1 = normalize(${l1}), l2 = normalize(${l2}), l3 = normalize(${l3});

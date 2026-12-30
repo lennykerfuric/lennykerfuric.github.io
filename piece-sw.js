@@ -2,7 +2,7 @@
 import * as T from './three.module.min.js';
 import { OrbitControls } from './OrbitControls.js';
 import { gestes } from './gestes.js?v=2';
-import { ombre, aretes, silhouettes, regle } from './rendu-sw.js?v=2';
+import { ombre, aretes, silhouettes, regle } from './rendu-sw.js?v=3';
 const V = (...a) => new T.Vector3(...a), P2 = 2 * Math.PI;
 // couleur et reflet des apparences : aluminium poli, acier poli, plastique
 const MAT = { alu: ['#e5eaed', .42], acier: ['#c6c1bc', .59], bleu: ['#1a73f5', .25], gris: ['#5b6b80', .25] };
