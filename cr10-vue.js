@@ -1,11 +1,11 @@
 import * as T from './three.module.min.js';import{OrbitControls}from'./OrbitControls.js';import{gestes}from'./gestes.js?v=2';import{ombre,aretes,silhouettes,regle,vives}from'./rendu-sw.js?v=3';
-import{construire}from'./cr10-modele.js?v=19';
+import{construire}from'./cr10-modele.js?v=20';
 const $=i=>document.getElementById(i),ok=r=>{if(!r.ok)throw 0;return r};
-const src={av:'imp-avant.webp?v=9',ap:'imp-apres.webp?v=9',carte:'cr10-carte.png'};
-const [m,b]=await Promise.all([fetch('cr10-pieces.json?v=5').then(ok).then(r=>r.json()),fetch('cr10-pieces.bin?v=5').then(ok).then(r=>r.arrayBuffer())]);
+const src={av:'imp-avant.webp?v=9',ap:'imp-apres.webp?v=9'};
+const [m,b]=await Promise.all([fetch('cr10-pieces.json?v=6').then(ok).then(r=>r.json()),fetch('cr10-pieces.bin?v=6').then(ok).then(r=>r.arrayBuffer())]);
 const vue=$('vue'),R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));vue.prepend(R.domElement);
 const s=new T.Scene(),petit=matchMedia('(pointer:coarse)').matches;
-const o=construire(m,b,src.carte);s.add(o);const U=o.userData,cam=new T.OrthographicCamera(-1,1,1,-1,-9000,15000),C=new OrbitControls(cam,R.domElement);
+const o=construire(m,b);s.add(o);const U=o.userData,cam=new T.OrthographicCamera(-1,1,1,-1,-9000,15000),C=new OrbitControls(cam,R.domElement);
 R.domElement.style.touchAction='pan-y';C.enableDamping=true;C.dampingFactor=.12;C.enableZoom=false;
 // eclairage, aretes et silhouettes comme dans SolidWorks
 {const g=new Map(),q=[],f=new Set();for(const p of U.pieces)if(!p.userData.champ)p.traverse(k=>{if(k.isMesh)q.push(k)});

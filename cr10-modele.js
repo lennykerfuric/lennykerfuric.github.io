@@ -9,7 +9,7 @@ const TEINTES = {
   alu: ['#3c3c3c', .3, 'aluminium anodisé noir'], plateau: ['#e5eaed', .42, 'aluminium'], culasse: ['#e5eaed', .42, 'aluminium moulé'],
   plaque: ['#f72121', .3, 'acier peint en rouge'], avant: ['#3d4040', .35, 'acier peint en noir'], dessus: ['#363939', .35, 'acier peint en noir'], moteur: ['#232527', .35, 'acier peint en noir'],
   boitier: ['#c6c1bc', .5, 'acier'], face: ['#c6c1bc', .5, 'acier'], support: ['#c6c1bc', .5, 'acier'], acier: ['#c6c1bc', .5, 'acier'], laiton: ['#d3aa21', .59, 'laiton'],
-  noir: ['#26262a', .2, 'ABS noir'], extru: ['#232528', .2, 'ABS noir'], brun: ['#212226', .2, 'ABS noir'], blanc: ['#ee2222', .2, 'ABS rouge'], prise: ['#f4f4f0', .2, 'ABS blanc'], bleu: ['#1a4fe0', .2, 'ABS bleu'],
+  noir: ['#26262a', .2, 'ABS noir'], extru: ['#232528', .2, 'ABS noir'], brun: ['#212226', .2, 'ABS noir'], blanc: ['#ee2222', .2, 'ABS rouge'], prise: ['#f4f4f0', .2, 'ABS blanc'], bleu: ['#1a4fe0', .2, 'ABS bleu'], circuit: ['#1c6b35', .2, 'époxy'], module: ['#1b3f8b', .2, 'époxy'], connecteur: ['#e9e5d6', .2, 'nylon'], bornier: ['#3f9a2f', .2, 'plastique vert'],
   galet: ['#1f2022', .1, 'POM noir'], pied: ['#ee2222', 0, 'caoutchouc'], courroie: ['#303133', 0, 'caoutchouc'],
   ecran: ['#1a1670', .75, 'verre'], trou: ['#0b0b0c', 0, '']
 };
@@ -27,13 +27,13 @@ const ETAPES = {
   'Galets côté gauche': [[0, -45, 0]], 'Galets côté droit': [[0, -45, 0]], 'Plaque du moteur X': [[0, -95, 0]], 'Plaque de guidage droite': [[0, -95, 0]], 'Capot du moteur X': [[0, -100, 0], [-170, 0, 0]], 'Fin de course X': [[0, -45, 0], [-170, 0, 0]], 'Poulie du moteur X': [[0, -10, 0], [-170, 0, 0]], 'Moteur X': [[0, 60, 0], [-170, 0, 0]], 'Vis du moteur X et du capot': [[0, 125, 0], [-170, 0, 0]],
   'Équerre de l\'extrudeur': [[0, 170, 0]], 'Moteur de l\'extrudeur': [[0, 170, 0], [0, 0, -60]], 'Extrudeur': [[0, 170, 0], [0, 0, 50]],
   'Profilé de l\'axe X': [[0, -150, 0]], 'Courroie de l\'axe X': [[0, -172, 0]], 'Tendeur de l\'axe X': [[0, -150, 0], [60, 0, 0]], 'Vis du ventilateur': [[0, -425, 0]], 'Vis de la carte mère': [[0, 0, 95]], 'Galets de la tête': [[0, -195, 0]], 'Chariot de la tête': [[0, -240, 0]], 'Bloc à côté de la tête': [[0, -285, 0]], 'Buse et corps de chauffe': [[0, -285, 0]], 'Patte du ventilateur': [[0, -330, 0]], 'Ventilateur': [[0, -375, 0]],
-  'Dessus du boîtier': [[0, 0, 130]], 'Dessus du boîtier d\'origine': [[0, 0, 130]], 'Carte mère avec Wi-Fi': [[0, 0, 65]], 'Carte mère': [[0, 0, 65]], 'Petit écran': [nrm(60)], 'Molette': [nrm(60)], 'Grand écran tactile': [nrm(60)],
+  'Dessus du boîtier': [[0, 0, 130]], 'Dessus du boîtier d\'origine': [[0, 0, 130]], 'Carte mère': [[0, 0, 65]], 'Connecteur du module Wi-Fi': [[0, 0, 65]], 'Module Wi-Fi': [[0, 0, 105]], 'Petit écran': [nrm(60)], 'Molette': [nrm(60)], 'Grand écran tactile': [nrm(60)],
   // support : il sort du profile, la vis de la rotule sort sur le cote, puis tout monte dans l'axe
   'Vis longues du bras': [[0, -180, 0], NUL, NUL], 'Bras mécano-soudé': [[0, -100, 0], NUL, NUL], 'Écrous du bras': [[0, 45, 0], NUL, NUL],
   'Vis de la rotule': [[0, -100, 0], [35, 0, 0], NUL], 'Écrou de la rotule': [[0, -100, 0], [-35, 0, 0], NUL],
   'Socle de la rotule': [[0, -100, 0], NUL, [0, 0, 25]], 'Bague de serrage': [[0, -100, 0], NUL, [0, 0, 48]]
 };
-export function construire(meta, bin, carteUrl) {
+export function construire(meta, bin) {
   const mats = {}; for (const k in TEINTES) { const t = TEINTES[k]; mats[k] = new T.MeshPhongMaterial({ color: t[0], side: T.DoubleSide }); mats[k].userData.nom = t[2]; }
   mats.champ = new T.MeshBasicMaterial({ color: '#ff2a2a', transparent: true, opacity: .15, vertexColors: true, side: T.DoubleSide, depthWrite: false }); mats.laser = new T.MeshBasicMaterial({ color: '#ff1a1a' });
   // --- geometries des pieces
@@ -205,7 +205,7 @@ export function construire(meta, bin, carteUrl) {
   const surPente = (w, t, sort = 0) => { const n = [-Math.sin(pente), Math.cos(pente)]; return new T.Matrix4().set(1, 0, 0, BX + w, 0, Math.cos(pente), n[0], BY + 68 * t + n[0] * sort, 0, Math.sin(pente), n[1], BZ + 48 + 56 * t + n[1] * sort, 0, 0, 0, 1); };
   const arr = (x0, y0, w, h, r) => { const s = new T.Shape(); s.moveTo(x0 + r, y0); s.lineTo(x0 + w - r, y0); s.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r); s.lineTo(x0 + w, y0 + h - r); s.quadraticCurveTo(x0 + w, y0 + h, x0 + w - r, y0 + h); s.lineTo(x0 + r, y0 + h); s.quadraticCurveTo(x0, y0 + h, x0, y0 + h - r); s.lineTo(x0, y0 + r); s.quadraticCurveTo(x0, y0, x0 + r, y0); return s; };
   // quatre fixations de la carte mere, a la place des trous de la carte
-  const FIX = [[300, 13], [13, 73], [13, 397], [300, 397]].map(([a, b]) => [BX + 12 + a / 336 * 100, BY + 262 - b / 411 * 122]);
+  const FIX = [[300, 15.5], [13.5, 72.5], [12.5, 397.5], [299.5, 398]].map(([a, b]) => [BX + 20 + (a - 1) * 85 / 330, BY + 253.5 - (b - 2) * 105 / 407]);
   const coque = () => { plat('boitier', B([[0, 0], [0, 48], [68, 104], [300, 104], [300, 0]]), 2, mYZ(BX)); plat('boitier', B([[0, 0], [0, 48], [68, 104], [300, 104], [300, 0]]), 2, mYZ(BX + 123)); { const s = forme([[BX + 2, BY], [BX + 123, BY], [BX + 123, BY + 300], [BX + 2, BY + 300]]); for (const c of FIX) trou(s, ...c, 2.9); plat('boitier', s, 2, new T.Matrix4().makeTranslation(0, 0, BZ)); } boite('boitier', [BX + 2, BY, BZ + 2], [BX + 123, BY + 2, BZ + 48]); boite('boitier', [BX + 2, BY + 298, BZ + 2], [BX + 123, BY + 300, BZ + 104]); };
   // facade de 2 mm avec une vraie ouverture ; l'ecran s'y encastre, a fleur, avec 0,3 mm de jeu
   const ECR = { av: [11, 36, 72, 42, .5], ap: [13, 8, 99, 71, 11] };
@@ -223,13 +223,13 @@ export function construire(meta, bin, carteUrl) {
   boite('trou', [BX + 124.8, BY + 126, BZ + 97], [BX + 125.3, BY + 152, BZ + 100.5]); boite('trou', [BX + 124.8, BY + 157, BZ + 97], [BX + 125.3, BY + 165, BZ + 100.5]); boite('prise', [BX + 124.8, BY + 104, BZ + 16], [BX + 125.6, BY + 118, BZ + 27]);
   piece('Dessus du boîtier', 'Word', [-190, -30, 190], 'ap'); boite('dessus', [BX, BY + 68, BZ + 104], [BX + 125, BY + 300, BZ + 106]);
   piece('Grand écran tactile', 'Word', [-190, -130, 130], 'ap'); ecran('ap');
-  // meme carte dans les deux versions ; celle d'origine n'a pas le module Wi-Fi
-  const carteMere = wifi => { const c = document.createElement('canvas'), im = new Image(), t = new T.CanvasTexture(c); c.width = c.height = 1; im.onload = () => { c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); if (!wifi) { const q = x.getImageData(118, 225, 1, 1).data; x.fillStyle = `rgb(${q[0]},${q[1]},${q[2]})`; x.fillRect(126, 146, 106, 69); } t.dispose(); t.needsUpdate = true; racine.userData.maj && racine.userData.maj(); }; im.src = carteUrl; t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
-    boite('noir', [BX + 12, BY + 140, BZ + 8], [BX + 112, BY + 262, BZ + 9.6]); const e = new T.Mesh(new T.PlaneGeometry(100, 122), new T.MeshStandardMaterial({ map: t, roughness: .6 })); e.position.set(BX + 62, BY + 201, BZ + 9.8); P.add(e); };
   piece('Entretoises de la carte mère', 'Montage'); monde('carte-entretoises', 'acier');
   piece('Vis de la carte mère', 'Montage'); monde('carte-vis', 'acier');
-  piece('Carte mère', 'Word', [-190, -30, 120], 'av'); carteMere(false);
-  piece('Carte mère avec Wi-Fi', 'Word', [-190, -30, 120], 'ap'); carteMere(true);
+  // carte 85 x 105, meme implantation que la capture du dossier ; le module Wi-Fi s'enfiche dessus dans la version modifiee
+  piece('Carte mère', 'Word', [-190, -30, 120]);
+  for (const [k, m] of [['circuit', 'circuit'], ['connecteurs', 'connecteur'], ['broches', 'laiton'], ['noir', 'noir'], ['radiateurs', 'alu'], ['metal', 'acier'], ['marques', 'trou'], ['borniers', 'bornier'], ['bornes', 'acier']]) monde('carte-' + k, m);
+  piece('Connecteur du module Wi-Fi', 'Word', [-190, -30, 120], 'ap'); monde('wifi-prise', 'noir');
+  piece('Module Wi-Fi', 'Word', [-190, -30, 120], 'ap'); monde('wifi', 'module'); monde('wifi-puces', 'noir'); monde('wifi-dore', 'laiton'); monde('wifi-texte', 'connecteur');
 
   // ===== camera et scanner =====
   // d'apres les diapos 9 et 10 du projet U34 : bras en L mecano-soude, platine a quatre vis longues, te qui coulisse dans la rainure, rotule, embouts filetes
@@ -306,10 +306,13 @@ export function construire(meta, bin, carteUrl) {
     'Courroie du plateau': 'Ses deux bouts sont accrochés dans les encoches du chariot.',
     'Tendeur de l\'axe X': 'On le fait glisser dans la rainure du profilé pour tendre la courroie puis on serre les deux vis.',
     'Fin de course Y': 'Il indique à la machine que le plateau est arrivé au bout.', 'Fin de course Z': 'Il indique à la machine que la buse est en bas.',
-    'Entretoises de la carte mère': 'Quatre entretoises M3 vissées par dessous. La carte ne touche pas la tôle du boîtier.'
+    'Entretoises de la carte mère': 'Quatre entretoises M3 vissées par dessous. La carte ne touche pas la tôle du boîtier.',
+    'Carte mère': 'Elle commande les moteurs et le chauffage. Les connecteurs blancs reçoivent les fils des moteurs et des capteurs et les borniers verts l\'alimentation. Les radiateurs noirs refroidissent les puces.',
+    'Module Wi-Fi': 'Un petit module du commerce de 25 × 14 mm. Il s\'enfiche sur la carte mère et se retire sans outil.',
+    'Connecteur du module Wi-Fi': 'Huit contacts au pas de 2,54 mm. C\'est lui qui tient le module.'
   };
   for (const p of pieces) p.userData.note = NOTES[p.userData.nom] || '';
-  const PRECIS = { 'Plaques sous les angles': 'acier peint en noir', 'Plaque de montage': 'acier peint en noir', 'Carte mère avec Wi-Fi': 'époxy (circuit imprimé)', 'Carte mère': 'époxy (circuit imprimé)', 'Accouplement Z': 'aluminium', 'Poulie du moteur X': 'aluminium', 'Poulie du moteur Y': 'aluminium', 'Buse et corps de chauffe': 'laiton et aluminium', 'Fin de course X': 'ABS noir', 'Fin de course Y': 'ABS noir et acier peint en rouge', 'Fin de course Z': 'ABS noir', 'Moteur du plateau (axe Y)': 'acier peint en noir et aluminium moulé', 'Moteur Z': 'acier peint en noir et aluminium moulé', 'Moteur X': 'acier peint en noir et aluminium moulé', 'Courroie du plateau': 'caoutchouc', 'Scanner laser': 'ABS noir', 'Palier haut': 'ABS rouge et acier' };
+  const PRECIS = { 'Plaques sous les angles': 'acier peint en noir', 'Plaque de montage': 'acier peint en noir', 'Module Wi-Fi': 'époxy (circuit imprimé)', 'Carte mère': 'époxy (circuit imprimé)', 'Accouplement Z': 'aluminium', 'Poulie du moteur X': 'aluminium', 'Poulie du moteur Y': 'aluminium', 'Buse et corps de chauffe': 'laiton et aluminium', 'Fin de course X': 'ABS noir', 'Fin de course Y': 'ABS noir et acier peint en rouge', 'Fin de course Z': 'ABS noir', 'Moteur du plateau (axe Y)': 'acier peint en noir et aluminium moulé', 'Moteur Z': 'acier peint en noir et aluminium moulé', 'Moteur X': 'acier peint en noir et aluminium moulé', 'Courroie du plateau': 'caoutchouc', 'Scanner laser': 'ABS noir', 'Palier haut': 'ABS rouge et acier' };
   // materiau de chaque piece : celui qui a le plus de surface d'abord, deux au plus
   for (const p of pieces) { const s = {}, a = V(), b = V(), c = V(); p.traverse(o => { if (!o.isMesh || Array.isArray(o.material)) return; const n = o.material.userData.nom, q = o.geometry.attributes.position, x = o.geometry.index; if (!n) return; const N = x ? x.count : q.count, at = i => x ? x.getX(i) : i; let t = 0; for (let i = 0; i < N; i += 3) { a.fromBufferAttribute(q, at(i)); b.fromBufferAttribute(q, at(i + 1)).sub(a); c.fromBufferAttribute(q, at(i + 2)).sub(a); t += b.cross(c).length(); } s[n] = (s[n] || 0) + t; });
     const l = Object.entries(s).sort((x, y) => y[1] - x[1]), t = l.reduce((x, y) => x + y[1], 0); p.userData.materiau = PRECIS[p.userData.nom.replace(/ (gauche|droite)$/, '')] || l.filter(x => x[1] > t * .08).slice(0, 2).map(x => x[0]).join(' et '); }
