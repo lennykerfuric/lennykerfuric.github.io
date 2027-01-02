@@ -209,7 +209,8 @@ export function construire(meta, bin) {
   // cotes du boitier : aeration, fentes et prise percees a travers la tole
   const AER = []; for (const z of [72, 36]) for (let r = 0; r < 5; r++) for (let c = 0; c < 31; c++) AER.push([78 + c * 6.2 + (r % 2) * 3.1, z + r * 5, 1.75]);
   const mur = (x, ronds, rects = []) => { const s = B([[0, 0], [0, 48], [68, 104], [300, 104], [300, 0]]); for (const [y, z, r] of ronds) trou(s, BY + y, BZ + z, r); for (const [a, b, c, d] of rects) { const h = new T.Path(); h.moveTo(BY + a, BZ + c); h.lineTo(BY + a, BZ + d); h.lineTo(BY + b, BZ + d); h.lineTo(BY + b, BZ + c); s.holes.push(h); } pose(new T.ExtrudeGeometry(s, { depth: 2, bevelEnabled: false, curveSegments: 6 }), 'boitier', mYZ(BX + x)); };
-  const coque = v => { if (v == 'ap') { mur(0, AER); mur(123, [...AER, [57, 19, 2.6], [222, 19, 2.6]], [[126, 152, 97, 100.5], [157, 165, 97, 100.5], [104, 118, 16, 27]]); } else { mur(0, []); mur(123, [75, 224].flatMap(y => [21, 46].map(z => [y, z, 2.3]))); } { const s = forme([[BX + 2, BY], [BX + 123, BY], [BX + 123, BY + 300], [BX + 2, BY + 300]]); for (const c of FIX) trou(s, ...c, 2.9); plat('boitier', s, 2, new T.Matrix4().makeTranslation(0, 0, BZ)); } boite('boitier', [BX + 2, BY, BZ + 2], [BX + 123, BY + 2, BZ + 48]); boite('boitier', [BX + 2, BY + 298, BZ + 2], [BX + 123, BY + 300, BZ + 104]); };
+  // le boitier est le meme avant et apres, seule la facade change
+  const coque = () => { mur(0, AER); mur(123, [...AER, [57, 19, 2.6], [222, 19, 2.6]], [[126, 152, 97, 100.5], [157, 165, 97, 100.5], [104, 118, 16, 27]]); monde('prise-usb', 'prise'); { const s = forme([[BX + 2, BY], [BX + 123, BY], [BX + 123, BY + 300], [BX + 2, BY + 300]]); for (const c of FIX) trou(s, ...c, 2.9); plat('boitier', s, 2, new T.Matrix4().makeTranslation(0, 0, BZ)); } boite('boitier', [BX + 2, BY, BZ + 2], [BX + 123, BY + 2, BZ + 48]); boite('boitier', [BX + 2, BY + 298, BZ + 2], [BX + 123, BY + 300, BZ + 104]); };
   // facade de 2 mm avec une vraie ouverture ; l'ecran s'y encastre, a fleur, avec 0,3 mm de jeu
   const ECR = { av: [11, 36, 72, 42, .5], ap: [13, 8, 99, 71, 11] };
   const pan = v => { const s = arr(.05, 0, 124.9, 88.1, .1), [x, y, l, h, r] = ECR[v]; s.holes.push(arr(x - .3, y - .3, l + .6, h + .6, r + .3)); if (v == 'av') trou(s, 66, 17, 3.5); plat('face', s, 2, surPente(0, 0, -1.85)); };
@@ -217,12 +218,11 @@ export function construire(meta, bin) {
   // module monte par l'interieur : goujons soudes derriere la facade, entretoises, ecrous
   const serrage = v => { piece('Entretoises de l\'écran', 'Montage', null, v); monde(`ecran-${v}-entretoises`, 'acier'); piece('Écrous de l\'écran', 'Montage', null, v); monde(`ecran-${v}-ecrous`, 'acier'); };
   const LG = [-190, -30, 60];
-  piece('Boîtier d\'origine', 'Word', LG, 'av'); coque('av'); pan('av'); monde('ecran-av-goujons', 'acier');
-  piece('Dessus du boîtier d\'origine', 'Word', [-190, -30, 190], 'av'); boite('dessus', [BX, BY + 68, BZ + 104], [BX + 125, BY + 300, BZ + 105.6]);
+  piece('Boîtier d\'origine', 'Word', LG, 'av'); coque(); pan('av'); monde('ecran-av-goujons', 'acier');
+  piece('Dessus du boîtier d\'origine', 'Word', [-190, -30, 190], 'av'); boite('dessus', [BX, BY + 68, BZ + 104], [BX + 125, BY + 300, BZ + 106]);
   piece('Petit écran', 'Word', [-190, -110, 130], 'av'); ecran('av'); serrage('av');
   piece('Molette', 'Word', [-190, -150, 100], 'av'); { const m = surPente(66, 0, 0); const a = pose(new T.CylinderGeometry(9, 10.5, 5, 32).rotateX(Math.PI / 2), 'acier', m.clone().multiply(new T.Matrix4().makeTranslation(0, 17, 3))); pose(new T.CylinderGeometry(6, 7, 15, 24).rotateX(Math.PI / 2), 'acier', m.clone().multiply(new T.Matrix4().makeTranslation(0, 17, 12))); }
-  piece('Boîtier', 'Word', LG, 'ap'); coque('ap'); pan('ap'); monde('ecran-ap-goujons', 'acier');
-  monde('prise-usb', 'prise');
+  piece('Boîtier', 'Word', LG, 'ap'); coque(); pan('ap'); monde('ecran-ap-goujons', 'acier');
   piece('Dessus du boîtier', 'Word', [-190, -30, 190], 'ap'); boite('dessus', [BX, BY + 68, BZ + 104], [BX + 125, BY + 300, BZ + 106]);
   piece('Grand écran tactile', 'Word', [-190, -130, 130], 'ap'); ecran('ap'); serrage('ap');
   piece('Entretoises de la carte mère', 'Montage'); monde('carte-entretoises', 'acier');
