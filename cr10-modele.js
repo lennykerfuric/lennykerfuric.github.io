@@ -15,7 +15,7 @@ const TEINTES = {
 };
 // Eclate facon SolidWorks : etapes droites, dans l'axe de montage. Le cadre et les montants restent fixes.
 const SN = Math.sin(Math.atan2(56, 68)), CS = Math.cos(Math.atan2(56, 68)), nrm = d => [0, -SN * d, CS * d];
-const NUL = [0, 0, 0];
+const NUL = [0, 0, 0], SORTIE = [nrm(-30), [0, 75, 0], [0, 0, 130]]; // l'ecran recule puis sort par le haut du boitier
 const ETAPES = {
   'Tôle avant': [[0, -100, 0]], 'Tôle arrière': [[0, 100, 0]], 'Vis de la tôle avant': [[0, -150, 0]], 'Vis de la tôle arrière': [[0, 150, 0]],
   'Écrous des pieds': [[0, 0, -25]], 'Plaques sous les angles': [[0, 0, -55]], 'Vis des plaques d\'angle': [[0, 0, -92]], 'Pieds': [[0, 0, -115]], 'Vis des pieds': [[0, 0, -165]],
@@ -27,7 +27,7 @@ const ETAPES = {
   'Galets côté gauche': [[0, -45, 0]], 'Galets côté droit': [[0, -45, 0]], 'Plaque du moteur X': [[0, -95, 0]], 'Plaque de guidage droite': [[0, -95, 0]], 'Capot du moteur X': [[0, -100, 0], [-170, 0, 0]], 'Fin de course X': [[0, -45, 0], [-170, 0, 0]], 'Poulie du moteur X': [[0, -10, 0], [-170, 0, 0]], 'Moteur X': [[0, 60, 0], [-170, 0, 0]], 'Vis du moteur X et du capot': [[0, 125, 0], [-170, 0, 0]],
   'Équerre de l\'extrudeur': [[0, 170, 0]], 'Moteur de l\'extrudeur': [[0, 170, 0], [0, 0, -60]], 'Extrudeur': [[0, 170, 0], [0, 0, 50]],
   'Profilé de l\'axe X': [[0, -150, 0]], 'Courroie de l\'axe X': [[0, -172, 0]], 'Tendeur de l\'axe X': [[0, -150, 0], [60, 0, 0]], 'Vis du ventilateur': [[0, -425, 0]], 'Vis de la carte mère': [[0, 0, 95]], 'Galets de la tête': [[0, -195, 0]], 'Chariot de la tête': [[0, -240, 0]], 'Bloc à côté de la tête': [[0, -285, 0]], 'Buse et corps de chauffe': [[0, -285, 0]], 'Patte du ventilateur': [[0, -330, 0]], 'Ventilateur': [[0, -375, 0]],
-  'Dessus du boîtier': [[0, 0, 130]], 'Dessus du boîtier d\'origine': [[0, 0, 130]], 'Carte mère': [[0, 0, 65]], 'Connecteur du module Wi-Fi': [[0, 0, 65]], 'Module Wi-Fi': [[0, 0, 105]], 'Petit écran': [nrm(60)], 'Molette': [nrm(60)], 'Grand écran tactile': [nrm(60)],
+  'Dessus du boîtier': [[0, 0, 190]], 'Dessus du boîtier d\'origine': [[0, 0, 190]], 'Carte mère': [[0, 0, 65]], 'Connecteur du module Wi-Fi': [[0, 0, 65]], 'Module Wi-Fi': [[0, 0, 105]], 'Molette': [nrm(60)], 'Petit écran': SORTIE, 'Grand écran tactile': SORTIE, 'Entretoises de l\'écran': [...SORTIE, nrm(20)], 'Écrous de l\'écran': [...SORTIE, nrm(-20)],
   // support : il sort du profile, la vis de la rotule sort sur le cote, puis tout monte dans l'axe
   'Vis longues du bras': [[0, -180, 0], NUL, NUL], 'Bras mécano-soudé': [[0, -100, 0], NUL, NUL], 'Écrous du bras': [[0, 45, 0], NUL, NUL],
   'Vis de la rotule': [[0, -100, 0], [35, 0, 0], NUL], 'Écrou de la rotule': [[0, -100, 0], [-35, 0, 0], NUL],
@@ -206,23 +206,25 @@ export function construire(meta, bin) {
   const arr = (x0, y0, w, h, r) => { const s = new T.Shape(); s.moveTo(x0 + r, y0); s.lineTo(x0 + w - r, y0); s.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r); s.lineTo(x0 + w, y0 + h - r); s.quadraticCurveTo(x0 + w, y0 + h, x0 + w - r, y0 + h); s.lineTo(x0 + r, y0 + h); s.quadraticCurveTo(x0, y0 + h, x0, y0 + h - r); s.lineTo(x0, y0 + r); s.quadraticCurveTo(x0, y0, x0 + r, y0); return s; };
   // quatre fixations de la carte mere, a la place des trous de la carte
   const FIX = [[300, 15.5], [13.5, 72.5], [12.5, 397.5], [299.5, 398]].map(([a, b]) => [BX + 20 + (a - 1) * 85 / 330, BY + 253.5 - (b - 2) * 105 / 407]);
-  const coque = () => { plat('boitier', B([[0, 0], [0, 48], [68, 104], [300, 104], [300, 0]]), 2, mYZ(BX)); plat('boitier', B([[0, 0], [0, 48], [68, 104], [300, 104], [300, 0]]), 2, mYZ(BX + 123)); { const s = forme([[BX + 2, BY], [BX + 123, BY], [BX + 123, BY + 300], [BX + 2, BY + 300]]); for (const c of FIX) trou(s, ...c, 2.9); plat('boitier', s, 2, new T.Matrix4().makeTranslation(0, 0, BZ)); } boite('boitier', [BX + 2, BY, BZ + 2], [BX + 123, BY + 2, BZ + 48]); boite('boitier', [BX + 2, BY + 298, BZ + 2], [BX + 123, BY + 300, BZ + 104]); };
+  // cotes du boitier : aeration, fentes et prise percees a travers la tole
+  const AER = []; for (const z of [72, 36]) for (let r = 0; r < 5; r++) for (let c = 0; c < 31; c++) AER.push([78 + c * 6.2 + (r % 2) * 3.1, z + r * 5, 1.75]);
+  const mur = (x, ronds, rects = []) => { const s = B([[0, 0], [0, 48], [68, 104], [300, 104], [300, 0]]); for (const [y, z, r] of ronds) trou(s, BY + y, BZ + z, r); for (const [a, b, c, d] of rects) { const h = new T.Path(); h.moveTo(BY + a, BZ + c); h.lineTo(BY + a, BZ + d); h.lineTo(BY + b, BZ + d); h.lineTo(BY + b, BZ + c); s.holes.push(h); } pose(new T.ExtrudeGeometry(s, { depth: 2, bevelEnabled: false, curveSegments: 6 }), 'boitier', mYZ(BX + x)); };
+  const coque = v => { if (v == 'ap') { mur(0, AER); mur(123, [...AER, [57, 19, 2.6], [222, 19, 2.6]], [[126, 152, 97, 100.5], [157, 165, 97, 100.5], [104, 118, 16, 27]]); } else { mur(0, []); mur(123, [75, 224].flatMap(y => [21, 46].map(z => [y, z, 2.3]))); } { const s = forme([[BX + 2, BY], [BX + 123, BY], [BX + 123, BY + 300], [BX + 2, BY + 300]]); for (const c of FIX) trou(s, ...c, 2.9); plat('boitier', s, 2, new T.Matrix4().makeTranslation(0, 0, BZ)); } boite('boitier', [BX + 2, BY, BZ + 2], [BX + 123, BY + 2, BZ + 48]); boite('boitier', [BX + 2, BY + 298, BZ + 2], [BX + 123, BY + 300, BZ + 104]); };
   // facade de 2 mm avec une vraie ouverture ; l'ecran s'y encastre, a fleur, avec 0,3 mm de jeu
   const ECR = { av: [11, 36, 72, 42, .5], ap: [13, 8, 99, 71, 11] };
-  const pan = v => { const s = arr(.05, 0, 124.9, 88.1, .1), [x, y, l, h, r] = ECR[v]; s.holes.push(arr(x - .3, y - .3, l + .6, h + .6, r + .3)); plat('face', s, 2, surPente(0, 0, -1.85)); };
-  const ecran = v => plat('ecran', arr(...ECR[v]), 2, surPente(0, 0, -1.85));
+  const pan = v => { const s = arr(.05, 0, 124.9, 88.1, .1), [x, y, l, h, r] = ECR[v]; s.holes.push(arr(x - .3, y - .3, l + .6, h + .6, r + .3)); if (v == 'av') trou(s, 66, 17, 3.5); plat('face', s, 2, surPente(0, 0, -1.85)); };
+  const ecran = v => { plat('ecran', arr(...ECR[v]), 2, surPente(0, 0, -1.85)); for (const [k, m] of [['circuit', 'circuit'], ['noir', 'noir'], ['blanc', 'connecteur'], ['dore', 'laiton'], ['acier', 'acier']]) if (`ecran-${v}-${k}` in meta.m) monde(`ecran-${v}-${k}`, m); };
+  // module monte par l'interieur : goujons soudes derriere la facade, entretoises, ecrous
+  const serrage = v => { piece('Entretoises de l\'écran', 'Montage', null, v); monde(`ecran-${v}-entretoises`, 'acier'); piece('Écrous de l\'écran', 'Montage', null, v); monde(`ecran-${v}-ecrous`, 'acier'); };
   const LG = [-190, -30, 60];
-  piece('Boîtier d\'origine', 'Word', LG, 'av'); coque(); pan('av');
-  for (const y of [75, 224]) for (const z of [21, 46]) cyl('trou', 2.3, .6, BX + 125, BY + y, BZ + z, 'x');
+  piece('Boîtier d\'origine', 'Word', LG, 'av'); coque('av'); pan('av'); monde('ecran-av-goujons', 'acier');
   piece('Dessus du boîtier d\'origine', 'Word', [-190, -30, 190], 'av'); boite('dessus', [BX, BY + 68, BZ + 104], [BX + 125, BY + 300, BZ + 105.6]);
-  piece('Petit écran', 'Word', [-190, -110, 130], 'av'); ecran('av');
+  piece('Petit écran', 'Word', [-190, -110, 130], 'av'); ecran('av'); serrage('av');
   piece('Molette', 'Word', [-190, -150, 100], 'av'); { const m = surPente(66, 0, 0); const a = pose(new T.CylinderGeometry(9, 10.5, 5, 32).rotateX(Math.PI / 2), 'acier', m.clone().multiply(new T.Matrix4().makeTranslation(0, 17, 3))); pose(new T.CylinderGeometry(6, 7, 15, 24).rotateX(Math.PI / 2), 'acier', m.clone().multiply(new T.Matrix4().makeTranslation(0, 17, 12))); }
-  piece('Boîtier', 'Word', LG, 'ap'); coque(); pan('ap');
-  for (const y of [57, 222]) cyl('trou', 2.6, .6, BX + 125, BY + y, BZ + 19, 'x');
-  { const rang = [[72, 5], [36, 5]], pts = []; for (const [z, n] of rang) for (let r = 0; r < n; r++) for (let c = 0; c < 31; c++) pts.push([78 + c * 6.2 + (r % 2) * 3.1, z + r * 5]); for (const x of [BX + 125.1, BX - .1]) { const im = new T.InstancedMesh(new T.CircleGeometry(1.75, 12).rotateY(Math.PI / 2), mats.trou, pts.length); pts.forEach(([y, z], i) => im.setMatrixAt(i, new T.Matrix4().makeTranslation(x, BY + y, BZ + z))); P.add(im); } }
-  boite('trou', [BX + 124.8, BY + 126, BZ + 97], [BX + 125.3, BY + 152, BZ + 100.5]); boite('trou', [BX + 124.8, BY + 157, BZ + 97], [BX + 125.3, BY + 165, BZ + 100.5]); boite('prise', [BX + 124.8, BY + 104, BZ + 16], [BX + 125.6, BY + 118, BZ + 27]);
+  piece('Boîtier', 'Word', LG, 'ap'); coque('ap'); pan('ap'); monde('ecran-ap-goujons', 'acier');
+  monde('prise-usb', 'prise');
   piece('Dessus du boîtier', 'Word', [-190, -30, 190], 'ap'); boite('dessus', [BX, BY + 68, BZ + 104], [BX + 125, BY + 300, BZ + 106]);
-  piece('Grand écran tactile', 'Word', [-190, -130, 130], 'ap'); ecran('ap');
+  piece('Grand écran tactile', 'Word', [-190, -130, 130], 'ap'); ecran('ap'); serrage('ap');
   piece('Entretoises de la carte mère', 'Montage'); monde('carte-entretoises', 'acier');
   piece('Vis de la carte mère', 'Montage'); monde('carte-vis', 'acier');
   // carte 85 x 105, meme implantation que la capture du dossier ; le module Wi-Fi s'enfiche dessus dans la version modifiee
@@ -307,6 +309,10 @@ export function construire(meta, bin) {
     'Tendeur de l\'axe X': 'On le fait glisser dans la rainure du profilé pour tendre la courroie puis on serre les deux vis.',
     'Fin de course Y': 'Il indique à la machine que le plateau est arrivé au bout.', 'Fin de course Z': 'Il indique à la machine que la buse est en bas.',
     'Entretoises de la carte mère': 'Quatre entretoises M3 vissées par dessous. La carte ne touche pas la tôle du boîtier.',
+    'Grand écran tactile': 'Il se monte par l\'intérieur du boîtier. Sa carte se pose sur quatre goujons soudés derrière la façade et aucune vis ne se voit de devant.',
+    'Petit écran': 'Il se monte par l\'intérieur du boîtier. Sa carte se pose sur quatre goujons soudés derrière la façade et porte aussi le bouton de la molette.',
+    'Écrous de l\'écran': 'Quatre écrous M3 serrent la carte de l\'écran contre les entretoises.',
+    'Entretoises de l\'écran': 'Elles laissent la place de l\'afficheur entre la façade et la carte.',
     'Carte mère': 'Elle commande les moteurs et le chauffage. Les connecteurs blancs reçoivent les fils des moteurs et des capteurs et les borniers verts l\'alimentation. Les radiateurs noirs refroidissent les puces.',
     'Module Wi-Fi': 'Un petit module du commerce de 25 × 14 mm. Il s\'enfiche sur la carte mère et se retire sans outil.',
     'Connecteur du module Wi-Fi': 'Huit contacts au pas de 2,54 mm. C\'est lui qui tient le module.'

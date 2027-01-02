@@ -1,8 +1,8 @@
 import * as T from './three.module.min.js';import{OrbitControls}from'./OrbitControls.js';import{gestes}from'./gestes.js?v=2';import{ombre,aretes,silhouettes,regle,vives}from'./rendu-sw.js?v=3';
-import{construire}from'./cr10-modele.js?v=20';
+import{construire}from'./cr10-modele.js?v=21';
 const $=i=>document.getElementById(i),ok=r=>{if(!r.ok)throw 0;return r};
-const src={av:'imp-avant.webp?v=9',ap:'imp-apres.webp?v=9'};
-const [m,b]=await Promise.all([fetch('cr10-pieces.json?v=6').then(ok).then(r=>r.json()),fetch('cr10-pieces.bin?v=6').then(ok).then(r=>r.arrayBuffer())]);
+const src={av:'imp-avant.webp?v=10',ap:'imp-apres.webp?v=10'};
+const [m,b]=await Promise.all([fetch('cr10-pieces.json?v=7').then(ok).then(r=>r.json()),fetch('cr10-pieces.bin?v=7').then(ok).then(r=>r.arrayBuffer())]);
 const vue=$('vue'),R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));vue.prepend(R.domElement);
 const s=new T.Scene(),petit=matchMedia('(pointer:coarse)').matches;
 const o=construire(m,b);s.add(o);const U=o.userData,cam=new T.OrthographicCamera(-1,1,1,-1,-9000,15000),C=new OrbitControls(cam,R.domElement);
